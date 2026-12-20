@@ -135,7 +135,7 @@ const USER_KEY = crypto.createHmac('sha256', SESSION_SECRET).update('user-sessio
 const userCookie = (value, maxAgeSec) =>
   `l1_user=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSec}` + (SECURE_COOKIE ? '; Secure' : '');
 function makeUserSession(u) {
-  const payload = b64u(JSON.stringify({ id: u.id, name: u.name, avatar: u.avatar, exp: Date.now() + 7 * 86400_000 }));
+  const payload = b64u(JSON.stringify({ id: u.id, name: u.name, avatar: u.avatar, adm: !!u.adm, exp: Date.now() + 7 * 86400_000 }));
   return `${payload}.${crypto.createHmac('sha256', USER_KEY).update(payload).digest('base64url')}`;
 }
 function readUser(req) {
@@ -649,17 +649,22 @@ const server = http.createServer(async (req, res) => {
         if (!ur.ok) { console.error('OAuth users/@me status', ur.status); return fail('user'); }
         const u = await ur.json();
         const name = String(u.global_name || u.username || '').slice(0, 60);
-        const cookies = [clear, userCookie(makeUserSession({ id: u.id, name, avatar: u.avatar || '' }), 7 * 86400)];
+        let adm = false, memberRes = null;
+        if (ADMIN_ROLE_ID && D.guildId && D.botToken) {
+          memberRes = await discordRaw('GET', `/guilds/${D.guildId}/members/${u.id}`);
+          adm = !!(memberRes.status === 200 && memberRes.data && Array.isArray(memberRes.data.roles) && memberRes.data.roles.includes(ADMIN_ROLE_ID));
+        }
+        const cookies = [clear, userCookie(makeUserSession({ id: u.id, name, avatar: u.avatar || '', adm }), 7 * 86400)];
+        if (adm) cookies.push(cookie(makeSession({ id: u.id, name }), SESSION_HOURS * 3600));
         if (purpose === 'a') {
           // الدخول للوحة: يجب أن يملك العضو رول الإدارة في السيرفر (يُفحص عبر البوت)
-          const mr = await discordRaw('GET', `/guilds/${D.guildId}/members/${u.id}`);
+          const mr = memberRes || { status: 0, data: null };
           const dcode = mr.data && mr.data.code;
           if (mr.status === 401) return fail('bottoken');
           if (mr.status === 403 || dcode === 10004) return fail('noguild');
           if (mr.status === 404 || dcode === 10007) return fail('notmember');
           if (mr.status !== 200 || !mr.data || !Array.isArray(mr.data.roles)) return fail('discord');
-          if (!mr.data.roles.includes(ADMIN_ROLE_ID)) { console.warn('Admin login denied (no role) for', u.id); return fail('norole'); }
-          cookies.push(cookie(makeSession({ id: u.id, name }), SESSION_HOURS * 3600));
+          if (!adm) { console.warn('Admin login denied (no role) for', u.id); return fail('norole'); }
           return send(res, 302, '', { Location: '/admin', 'Set-Cookie': cookies });
         }
         return send(res, 302, '', { Location: '/?login=ok', 'Set-Cookie': cookies });
@@ -667,7 +672,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (pathname === '/auth/me' && req.method === 'GET') {
       const u = readUser(req);
-      return json(res, 200, { enabled: LOGIN_ENABLED, loggedIn: !!u, ...(u ? { id: u.id, name: u.name,
+      return json(res, 200, { enabled: LOGIN_ENABLED, loggedIn: !!u, ...(u ? { id: u.id, name: u.name, admin: !!u.adm,
         avatarUrl: u.avatar ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=64` : null } : {}) });
     }
     if (pathname === '/auth/logout' && req.method === 'POST') {

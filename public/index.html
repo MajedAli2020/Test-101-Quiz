@@ -1145,6 +1145,7 @@ function renderNavLogin(me){
     slot.replaceChildren();
     if(!me.enabled&&!me.loggedIn)return;
     if(me.loggedIn){
+      if(me.admin){const pa=document.createElement("a");pa.className="nl-btn";pa.href="/admin";pa.textContent="🛠 لوحة التحكم";pa.style.marginInlineEnd="8px";slot.append(pa)}
       const b=document.createElement("button");b.className="nl-user";b.type="button";b.title="تسجيل خروج";
       if(me.avatarUrl){const im=document.createElement("img");im.src=me.avatarUrl;im.alt="";b.append(im)}
       else{const av=document.createElement("div");av.className="av";av.textContent=(me.name||"?").slice(0,1);b.append(av)}
