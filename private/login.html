@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/png" href="/l1-favicon.png">
 <title>دخول الإدارة | L-1</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -27,8 +27,20 @@ p.sub{text-align:center;color:#8ba1a8;font-size:14px;margin-bottom:24px}
   <div class="err" id="e"></div>
 </div>
 <script>
-if (new URLSearchParams(location.search).has('denied')) {
-  document.getElementById('e').textContent = '⛔ حسابك لا يملك رول الإدارة، أو تعذر التحقق منه.';
+const MSG = {
+  state: 'الجلسة انتهت أو المتصفح يمنع الكوكيز — جرّب مرة ثانية (وتأكد أنك تفتح الرابط نفسه https).',
+  oauth: 'تعذّر التحقق من طلب الدخول، جرّب مرة ثانية.',
+  token: 'ديسكورد رفض تسجيل الدخول: تأكد من DISCORD_CLIENT_SECRET ومن أن DISCORD_REDIRECT_URI يطابق حرفياً الرابط المضاف في OAuth2 Redirects.',
+  user: 'تعذّر جلب حسابك من ديسكورد، جرّب مرة ثانية.',
+  bottoken: 'توكن البوت DISCORD_BOT_TOKEN غير صحيح.',
+  noguild: 'البوت غير موجود في السيرفر، أو DISCORD_GUILD_ID غلط.',
+  notmember: 'حسابك ليس عضواً في السيرفر المحدد (تأكد من DISCORD_GUILD_ID).',
+  norole: 'حسابك داخل السيرفر لكنه لا يملك الرول المحدد — تأكد من أيدي الرول في DISCORD_ADMIN_ROLE_ID ومن أنه رول وليس قناة أو رسالة.',
+  discord: 'ديسكورد لم يرد (حد طلبات أو انقطاع) — جرّب بعد دقيقة.'
+};
+const d = new URLSearchParams(location.search).get('denied');
+if (d !== null) {
+  document.getElementById('e').textContent = '⛔ ' + (MSG[d] || 'تعذّر تسجيل الدخول، جرّب مرة ثانية.');
   history.replaceState(null, '', '/admin');
 }
 </script>

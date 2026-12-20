@@ -630,30 +630,35 @@ const server = http.createServer(async (req, res) => {
       if (!hit('oauth:' + clientIp(req), 30, 600_000).ok) return send(res, 429, 'Too many requests');
       const clear = `l1_oauth=; Path=/auth; HttpOnly; SameSite=Lax; Max-Age=0`;
       let purpose = 'u';
-      const fail = () => send(res, 302, '', { Location: purpose === 'a' ? '/admin?denied=1' : '/?login=failed', 'Set-Cookie': clear });
+      const fail = (why = 'unknown') => {
+        console.warn('Login failed (' + (purpose === 'a' ? 'admin' : 'user') + '):', why);
+        return send(res, 302, '', { Location: purpose === 'a' ? '/admin?denied=' + why : '/?login=failed', 'Set-Cookie': clear });
+      };
       const code = url.searchParams.get('code'), state = url.searchParams.get('state') || '';
       const m = /(?:^|;\s*)l1_oauth=([a-f0-9]{32})\.([au])/.exec(req.headers.cookie || '');
       if (m) purpose = m[2];
-      if (!LOGIN_ENABLED || !code || !m || !safeEq(m[1], state)) return fail();
+      if (!LOGIN_ENABLED || !code || !m || !safeEq(m[1], state)) return fail(!m ? 'state' : 'oauth');
       try {
         const tr = await fetch('https://discord.com/api/v10/oauth2/token', {
           method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: AbortSignal.timeout(8000),
           body: new URLSearchParams({ client_id: D.clientId, client_secret: D.clientSecret, grant_type: 'authorization_code', code, redirect_uri: D.redirect }),
         });
-        if (!tr.ok) throw new Error('token ' + tr.status);
+        if (!tr.ok) { console.error('OAuth token exchange status', tr.status); return fail('token'); }
         const { access_token } = await tr.json();
         const ur = await fetch('https://discord.com/api/v10/users/@me', { headers: { Authorization: 'Bearer ' + access_token }, signal: AbortSignal.timeout(8000) });
-        if (!ur.ok) throw new Error('user ' + ur.status);
+        if (!ur.ok) { console.error('OAuth users/@me status', ur.status); return fail('user'); }
         const u = await ur.json();
         const name = String(u.global_name || u.username || '').slice(0, 60);
         const cookies = [clear, userCookie(makeUserSession({ id: u.id, name, avatar: u.avatar || '' }), 7 * 86400)];
         if (purpose === 'a') {
           // الدخول للوحة: يجب أن يملك العضو رول الإدارة في السيرفر (يُفحص عبر البوت)
-          const member = await discordApi('GET', `/guilds/${D.guildId}/members/${u.id}`);
-          if (!member || !Array.isArray(member.roles) || !member.roles.includes(ADMIN_ROLE_ID)) {
-            console.warn('Admin login denied for', u.id);
-            return fail();
-          }
+          const mr = await discordRaw('GET', `/guilds/${D.guildId}/members/${u.id}`);
+          const dcode = mr.data && mr.data.code;
+          if (mr.status === 401) return fail('bottoken');
+          if (mr.status === 403 || dcode === 10004) return fail('noguild');
+          if (mr.status === 404 || dcode === 10007) return fail('notmember');
+          if (mr.status !== 200 || !mr.data || !Array.isArray(mr.data.roles)) return fail('discord');
+          if (!mr.data.roles.includes(ADMIN_ROLE_ID)) { console.warn('Admin login denied (no role) for', u.id); return fail('norole'); }
           cookies.push(cookie(makeSession({ id: u.id, name }), SESSION_HOURS * 3600));
           return send(res, 302, '', { Location: '/admin', 'Set-Cookie': cookies });
         }
