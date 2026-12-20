@@ -4,23 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>دخول الإدارة | </title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>دخول الإدارة | L-1</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Cairo',system-ui,sans-serif;background:#0a0803;color:#f3ecdd;min-height:100vh;display:grid;place-items:center;
-  background-image:radial-gradient(40% 40% at 20% 10%,rgba(212,174,86,.16),transparent 70%),radial-gradient(40% 40% at 85% 90%,rgba(160,120,40,.12),transparent 70%)}
-.card{width:min(92vw,400px);background:rgba(24,19,8,.85);border:1px solid rgba(212,174,86,.35);border-radius:22px;padding:34px 28px;box-shadow:0 0 40px rgba(212,174,86,.12)}
-h1{font-size:24px;color:#f7e6bb;text-align:center;margin-bottom:6px}
-p.sub{text-align:center;color:#a89f8b;font-size:14px;margin-bottom:24px}
-.dbtn{display:block;text-align:center;text-decoration:none;margin-top:10px;padding:14px;border-radius:12px;font-weight:800;font-size:16px;color:#140f04;background:linear-gradient(135deg,#f7e6bb,#d4ae56)}
+body{font-family:'Cairo',system-ui,sans-serif;background:#03080a;color:#ddeef3;min-height:100vh;display:grid;place-items:center;
+  background-image:radial-gradient(40% 40% at 20% 10%,rgba(86,181,212,.16),transparent 70%),radial-gradient(40% 40% at 85% 90%,rgba(40,134,160,.12),transparent 70%)}
+.card{width:min(92vw,400px);background:rgba(7,21,25,.85);border:1px solid rgba(86,181,212,.35);border-radius:22px;padding:34px 28px;box-shadow:0 0 40px rgba(86,181,212,.12)}
+h1{font-size:24px;color:#bbe7f7;text-align:center;margin-bottom:6px}
+p.sub{text-align:center;color:#8ba1a8;font-size:14px;margin-bottom:24px}
+.dbtn{display:block;text-align:center;text-decoration:none;margin-top:10px;padding:14px;border-radius:12px;font-weight:800;font-size:16px;color:#031115;background:linear-gradient(135deg,#bbe7f7,#56b5d4)}
 .err{margin-top:14px;color:#ff8d98;text-align:center;font-size:14px;min-height:20px}
+.ltr{direction:ltr;unicode-bidi:isolate}
 </style>
 </head>
 <body>
 <div class="card">
   <h1>🔐 لوحة التحكم</h1>
-  <p class="sub">Top Store — الدخول لأصحاب رول الإدارة فقط</p>
+  <p class="sub"><span class="ltr">L-1 Police Mod</span> — الدخول لأصحاب رول الإدارة فقط</p>
   <a class="dbtn" href="/auth/discord?next=admin">الدخول عبر ديسكورد</a>
   <div class="err" id="e"></div>
 </div>
@@ -29,15 +31,6 @@ if (new URLSearchParams(location.search).has('denied')) {
   document.getElementById('e').textContent = '⛔ حسابك لا يملك رول الإدارة، أو تعذر التحقق منه.';
   history.replaceState(null, '', '/admin');
 }
-/* نصوص الصفحة تتعدل من اللوحة ← الموقع ← نصوص الموقع */
-fetch('/api/site', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
-  const map = d.texts || {}; if (!Object.keys(map).length) return;
-  const w = document.createTreeWalker(document.querySelector('.card'), NodeFilter.SHOW_TEXT); let n;
-  while ((n = w.nextNode())) {
-    const raw = n.nodeValue, k = raw.replace(/\s+/g, ' ').trim();
-    if (k && Object.prototype.hasOwnProperty.call(map, k)) { const m = /^(\s*)[\s\S]*?(\s*)$/.exec(raw); n.nodeValue = m[1] + map[k] + m[2]; }
-  }
-}).catch(() => {});
 </script>
 </body>
 </html>

@@ -11,23 +11,23 @@
  */
 const fs = require('fs');
 const path = require('path');
-const common = require('./common');
-const { sendAlert } = require('./alerts');
-common.loadEnv(__dirname);
+(function loadEnv() {
+  const f = path.join(__dirname, '.env');
+  if (!fs.existsSync(f)) return;
+  for (const line of fs.readFileSync(f, 'utf8').split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
+    if (m && process.env[m[1]] === undefined) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
+  }
+})();
 
-const { Client, GatewayIntentBits, SlashCommandBuilder, PermissionFlagsBits, EmbedBuilder, ActivityType, MessageFlags, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
+const { Client, GatewayIntentBits, SlashCommandBuilder, PermissionFlagsBits, EmbedBuilder, ActivityType, MessageFlags } = require('discord.js');
 
 const TOKEN = process.env.DISCORD_BOT_TOKEN;
-const KEY = process.env.INTERNAL_API_KEY || (TOKEN ? common.derive(TOKEN, 'internal') : '');
-/* أيدي السيرفر: من .env أو من إعدادات اللوحة (discord.json) أو تلقائياً لو البوت في سيرفر واحد */
-function configuredGuild() {
-  if (process.env.DISCORD_GUILD_ID) return process.env.DISCORD_GUILD_ID;
-  try { const g = JSON.parse(fs.readFileSync(path.join(common.dataDir(__dirname).dir, 'discord.json'), 'utf8')).guildId; if (/^\d{17,20}$/.test(g || '')) return g; } catch {}
-  return '';
-}
+const GUILD_ID = process.env.DISCORD_GUILD_ID;
+const KEY = process.env.INTERNAL_API_KEY;
 const SITE = (process.env.SITE_URL || `http://127.0.0.1:${process.env.PORT || 3000}`).replace(/\/$/, '');
-if (!TOKEN) {
-  console.error('❌ لازم تضع DISCORD_BOT_TOKEN في ملف .env');
+if (!TOKEN || !GUILD_ID || !KEY) {
+  console.error('❌ لازم تضبط DISCORD_BOT_TOKEN و DISCORD_GUILD_ID و INTERNAL_API_KEY في .env (عبّئ ملف .env)');
   process.exit(1);
 }
 
@@ -36,14 +36,13 @@ async function site(method, url, body) {
     method, headers: { Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(8000),
   });
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) { const e = new Error('site ' + r.status); e.status = r.status; e.data = data; throw e; }
-  return data;
+  if (!r.ok) throw new Error('site ' + r.status);
+  return r.json();
 }
 const fmtMs = (ms) => `${Math.floor(ms / 60000)} دقيقة و${String(Math.ceil((ms % 60000) / 1000)).padStart(2, '0')} ثانية`;
 
 const commands = [
-  new SlashCommandBuilder().setName('نتيجتي').setDescription('اعرض نتيجة اختبار HP1 الأخيرة الخاصة بك'),
+  new SlashCommandBuilder().setName('نتيجتي').setDescription('اعرض نتيجة اختبار L-1 الأخيرة الخاصة بك'),
   new SlashCommandBuilder().setName('فك-الانتظار').setDescription('فك مدة الانتظار عن متقدم (للإدارة)')
     .addUserOption((o) => o.setName('العضو').setDescription('المتقدم').setRequired(true))
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild),
@@ -51,64 +50,14 @@ const commands = [
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds] }); // لا يحتاج أي Privileged Intent
 
-/* مراقبة الموقع: كل 30 ثانية نفحص /health؛ بعد 3 فشلات متتالية ينرسل تنبيه، وعند الرجوع ينرسل إشعار */
-let siteFails = 0, siteDownSince = 0;
-async function checkSite() {
-  let ok = false;
-  try { const r = await fetch(SITE + '/health', { signal: AbortSignal.timeout(8000), cache: 'no-store' }); ok = r.ok; } catch {}
-  if (ok) {
-    if (siteDownSince) {
-      const mins = Math.max(1, Math.round((Date.now() - siteDownSince) / 60000));
-      sendAlert(__dirname, { title: '✅ رجع الموقع للعمل', text: `كان متوقفاً حوالي ${mins} دقيقة.`, color: 0x2ecc71, key: 'site-up', cooldownMs: 0 });
-    }
-    siteFails = 0; siteDownSince = 0; return;
-  }
-  siteFails++;
-  if (siteFails === 3) {
-    siteDownSince = Date.now() - 60_000;
-    sendAlert(__dirname, { title: '🔴 الموقع لا يستجيب', text: `فشل فحص ${SITE}/health ثلاث مرات متتالية.\nراجع الاستضافة (Logs) أو أعد تشغيل الخدمة.`, key: 'site-down', cooldownMs: 0 });
-  }
-}
-
 client.once('ready', async () => {
-  setTimeout(() => { checkSite(); setInterval(checkSite, 30_000); }, 60_000); // نعطي الموقع دقيقة يقوم
-  client.user.setActivity('اختبارات HP1 Police Mod', { type: ActivityType.Watching });
-  const gid = configuredGuild() || (client.guilds.cache.size === 1 ? client.guilds.cache.first().id : '');
-  if (!gid) { console.error('❌ ما قدرت أحدد السيرفر: حدد أيدي السيرفر من اللوحة ← إعدادات خاصة (البوت في ' + client.guilds.cache.size + ' سيرفر).'); return; }
-  const guild = await client.guilds.fetch(gid);
+  client.user.setActivity('اختبارات L-1 Police Mod', { type: ActivityType.Watching });
+  const guild = await client.guilds.fetch(GUILD_ID);
   await guild.commands.set(commands);
   console.log(`✅ البوت شغّال: ${client.user.tag} — تم تسجيل الأوامر في ${guild.name}`);
 });
 
-/* زر «إرسال إشعار للعضو» تحت نتيجة المتقدم في روم النتائج */
-async function handleNotifyButton(i) {
-  await i.deferReply({ flags: MessageFlags.Ephemeral });
-  const doneRow = (label) => new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId('done').setLabel(label).setStyle(ButtonStyle.Secondary).setDisabled(true));
-  try {
-    const r = await site('POST', '/internal/notify', { submissionId: i.customId.slice('notify:'.length), userId: i.user.id });
-    await i.message.edit({ components: [doneRow(`✅ تم إشعار العضو (${r.passed ? 'ناجح' : 'راسب'}) بواسطة ${i.user.displayName || i.user.username}`)] }).catch(() => {});
-    return i.editReply(`✅ تم إرسال إشعار ${r.passed ? 'النجاح' : 'الرسوب'} للعضو في الخاص.`);
-  } catch (e) {
-    if (e.status === 403) return i.editReply('⛔ ما عندك صلاحية (تحتاج الوصول لخانة «نتائج المتقدمين» في لوحة التحكم).');
-    if (e.status === 404) return i.editReply('⚠️ هذه النتيجة غير موجودة (ممكن انحذفت من اللوحة).');
-    if (e.status === 409) {
-      await i.message.edit({ components: [doneRow('✅ تم إشعار العضو مسبقاً')] }).catch(() => {});
-      return i.editReply('ℹ️ تم إرسال الإشعار لهذا العضو مسبقاً.');
-    }
-    if (e.status === 502) return i.editReply('⚠️ تعذر الإرسال — غالباً الخاص مقفل عند العضو أو ما هو في السيرفر. تقدر تكلمه يدوياً.');
-    throw e;
-  }
-}
-
 client.on('interactionCreate', async (i) => {
-  if (i.isButton() && i.customId.startsWith('notify:')) {
-    return handleNotifyButton(i).catch((e) => {
-      console.error(e);
-      const msg = '⚠️ تعذر الاتصال بالموقع، حاول لاحقاً.';
-      (i.deferred || i.replied ? i.editReply(msg) : i.reply({ content: msg, flags: MessageFlags.Ephemeral })).catch(() => {});
-    });
-  }
   if (!i.isChatInputCommand()) return;
   try {
     if (i.commandName === 'نتيجتي') {
@@ -116,15 +65,13 @@ client.on('interactionCreate', async (i) => {
       const d = await site('GET', `/internal/result?discord=${i.user.id}`);
       if (!d.latest) return i.editReply('ما عندك أي محاولة مسجلة بعد. ادخل الموقع وسجّل دخولك بديسكورد لبدء الاختبار.');
       const l = d.latest;
-      const e = new EmbedBuilder().setTitle('نتيجة اختبار HP1 Police Mod').setColor(l.passed ? 0x6fbf73 : 0xd6606c)
+      const e = new EmbedBuilder().setTitle('نتيجة اختبار L-1 Police Mod').setColor(l.passed ? 0x6fbf73 : 0xd6606c)
         .addFields(
           { name: 'النتيجة', value: `${l.correctCount}/${l.total} (${l.percent}%)`, inline: true },
           { name: 'الحالة', value: l.passed ? '✅ ناجح' : '❌ راسب', inline: true },
           { name: 'عدد المحاولات', value: String(d.attempts), inline: true },
-          ...(l.passed ? [{ name: 'حالة الطلب', value: ({ pending: '⏳ قيد المراجعة', interview: '🎤 مقابلة', accepted: '✅ مقبول', rejected: '⛔ مرفوض نهائياً' })[l.status] || '⏳ قيد المراجعة', inline: true }] : []),
         ).setTimestamp(l.at);
-      if (d.locked) e.setFooter({ text: 'إعادة الاختبار غير متاحة (اجتزت الاختبار)' });
-      else if (d.remainingMs > 0) e.setFooter({ text: `إعادة الاختبار بعد: ${fmtMs(d.remainingMs)}` });
+      if (!l.passed && d.remainingMs > 0) e.setFooter({ text: `إعادة الاختبار بعد: ${fmtMs(d.remainingMs)}` });
       return i.editReply({ embeds: [e] });
     }
     if (i.commandName === 'فك-الانتظار') {

@@ -1,10 +1,10 @@
 {
-  "name": "hp1-police-mod-site",
+  "name": "l1-police-mod-site",
   "version": "1.0.0",
   "private": true,
-  "description": "موقع HP1 Police Mod مع لوحة تحكم (بدون مكتبات خارجية)",
+  "description": "موقع L-1 Police Mod مع لوحة تحكم (بدون مكتبات خارجية)",
   "scripts": {
-    "start": "node start.js",
+    "start": "node server.js",
     "bot": "node bot.js"
   },
   "engines": {

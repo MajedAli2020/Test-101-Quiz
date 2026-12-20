@@ -4,35 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>لوحة التحكم | Top Store</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>لوحة التحكم | L-1</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--gold:#d4ae56;--gold-lt:#f7e6bb;--ink:#0a0803;--panel:#171205;--line:rgba(212,174,86,.25);--txt:#f3ecdd;--muted:#a89f8b;--ok:#6fbf73;--bad:#d6606c}
+:root{--gold:#56b5d4;--gold-lt:#bbe7f7;--ink:#03080a;--panel:#041318;--line:rgba(86,181,212,.25);--txt:#ddeef3;--muted:#8ba1a8;--ok:#6fbf73;--bad:#d6606c}
 body{font-family:'Cairo',system-ui,sans-serif;background:var(--ink);color:var(--txt);min-height:100vh;
-  background-image:radial-gradient(40% 30% at 15% 0%,rgba(212,174,86,.12),transparent 70%)}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,8,3,.92);backdrop-filter:blur(8px);z-index:10}
+  background-image:radial-gradient(40% 30% at 15% 0%,rgba(86,181,212,.12),transparent 70%)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(3,8,10,.92);backdrop-filter:blur(8px);z-index:10}
 header h1{font-size:19px;color:var(--gold-lt)}
 main{max-width:980px;margin:0 auto;padding:22px 16px 90px}
 .tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
 .tab{padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-weight:700;cursor:pointer}
-.tab.active{background:linear-gradient(135deg,#f7e6bb,#d4ae56);color:#140f04;border-color:transparent}
+.tab.active{background:linear-gradient(135deg,#bbe7f7,#56b5d4);color:#031115;border-color:transparent}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
-.btn{padding:9px 16px;border-radius:10px;border:0;font:inherit;font-weight:700;cursor:pointer;color:#140f04;background:linear-gradient(135deg,#f7e6bb,#d4ae56)}
+.btn{padding:9px 16px;border-radius:10px;border:0;font:inherit;font-weight:700;cursor:pointer;color:#031115;background:linear-gradient(135deg,#bbe7f7,#56b5d4)}
 .btn.sec{background:transparent;color:var(--gold-lt);border:1px solid var(--line)}
 .btn.danger{background:transparent;color:#ff8d98;border:1px solid rgba(214,96,108,.5)}
 .btn.sm{padding:5px 10px;font-size:13px}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-input[type=text],input[type=number],input[type=search],textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0f0b04;color:var(--txt);font:inherit;outline:none}
+input[type=text],input[type=number],input[type=search],textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#030d10;color:var(--txt);font:inherit;outline:none}
 input:focus,textarea:focus{border-color:var(--gold)}
 textarea{resize:vertical;min-height:54px}
-select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0f0b04;color:var(--txt);font:inherit;outline:none}
-.qtools select{width:auto;padding:5px 8px;font-size:13px}
 .row{display:flex;gap:8px;align-items:center;margin-top:8px}
 .row input[type=radio]{accent-color:var(--gold);width:18px;height:18px;flex:none}
 .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--gold);font-weight:800}
 .qtools{display:flex;gap:6px}
-.savebar{position:fixed;bottom:0;right:0;left:0;padding:12px 18px;background:rgba(10,8,3,.95);border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:center;z-index:20}
+.savebar{position:fixed;bottom:0;right:0;left:0;padding:12px 18px;background:rgba(3,8,10,.95);border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:center;z-index:20}
 .dirty{color:var(--gold-lt);font-size:14px}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .stat{flex:1;min-width:120px;text-align:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
@@ -46,67 +45,67 @@ select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--li
 .det div{margin-bottom:8px}.det .ok{color:var(--ok)}.det .bad{color:#ff8d98}
 label.f{display:block;color:var(--gold);font-weight:700;margin:14px 0 6px}
 .hint{color:var(--muted);font-size:13px;margin-top:4px}
-#toast{position:fixed;top:78px;left:50%;transform:translateX(-50%);background:#1d1707;border:1px solid var(--gold);color:var(--gold-lt);padding:10px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+#toast{position:fixed;top:78px;left:50%;transform:translateX(-50%);background:#06171e;border:1px solid var(--gold);color:var(--gold-lt);padding:10px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
 #toast.show{opacity:1}#toast.err{border-color:var(--bad);color:#ff8d98}
 .empty{text-align:center;color:var(--muted);padding:30px}
-.tab.locked{opacity:.55;border-style:dashed}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.chip{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-weight:700;cursor:pointer;font-size:14px}
-.chip.active{background:rgba(212,174,86,.18);color:var(--gold-lt);border-color:var(--gold)}
-.chip.add{border-style:dashed;color:var(--gold)}
-.rrow{display:flex;gap:8px;align-items:flex-start;margin-top:8px}
-.rrow .num{color:var(--gold);font-weight:800;min-width:34px;padding-top:10px;text-align:center;direction:ltr}
-.rrow textarea{min-height:48px}
-.rrow .qtools{flex:none;padding-top:6px}
-.contact-card{display:flex;gap:14px;align-items:flex-start}
-.contact-card .pic{width:72px;height:72px;border-radius:50%;object-fit:cover;background:#0f0b04;border:2px solid var(--gold);flex:none;display:grid;place-items:center;color:var(--gold);font-size:26px;overflow:hidden}
-.contact-card .pic img{width:100%;height:100%;object-fit:cover}
-.contact-card .fields{flex:1;display:grid;gap:8px;min-width:0}
-.perm{border-style:dashed;margin-top:26px}
-.permgrid{margin-top:10px;display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-.permgrid label{display:flex;align-items:center;gap:8px;cursor:pointer;padding:6px 8px;border-radius:8px;border:1px solid transparent}
-.permgrid label:hover{border-color:var(--line)}
-.permgrid input{accent-color:var(--gold);width:17px;height:17px}
-.cgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:12px}
-.citem{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#0f0b04}
-.citem input[type=color]{width:46px;height:38px;padding:0;border:1px solid var(--line);border-radius:8px;background:transparent;cursor:pointer;flex:none}
-.citem b{display:block;font-size:14px}.citem small{color:var(--muted);font-size:12px}.citem code{margin-inline-start:auto;direction:ltr;color:var(--muted);font-size:12px}
-.dpic{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#0f0b04;border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:30px;overflow:hidden;flex:none}
-.dpic img{width:100%;height:100%;object-fit:cover}
-.dbg{width:200px;height:112px;border-radius:12px;border:1px solid var(--line);background:#0f0b04 center/cover no-repeat;flex:none;display:grid;place-items:center;color:var(--gold);font-size:28px}
-.dline{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.dline .fields{flex:1;min-width:200px;display:grid;gap:8px}
-input[type=range]{width:100%;accent-color:var(--gold)}
-.prev{border-radius:16px;border:1px solid var(--line);overflow:hidden;position:relative;margin-top:12px;min-height:190px}
-.prev .pbg{position:absolute;inset:0;background-size:cover;background-position:center}
-.prev .pin{position:relative;padding:16px}
-.prev .ph{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px}
-.prev .ph img{width:38px;height:38px;border-radius:50%;object-fit:cover}
-.prev .pbtn{display:inline-block;padding:8px 18px;border-radius:99px;font-weight:800;margin-top:12px;border:0}
-.prev .pcard{margin-top:12px;padding:12px 14px;border-radius:14px}
-.lockcard{text-align:center;padding:50px 20px;color:var(--muted)}
-.lockcard b{display:block;font-size:42px;margin-bottom:8px}
-@media(max-width:600px){.contact-card{flex-direction:column;align-items:stretch}.contact-card .pic{align-self:center}}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+select{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--txt);font:inherit;outline:none}
+select:focus{border-color:var(--gold)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.toolbar .grow{flex:1;min-width:240px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{padding:8px 16px;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;cursor:pointer}
+.seg button.on{background:linear-gradient(135deg,var(--gold-lt),var(--gold));color:#031318}
+.sec-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:16px;overflow:hidden}
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.025)}
+.sec-head b{color:var(--gold-lt)}.sec-head small{color:var(--muted)}
+.sec-body{padding:10px;min-height:56px}
+.sec-body.over{outline:2px dashed var(--gold);outline-offset:-6px}
+.sec-empty{color:var(--muted);text-align:center;padding:14px;font-size:14px}
+.mrow{display:grid;grid-template-columns:auto 46px minmax(150px,1.5fr) minmax(130px,1fr) minmax(120px,.9fr) auto;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:rgba(255,255,255,.02)}
+.mrow.dragging{opacity:.35}.mrow.dropbefore{box-shadow:0 -3px 0 var(--gold)}.mrow.dropafter{box-shadow:0 3px 0 var(--gold)}
+.mrow.off{opacity:.62}
+.grip{cursor:grab;color:var(--muted);font-size:20px;padding:0 4px;user-select:none;touch-action:none}
+.av{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--line);background:var(--ink)}
+.mid{font-size:11px;color:var(--muted);direction:ltr;text-align:right;margin-top:3px}
+.chip{display:inline-block;margin-top:4px;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.chip.warn{background:rgba(255,196,87,.13);color:#ffd58a}.chip.bad{background:rgba(214,96,108,.15);color:#ff8d98}
+.mtools{display:flex;gap:5px}
+.r2{display:grid;grid-template-columns:auto 70px 1.2fr 1.4fr 1fr auto;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:rgba(255,255,255,.02)}
+.r2s{display:grid;grid-template-columns:1.6fr 1fr auto auto;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:rgba(255,255,255,.02)}
+.r2s label.chk{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:13px;white-space:nowrap}
+@media(max-width:820px){.mrow{grid-template-columns:auto 46px 1fr}.mrow>.c-rank,.mrow>.c-sec,.mrow>.mtools{grid-column:1/-1}
+ .r2,.r2s{grid-template-columns:1fr 1fr}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header>
-  <h1 style="display:flex;align-items:center;gap:10px"><img src="/logo.png" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover"> لوحة تحكم Top Store</h1>
-  <div style="display:flex;gap:8px"><a class="btn sec sm" id="backSite" href="/" style="text-decoration:none">← الرجوع للموقع</a><button class="btn sec sm" id="logout">تسجيل خروج</button></div>
+  <h1>⚙️ لوحة تحكم <span class="ltr">L-1 Police Mod</span></h1>
+  <div style="display:flex;gap:8px"><a class="btn sec sm" href="/" target="_blank" style="text-decoration:none">عرض الموقع</a><button class="btn sec sm" id="logout">تسجيل خروج</button></div>
 </header>
 <main>
-  <div class="tabs" id="tabs"></div>
-  <div class="pane" id="pane-questions"><section id="questions"></section><div class="permslot" data-tab="questions"></div></div>
-  <div class="pane" id="pane-settings" hidden><section id="settings"></section><div class="permslot" data-tab="settings"></div></div>
-  <div class="pane" id="pane-subs" hidden><section id="subs"></section><div class="permslot" data-tab="subs"></div></div>
-  <div class="pane" id="pane-site" hidden><section id="site"></section><div class="permslot" data-tab="site"></div></div>
-  <div class="pane" id="pane-design" hidden><section id="design"></section><div class="permslot" data-tab="design"></div></div>
-  <div class="pane" id="pane-owner" hidden><section id="owner"></section></div>
+  <div class="tabs">
+    <button class="tab active" data-t="questions">الأسئلة</button>
+    <button class="tab" data-t="settings">الإعدادات</button>
+    <button class="tab" data-t="subs">نتائج المتقدمين</button>
+    <button class="tab" data-t="staff">الطاقم الإداري</button>
+  </div>
+  <section id="questions"></section>
+  <section id="settings" hidden></section>
+  <section id="subs" hidden></section>
+  <section id="staff" hidden></section>
 </main>
 <div class="savebar" id="savebar" hidden>
   <span class="dirty">⚠️ لديك تغييرات غير محفوظة</span>
-  <button class="btn" id="saveBtn">حفظ</button>
-  <button class="btn sec" id="discardBtn">تراجع</button>
+  <button class="btn" id="saveQ">حفظ الأسئلة</button>
+  <button class="btn sec" id="discardQ">تراجع</button>
+</div>
+<div class="savebar" id="staffbar" hidden>
+  <span class="dirty">⚠️ لديك تغييرات غير محفوظة في الطاقم</span>
+  <button class="btn" id="saveS">حفظ الطاقم</button>
+  <button class="btn sec" id="discardS">تراجع</button>
 </div>
 <div id="toast"></div>
 <script>
@@ -125,7 +124,7 @@ function h(tag, props = {}, ...kids) {
 async function api(path, method = 'GET', body) {
   const r = await fetch('/admin/api/' + path, {
     method,
-    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'hp1-admin' },
+    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'l1-admin' },
     body: body === undefined ? undefined : JSON.stringify(body)
   });
   if (r.status === 401) { location.reload(); throw new Error('انتهت الجلسة'); }
@@ -140,99 +139,28 @@ function toast(msg, err) {
 }
 const fmtDate = (ms) => new Date(ms).toLocaleString('ar-SA', { dateStyle: 'medium', timeStyle: 'short' });
 
-/* ---------- tabs / dirty / lock ---------- */
-const TAB_LABELS = { questions: 'الأسئلة', settings: 'الإعدادات', subs: 'نتائج المتقدمين', site: '⚙️ إعدادات الموقع', design: '🎨 تصميم الموقع', owner: '🔒 إعدادات خاصة' };
-const TAB_ORDER = ['questions', 'settings', 'subs', 'site', 'design', 'owner'];
-let ME = { isOwner: false, tabs: {} }, curTab = 'questions', siteSub = 'rules';
-const access = (t) => t === 'owner' || !ME.tabs || ME.tabs[t] !== false;
-const DIRTY = {}, SAVERS = {};
-const barKey = () => curTab === 'questions' ? 'questions' : curTab === 'site' ? siteSub : curTab === 'design' ? 'design' : null;
-function setDirty(k, v) { DIRTY[k] = v; refreshBar(); }
-function refreshBar() { const k = barKey(); $('#savebar').hidden = !(k && DIRTY[k]); }
-$('#saveBtn').addEventListener('click', () => { const k = barKey(); if (k && SAVERS[k]) SAVERS[k].save(); });
-$('#discardBtn').addEventListener('click', () => { const k = barKey(); if (k && SAVERS[k]) SAVERS[k].discard(); });
-window.addEventListener('beforeunload', (e) => { if (Object.values(DIRTY).some(Boolean)) { e.preventDefault(); e.returnValue = ''; } });
-
-function renderTabs() {
-  const box = $('#tabs'); box.replaceChildren();
-  TAB_ORDER.forEach(t => {
-    const locked = !access(t);
-    let label = TAB_LABELS[t];
-    if (t === 'owner' && ME.isOwner) label = '👑 إعدادات خاصة';
-    box.append(h('button', { class: 'tab' + (t === curTab ? ' active' : '') + (locked ? ' locked' : ''), onclick: () => showTab(t) },
-      (locked ? '🔒 ' : '') + label));
-  });
-}
-function lockPane(t) {
-  $('#' + t).replaceChildren(h('div', { class: 'card lockcard' }, h('b', {}, '🔒'), 'ما عندك صلاحية لهذه الخانة.', h('div', { class: 'hint' }, 'تواصل مع المالك لإعطائك الرول المناسب.')));
-  document.querySelector(`.permslot[data-tab="${t}"]`)?.replaceChildren();
-}
-function showTab(t) {
-  curTab = t; renderTabs();
-  TAB_ORDER.forEach(id => $('#pane-' + id).hidden = id !== t);
-  refreshBar();
-  if (!access(t)) return lockPane(t);
-  if (t === 'subs') loadSubs();
-  if (t === 'owner') loadOwner();
-  if (t === 'site') loadSite();
-  if (t === 'design') loadDesign();
-  renderPerm(t);
-}
-$('#backSite').addEventListener('click', (e) => {
-  // رجوع لنفس صفحة الموقع اللي جيت منها بدل ما يفتح الموقع من جديد
-  try {
-    if (document.referrer && new URL(document.referrer).origin === location.origin && !document.referrer.includes('/admin') && history.length > 1) { e.preventDefault(); history.back(); }
-  } catch {}
-});
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b));
+  ['questions', 'settings', 'subs', 'staff'].forEach(id => $('#' + id).hidden = id !== b.dataset.t);
+  $('#savebar').hidden = !(b.dataset.t === 'questions' && dirty);
+  $('#staffbar').hidden = !(b.dataset.t === 'staff' && stDirty);
+  if (b.dataset.t === 'subs') loadSubs();
+  if (b.dataset.t === 'staff' && !ST) loadStaff();
+}));
 $('#logout').addEventListener('click', async () => { try { await api('logout', 'POST'); } finally { location.href = '/admin'; } });
 
-/* ---------- صلاحيات الخانة (تظهر للمالك فقط، تحت كل خانة) ---------- */
-let ROLES = null;
-async function renderPerm(tab) {
-  const slot = document.querySelector(`.permslot[data-tab="${tab}"]`);
-  if (!slot) return;
-  slot.replaceChildren();
-  if (!ME.isOwner) return;
-  let perms;
-  try {
-    if (!ROLES) { const d = await api('owner/roles'); ROLES = d.roles || []; }
-    perms = await api('owner/perms');
-  } catch (e) { return; }
-  const everyone = perms[tab] === null, sel = new Set(perms[tab] || []);
-  const grid = h('div', { class: 'permgrid' });
-  const all = h('input', { type: 'checkbox', checked: everyone });
-  const boxes = [];
-  const sync = () => boxes.forEach(b => b.disabled = all.checked);
-  const known = new Set(ROLES.map(r => r.id));
-  [...ROLES, ...[...sel].filter(id => !known.has(id)).map(id => ({ id, name: 'رول (أيدي ' + id.slice(-4) + ')' }))].forEach(r => {
-    const cb = h('input', { type: 'checkbox', checked: sel.has(r.id), onchange: (e) => e.target.checked ? sel.add(r.id) : sel.delete(r.id) });
-    boxes.push(cb);
-    grid.append(h('label', {}, cb, h('span', { style: 'width:11px;height:11px;border-radius:50%;flex:none;background:' + (r.color || '#99aab5') }), r.name));
-  });
-  all.addEventListener('change', sync); sync();
-  slot.append(h('div', { class: 'card perm' },
-    h('div', { class: 'qhead' }, h('span', {}, '🔑 صلاحيات هذه الخانة'), h('span', { class: 'hint', style: 'margin:0' }, 'تظهر لك أنت (المالك) فقط')),
-    h('div', { class: 'hint' }, 'حدد الرولات اللي تقدر تفتح هذه الخانة. اللي ما معه أي رول منها يطلع له 🔒 على الخانة ولا يقدر يعدل فيها.'),
-    h('label', { style: 'display:flex;gap:8px;align-items:center;margin-top:12px;cursor:pointer;font-weight:700;color:var(--gold-lt)' }, all, 'كل من يدخل لوحة التحكم (بدون تقييد)'),
-    ROLES.length ? grid : h('div', { class: 'hint', style: 'color:#ff8d98' }, 'تعذّر جلب رولات السيرفر.'),
-    h('div', { style: 'margin-top:14px' }, h('button', { class: 'btn', onclick: async () => {
-      if (!all.checked && !sel.size && !confirm('ما اخترت أي رول — الخانة بتكون لك أنت فقط. متأكد؟')) return;
-      try { await api('owner/perms/' + tab, 'PUT', { roleIds: all.checked ? null : [...sel] }); toast('✅ تم حفظ صلاحيات الخانة'); }
-      catch (e) { toast(e.message, true); }
-    } }, 'حفظ الصلاحيات'))));
-}
-
 /* ---------- questions ---------- */
-let Q = [], saved = '';
-function markDirty() { setDirty('questions', JSON.stringify(Q) !== saved); }
+let Q = [], saved = '', dirty = false;
+function markDirty() {
+  dirty = JSON.stringify(Q) !== saved;
+  $('#savebar').hidden = !dirty;
+}
 function renderQ() {
   const box = $('#questions'); box.replaceChildren();
   box.append(h('div', { class: 'row', style: 'justify-content:space-between;margin:0 0 14px' },
     h('div', { class: 'hint' }, `عدد الأسئلة: ${Q.length} — اختر الدائرة بجانب الإجابة الصحيحة.`),
-    h('div', { class: 'row' },
-      h('button', { class: 'btn sec', onclick: exportQ }, '⬇️ تصدير'),
-      h('button', { class: 'btn sec', onclick: importQ }, '⬆️ استيراد'),
-      h('button', { class: 'btn', onclick: () => { Q.push({ question: '', options: ['', '', ''], correct: 0 }); renderQ(); markDirty(); window.scrollTo(0, document.body.scrollHeight); } }, '＋ سؤال جديد'))));
+    h('button', { class: 'btn', onclick: () => { Q.push({ question: '', options: ['', '', ''], correct: 0 }); renderQ(); markDirty(); window.scrollTo(0, document.body.scrollHeight); } }, '＋ سؤال جديد')));
   Q.forEach((q, i) => {
     const card = h('div', { class: 'card' });
     card.append(h('div', { class: 'qhead' }, h('span', {}, `سؤال ${i + 1}`),
@@ -253,662 +181,279 @@ function renderQ() {
     box.append(card);
   });
 }
-/* تصدير/استيراد بنك الأسئلة (الاستيراد يحمّل الأسئلة للمحرر فقط — ما تنحفظ إلا لما تضغط حفظ، وإحصائيات المختبرين ما تتأثر) */
-function exportQ() {
-  const blob = new Blob([JSON.stringify(Q, null, 2)], { type: 'application/json' });
-  const a = h('a', { href: URL.createObjectURL(blob), download: 'questions-' + new Date().toISOString().slice(0, 10) + '.json' });
-  document.body.append(a); a.click(); a.remove();
+async function loadQ() {
+  Q = await api('questions'); saved = JSON.stringify(Q); renderQ(); markDirty();
 }
-function importQ() {
-  const inp = h('input', { type: 'file', accept: 'application/json,.json' });
-  inp.onchange = async () => {
-    try {
-      const data = JSON.parse(await inp.files[0].text());
-      if (!Array.isArray(data) || !data.length) throw new Error('الملف لازم يكون قائمة أسئلة.');
-      if (!confirm(`استبدال الأسئلة الحالية بـ ${data.length} سؤال من الملف؟\nما راح يتغيّر شيء إلا لما تضغط «حفظ». (نزّل نسخة بزر «تصدير» قبل لو تبي.)`)) return;
-      Q = data.map((x) => ({ id: x.id, question: String(x.question || ''), options: (x.options || []).map(String), correct: Number(x.correct) || 0 }));
-      renderQ(); markDirty(); toast('تم تحميل الأسئلة — راجعها ثم اضغط حفظ');
-    } catch (e) { toast('ملف غير صالح: ' + e.message, true); }
-  };
-  inp.click();
-}
-async function loadQ() { Q = await api('questions'); saved = JSON.stringify(Q); renderQ(); markDirty(); }
-SAVERS.questions = {
-  async save() { try { Q = await api('questions', 'PUT', Q); saved = JSON.stringify(Q); renderQ(); markDirty(); toast('✅ تم حفظ الأسئلة'); } catch (e) { toast(e.message, true); } },
-  discard() { Q = JSON.parse(saved); renderQ(); markDirty(); },
-};
+$('#saveQ').addEventListener('click', async () => {
+  try { Q = await api('questions', 'PUT', Q); saved = JSON.stringify(Q); renderQ(); markDirty(); toast('✅ تم حفظ الأسئلة'); }
+  catch (e) { toast(e.message, true); }
+});
+$('#discardQ').addEventListener('click', () => { Q = JSON.parse(saved); renderQ(); markDirty(); });
+window.addEventListener('beforeunload', (e) => { if (dirty || stDirty) { e.preventDefault(); e.returnValue = ''; } });
 
 /* ---------- settings ---------- */
 async function loadSettings() {
   const c = await api('config'); const box = $('#settings'); box.replaceChildren();
-  let chs = null; try { chs = (await api('channels')).channels; } catch {}
   const pass = h('input', { type: 'number', min: 1, max: 100, value: c.passPercent });
   const retry = h('input', { type: 'number', min: 0, max: 10080, value: c.retryMinutes });
-  const qpa = h('input', { type: 'number', min: 1, max: 300, value: c.questionsPerAttempt || 15 });
-  const leave = h('input', { type: 'number', min: 0, max: 50, value: c.leaveLimit || 0 });
-  let alertChan;
-  if (chs) {
-    alertChan = h('select', {}, h('option', { value: '' }, '— رسالة خاصة للمالك —'), chs.map(x => h('option', { value: x.id }, '# ' + x.name)));
-    alertChan.value = chs.some(x => x.id === c.alertChannelId) ? c.alertChannelId : '';
-  } else alertChan = h('input', { type: 'text', placeholder: 'أيدي الروم (اختياري)', value: c.alertChannelId || '', style: 'direction:ltr' });
-  const prm = h('select', {}, h('option', { value: 'allow' }, 'يقدر يعيد الاختبار'), h('option', { value: 'never' }, 'ما يقدر يعيد (خلاص)'));
-  prm.value = c.passRetryMode === 'never' ? 'never' : 'allow';
-  const prmin = h('input', { type: 'number', min: 0, max: 525600, value: c.passRetryMinutes || 0 });
-  const syncPr = () => { prmin.disabled = prm.value === 'never'; prmin.style.opacity = prmin.disabled ? .4 : 1; };
-  prm.onchange = syncPr; syncPr();
-  let chan;
-  if (chs) {
-    chan = h('select', {}, h('option', { value: '' }, '— بدون (حسب ملف .env إن وُجد) —'), chs.map(x => h('option', { value: x.id }, '# ' + x.name)));
-    chan.value = chs.some(x => x.id === c.resultsChannelId) ? c.resultsChannelId : '';
-  } else chan = h('input', { type: 'text', placeholder: 'أيدي الروم (Copy Channel ID)', value: c.resultsChannelId || '' });
-  const pm = h('textarea', { rows: 4, maxLength: 1500 }); pm.value = c.passMessage;
-  const fm = h('textarea', { rows: 4, maxLength: 1500 }); fm.value = c.failMessage;
-  const vars = h('div', { class: 'hint' }, 'المتغيرات: {name} الاسم · {mention} منشن العضو · {percent} النسبة · {correct} الإجابات الصحيحة · {total} عدد الأسئلة · {pass_percent} نسبة النجاح المطلوبة · {minutes} مدة الانتظار. اترك الخانة فاضية لرجوع النص الافتراضي.');
   box.append(h('div', { class: 'card' },
     h('label', { class: 'f' }, 'نسبة النجاح (%)'), pass, h('div', { class: 'hint' }, 'الحد الأدنى للنسبة المئوية لاجتياز الاختبار.'),
-    h('label', { class: 'f' }, 'عدد الأسئلة لكل محاولة'), qpa, h('div', { class: 'hint' }, `يسحب الموقع هذا العدد عشوائياً من بنك الأسئلة لكل متقدم في كل محاولة (البنك الآن فيه ${c.bankSize ?? '؟'} سؤال). لو كتبت أكثر من حجم البنك تنعرض كل الأسئلة.`),
     h('label', { class: 'f' }, 'مدة الانتظار بعد الرسوب (بالدقائق)'), retry, h('div', { class: 'hint' }, 'اكتب 0 لإلغاء مدة الانتظار. تُطبَّق من السيرفر على أيدي الديسكورد.'),
-    h('label', { class: 'f' }, 'بعد النجاح: هل يقدر يعيد الاختبار؟'), prm,
-    h('label', { class: 'f' }, 'مدة الانتظار بعد النجاح قبل ما يعيد (بالدقائق)'), prmin, h('div', { class: 'hint' }, 'تنطبق فقط لو اخترت «يقدر يعيد». اكتب 0 ليعيد مباشرة. مثال: 1440 = يوم، 10080 = أسبوع. الإدارة تقدر تفك القفل عن أي عضو من بوت «/فك-الانتظار» أو من النتائج.'),
-    h('label', { class: 'f' }, 'حد مغادرة صفحة الاختبار'), leave, h('div', { class: 'hint' }, 'كل خروج من صفحة الاختبار (تبديل تبويب أو نافذة) يُسجَّل ويظهر للإدارة مع المتقدم. اكتب رقم (مثلاً 3) لإنهاء اختباره تلقائياً بعد تجاوزه، أو 0 للتسجيل والتحذير فقط بدون إنهاء.'),
-    h('label', { class: 'f' }, 'روم تنبيهات الصحة'), alertChan, h('div', { class: 'hint' }, 'ينبّهك لو البوت وقف أو النسخ الاحتياطي فشل أو الموقع أعيد تشغيله. بدون روم ← يوصلك على الخاص.'),
-    h('label', { class: 'f' }, 'روم النتائج'), chan, h('div', { class: 'hint' }, 'الروم اللي يرسل فيه البوت نتيجة كل متقدم، وتحتها زر «إرسال إشعار للعضو». لازم البوت يشوفه وعنده View Channel + Send Messages + Embed Links.'),
-    h('label', { class: 'f' }, 'رسالة الإشعار — للناجح'), pm,
-    h('label', { class: 'f' }, 'رسالة الإشعار — للراسب'), fm, vars,
-    h('div', { class: 'hint' }, 'الرسالة ما تنرسل تلقائياً؛ تنرسل في خاص العضو لما تضغط الزر في روم النتائج.'),
     h('div', { style: 'margin-top:18px' }, h('button', { class: 'btn', onclick: async () => {
-      try { await api('config', 'PUT', { questionsPerAttempt: +qpa.value, leaveLimit: +leave.value || 0, alertChannelId: alertChan.value.trim(), passPercent: +pass.value, retryMinutes: +retry.value, passRetryMode: prm.value, passRetryMinutes: +prmin.value || 0, resultsChannelId: chan.value.trim(), passMessage: pm.value, failMessage: fm.value }); toast('✅ تم حفظ الإعدادات'); }
+      try { await api('config', 'PUT', { passPercent: +pass.value, retryMinutes: +retry.value }); toast('✅ تم حفظ الإعدادات'); }
       catch (e) { toast(e.message, true); }
     } }, 'حفظ الإعدادات'))));
 }
 
 /* ---------- submissions ---------- */
 let S = [];
-const SF = { q: '', status: '', result: '', from: '', to: '' };
-const STATUS_LABELS = { pending: '⏳ قيد المراجعة', interview: '🎤 مقابلة', accepted: '✅ مقبول', rejected: '⛔ مرفوض نهائياً' };
-const statusOf = (s) => s.passed ? (s.status || 'pending') : '';
 async function loadSubs() { S = await api('submissions'); renderSubs(); }
-const flagsText = (f) => [f.leaves ? `خرج من الصفحة ${f.leaves} مرة (${Math.round((f.awayMs || 0) / 1000)} ثانية)` : '', f.copies ? `نسخ ${f.copies}` : '', f.pastes ? `لصق ${f.pastes}` : '',
-  f.menus ? `كليك يمين ${f.menus}` : '', f.resumes ? `حدّث/رجع للصفحة ${f.resumes}` : ''].filter(Boolean).join(' · ') || '—';
-const flagsSuspicious = (f) => (f.leaves || 0) >= 3 || (f.pastes || 0) > 0 || (f.copies || 0) > 0 || (f.awayMs || 0) > 60000;
-function filteredSubs() {
-  const from = SF.from ? new Date(SF.from + 'T00:00:00').getTime() : 0;
-  const to = SF.to ? new Date(SF.to + 'T23:59:59.999').getTime() : Infinity;
-  const q = SF.q.trim();
-  return S.filter(s => (!q || s.name.includes(q) || s.discordId.includes(q) || (s.username || '').includes(q))
-    && (!SF.result || (SF.result === 'pass') === !!s.passed)
-    && (!SF.status || statusOf(s) === SF.status)
-    && s.at >= from && s.at <= to);
-}
-function exportCsv(list) {
-  const esc = (v) => { v = String(v ?? ''); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
-  const head = ['الاسم', 'أيدي الديسكورد', 'اسم الديسكورد', 'العمر', 'الإجابات الصحيحة', 'عدد الأسئلة', 'النسبة %', 'النتيجة', 'حالة الطلب', 'ملاحظة الإدارة', 'آخر تعديل بواسطة', 'مخالفات الاختبار', 'التاريخ'];
-  const rows = list.map(s => [s.name, s.discordId, s.username, s.age, s.correctCount, s.total, s.percent, s.passed ? 'ناجح' : 'راسب',
-    s.passed ? STATUS_LABELS[s.status || 'pending'].replace(/^\S+\s/, '') : '', s.note || '', s.statusBy || '', s.flags ? flagsText(s.flags) : '', new Date(s.at).toLocaleString('en-GB')]);
-  const csv = '\ufeff' + [head, ...rows].map(r => r.map(esc).join(',')).join('\r\n');
-  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-  const el = h('a', { href: url, download: 'hp1-results-' + new Date().toISOString().slice(0, 10) + '.csv' });
-  document.body.append(el); el.click(); el.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
-}
-async function patchSub(s, body, card) {
-  try {
-    const r = await api('submissions/' + s.id, 'PATCH', body);
-    Object.assign(s, { status: r.status, note: r.note, statusBy: r.statusBy, statusAt: r.statusAt });
-    toast('✅ تم الحفظ'); if (card) renderSubList(); renderSubStats();
-  } catch (e) { toast(e.message, true); }
-}
-function renderSubStats() {
-  const box = $('#subStats'); if (!box) return; box.replaceChildren();
-  const passed = S.filter(s => s.passed);
-  const cnt = (st) => passed.filter(s => (s.status || 'pending') === st).length;
-  [['إجمالي المحاولات', S.length, ''], ['ناجحون', passed.length, 'var(--ok)'], ['راسبون', S.length - passed.length, '#ff8d98'],
-   ['قيد المراجعة', cnt('pending'), ''], ['مقابلة', cnt('interview'), ''], ['مقبولون', cnt('accepted'), 'var(--ok)'], ['مرفوضون نهائياً', cnt('rejected'), '#ff8d98']]
-    .forEach(([l, n, c]) => box.append(h('div', { class: 'stat' }, h('b', c ? { style: 'color:' + c } : {}, n), h('span', {}, l))));
-}
-function renderSubs() {
+function renderSubs(filter = '') {
   const box = $('#subs'); box.replaceChildren();
-  box.append(h('div', { class: 'stats', id: 'subStats' }));
-  const field = (label, el) => h('label', { class: 'f', style: 'margin:0;min-width:130px;flex:1' }, label, el);
-  const opt = (v, t) => h('option', { value: v }, t);
-  const sel = (key, opts) => { const e = h('select', { onchange: (ev) => { SF[key] = ev.target.value; renderSubList(); } }, opts.map(([v, t]) => opt(v, t))); e.value = SF[key]; return e; };
-  box.append(h('div', { class: 'card' },
-    h('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;align-items:end' },
-      h('div', { style: 'flex:2;min-width:200px' }, h('input', { type: 'search', placeholder: '🔍 ابحث بالاسم أو أيدي الديسكورد...', value: SF.q, oninput: (e) => { SF.q = e.target.value; renderSubList(); } })),
-      field('النتيجة', sel('result', [['', 'الكل'], ['pass', 'ناجح'], ['fail', 'راسب']])),
-      field('حالة الطلب', sel('status', [['', 'الكل'], ...Object.entries(STATUS_LABELS)])),
-      field('من تاريخ', h('input', { type: 'date', value: SF.from, style: 'width:100%;padding:9px;border-radius:10px;border:1px solid var(--line);background:#0f0b04;color:var(--txt)', onchange: (e) => { SF.from = e.target.value; renderSubList(); } })),
-      field('إلى تاريخ', h('input', { type: 'date', value: SF.to, style: 'width:100%;padding:9px;border-radius:10px;border:1px solid var(--line);background:#0f0b04;color:var(--txt)', onchange: (e) => { SF.to = e.target.value; renderSubList(); } })),
-      h('button', { class: 'btn sm', onclick: () => { const l = filteredSubs(); if (!l.length) return toast('ما فيه نتائج للتصدير', true); exportCsv(l); } }, '⬇️ تصدير Excel')),
-    h('div', { class: 'hint', id: 'subCount' })));
-  box.append(h('div', { id: 'subList' }));
-  renderSubStats(); renderSubList();
-}
-function renderSubList() {
-  const box = $('#subList'); if (!box) return; box.replaceChildren();
-  const list = filteredSubs();
-  $('#subCount').textContent = `عدد النتائج المعروضة: ${list.length} من ${S.length} — التصدير يشمل النتائج المعروضة فقط.`;
+  const passed = S.filter(s => s.passed).length;
+  box.append(h('div', { class: 'stats' },
+    h('div', { class: 'stat' }, h('b', {}, S.length), h('span', {}, 'إجمالي المحاولات')),
+    h('div', { class: 'stat' }, h('b', { style: 'color:var(--ok)' }, passed), h('span', {}, 'ناجحون')),
+    h('div', { class: 'stat' }, h('b', { style: 'color:#ff8d98' }, S.length - passed), h('span', {}, 'راسبون'))));
+  const search = h('input', { type: 'search', placeholder: '🔍 ابحث بالاسم أو أيدي الديسكورد...', value: filter,
+    oninput: (e) => { renderSubs(e.target.value); const n = $('#subs input[type=search]'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); } });
+  box.append(h('div', { style: 'margin-bottom:14px' }, search));
+  const list = S.filter(s => !filter || s.name.includes(filter) || s.discordId.includes(filter));
   if (!list.length) box.append(h('div', { class: 'empty' }, 'لا توجد نتائج.'));
   list.forEach(s => {
     const det = h('div', { class: 'det', hidden: true },
       s.details.map((d, i) => h('div', {}, h('b', {}, `${i + 1}) ${d.question}`), h('br'),
         h('span', { class: d.ok ? 'ok' : 'bad' }, `الإجابة: ${d.chosen ?? 'لم تتم الإجابة'} ${d.ok ? '✅' : '❌'}`),
         d.ok ? '' : h('span', { class: 'meta', style: 'direction:rtl;display:block' }, `الصحيحة: ${d.correct}`))));
-    let review = null;
-    if (s.passed) {
-      const st = h('select', { style: 'width:auto;padding:6px 10px', onchange: (e) => patchSub(s, { status: e.target.value }, true) },
-        Object.entries(STATUS_LABELS).map(([v, t]) => h('option', { value: v }, t)));
-      st.value = s.status || 'pending';
-      const note = h('textarea', { rows: 2, maxLength: 500, placeholder: 'ملاحظة للإدارة (ما تظهر للمتقدم)...', onchange: (e) => patchSub(s, { note: e.target.value }, false) });
-      note.value = s.note || '';
-      review = h('div', { style: 'margin-top:10px;display:grid;gap:8px' },
-        h('div', { class: 'row', style: 'margin:0;align-items:center' }, h('span', { class: 'meta', style: 'margin:0' }, 'حالة الطلب:'), st,
-          s.statusBy ? h('span', { class: 'meta', style: 'margin:0' }, `آخر تعديل: ${s.statusBy} · ${fmtDate(s.statusAt)}`) : null), note);
-    }
     box.append(h('div', { class: 'card' },
       h('div', { class: 'sub-top' },
         h('div', {}, h('b', {}, s.name), ` — ${s.age} سنة `, h('span', { class: 'badge ' + (s.passed ? 'ok' : 'bad') }, `${s.correctCount}/${s.total} (${s.percent}%) ${s.passed ? 'ناجح' : 'راسب'}`),
-          h('div', { class: 'meta' }, `${s.discordId} · ${fmtDate(s.at)}`),
-          s.flags ? h('div', { class: 'badge ' + (flagsSuspicious(s.flags) ? 'bad' : ''), style: 'margin-top:6px;white-space:normal' }, '🚩 ' + flagsText(s.flags)) : null),
+          h('div', { class: 'meta' }, `${s.discordId} · ${fmtDate(s.at)}`)),
         h('div', { class: 'qtools' },
           h('button', { class: 'btn sec sm', onclick: () => det.hidden = !det.hidden }, 'التفاصيل'),
-          h('button', { class: 'btn sec sm', onclick: async () => {
-            try { const r = await api('cooldown/reset', 'POST', { discordId: s.discordId }); toast(r.cleared ? `✅ تم فك الانتظار/القفل (${r.cleared})` : 'ما عليه انتظار'); loadSubs(); } catch (e) { toast(e.message, true); }
+          s.passed ? null : h('button', { class: 'btn sec sm', onclick: async () => {
+            try { const r = await api('cooldown/reset', 'POST', { discordId: s.discordId }); toast(`✅ تم فك الانتظار (${r.cleared})`); loadSubs(); } catch (e) { toast(e.message, true); }
           } }, 'فك الانتظار'),
           h('button', { class: 'btn danger sm', onclick: async () => {
             if (!confirm('حذف هذه النتيجة نهائياً؟')) return;
             try { await api('submissions/' + s.id, 'DELETE'); loadSubs(); } catch (e) { toast(e.message, true); }
           } }, 'حذف'))),
-      review, det));
+      det));
   });
 }
 
-/* ---------- إعدادات خاصة (للمالك فقط — السيرفر يرفض غيره) ---------- */
-async function loadOwner() {
-  const box = $('#owner'); box.replaceChildren();
-  if (!ME.isOwner) {
-    box.append(h('div', { class: 'card empty' }, '🔒 هذه الخانة للمالك فقط.'));
-    return;
-  }
-  let d;
-  try { d = await api('owner/roles'); } catch (e) { box.append(h('div', { class: 'card empty' }, e.message)); return; }
-  const sel = new Set(d.selected);
-  const card = h('div', { class: 'card' });
-  card.append(h('div', { class: 'qhead' }, h('span', {}, 'رولات الدخول للوحة التحكم')),
-    h('div', { class: 'hint' }, 'أي عضو يملك أحد الرولات المحددة يقدر يدخل اللوحة. أنت (المالك) تدخل دائماً بدون رول. ' +
-      (d.isDefault ? 'حالياً مستخدم الرول الافتراضي من إعدادات السيرفر.' : '')));
-  const list = h('div', { style: 'margin-top:12px;display:grid;gap:6px' });
-  const addRow = (id, name, color) => {
-    list.append(h('label', { class: 'row', style: 'margin:0;cursor:pointer' },
-      h('input', { type: 'checkbox', checked: sel.has(id), onchange: (e) => e.target.checked ? sel.add(id) : sel.delete(id) }),
-      h('span', { style: 'width:12px;height:12px;border-radius:50%;flex:none;background:' + (color || '#99aab5') }),
-      h('span', {}, name), h('span', { class: 'meta', style: 'margin:0 auto 0 0' }, id)));
-  };
-  if (d.roles) d.roles.forEach(r => addRow(r.id, r.name, r.color));
-  else card.append(h('div', { class: 'hint', style: 'color:#ff8d98' }, 'تعذّر جلب رولات السيرفر — أضف الأيدي يدوياً.'));
-  // رولات محفوظة لكنها مو ضمن القائمة (أو القائمة ما انجلبت)
-  const shown = new Set((d.roles || []).map(r => r.id));
-  d.selected.filter(id => !shown.has(id)).forEach(id => addRow(id, 'رول (أيدي يدوي)', null));
-  card.append(list);
-  const manual = h('input', { type: 'text', placeholder: 'إضافة رول بالأيدي (Copy Role ID)', inputMode: 'numeric', style: 'direction:ltr' });
-  card.append(h('div', { class: 'row', style: 'margin-top:14px' }, manual, h('button', { class: 'btn sec', onclick: () => {
-    const id = manual.value.trim();
-    if (!/^\d{17,20}$/.test(id)) return toast('أيدي الرول غير صالح', true);
-    sel.add(id); manual.value = ''; addRow(id, 'رول (أيدي يدوي)', null); list.lastChild.querySelector('input').checked = true;
-  } }, 'إضافة')));
-  card.append(h('div', { class: 'hint', style: 'margin-top:12px' }, 'بعد الحفظ تُنهى جلسات باقي الإدارة ويُطلب منهم تسجيل الدخول من جديد.'));
-  card.append(h('div', { style: 'margin-top:16px' }, h('button', { class: 'btn', onclick: async () => {
-    try { await api('owner/roles', 'PUT', { roleIds: [...sel] }); toast('✅ تم حفظ رولات الدخول'); loadOwner(); }
-    catch (e) { toast(e.message, true); }
-  } }, 'حفظ الرولات')));
-  await renderIntroCard(box);
-  box.append(card);
-  await renderDiscordCard(box);
-  await renderBackupCard(box);
-  await renderAuditCard(box);
+
+/* ---------- staff (الطاقم الإداري) ---------- */
+let ST = null, stSaved = '', stDirty = false, stView = 'roster';
+const stMark = () => { stDirty = ST && JSON.stringify(ST.config) !== stSaved; $('#staffbar').hidden = !(stDirty && !$('#staff').hidden); };
+const secMap = () => new Map(ST.config.sections.map(s => [s.id, s]));
+function autoRank(m) {
+  if (m.rankId) { const r = ST.config.ranks.find(x => x.id === m.rankId); if (r) return r; }
+  const info = ST.info[m.discordId]; if (!info) return null;
+  return ST.config.ranks.find(r => r.roleId && (info.roleIds || []).includes(r.roleId)) || null;
 }
-async function renderIntroCard(box) {
-  let st; try { st = await api('owner/intro'); } catch (e) { return; }
-  const status = h('div', { style: 'font-weight:800;margin:10px 0' });
-  const btn = h('button', { class: 'btn' });
-  const paint = () => {
-    status.textContent = st.enabled ? '✅ أنميشن الافتتاح: شغّال' : '⛔ أنميشن الافتتاح: مطفي';
-    btn.textContent = st.enabled ? 'إيقاف الأنميشن' : 'تشغيل الأنميشن';
-    btn.className = st.enabled ? 'btn danger' : 'btn';
-  };
-  btn.onclick = async () => {
-    btn.disabled = true;
-    try { st = await api('owner/intro', 'PUT', { enabled: !st.enabled }); paint(); toast(st.enabled ? '✅ تم تشغيل الأنميشن' : '✅ تم إيقاف الأنميشن'); }
-    catch (e) { toast(e.message, true); }
-    btn.disabled = false;
-  };
-  paint();
-  box.append(h('div', { class: 'card', style: 'margin-bottom:16px' },
-    h('div', { class: 'qhead' }, h('span', {}, '✨ أنميشن الافتتاح')),
-    h('div', { class: 'hint' }, 'شاشة HP1 اللي تظهر عند دخول الموقع أو تحديثه. يتطبق على كل الزوار فوراً (ما يحتاج حفظ).'),
-    status, btn));
+function effSection(m) {
+  const secs = secMap(); if (m.section && secs.has(m.section)) return m.section;
+  const r = autoRank(m); return r && secs.has(r.section) ? r.section : null;
 }
-async function renderAuditCard(box) {
-  let L; try { L = await api('owner/audit'); } catch (e) { return; }
-  const list = h('div', { style: 'max-height:420px;overflow:auto;margin-top:12px;display:grid;gap:6px' });
-  const paint = (q) => {
-    list.replaceChildren();
-    const rows = L.filter(x => !q || (x.name + ' ' + x.by + ' ' + x.action + ' ' + x.detail).includes(q));
-    if (!rows.length) return list.append(h('div', { class: 'empty' }, 'لا توجد عمليات.'));
-    rows.forEach(x => list.append(h('div', { class: 'row', style: 'margin:0;display:block;padding:8px 10px;border:1px solid var(--line);border-radius:10px' },
-      h('div', {}, h('b', {}, x.action), x.detail ? h('span', { class: 'meta', style: 'margin:0 8px' }, x.detail) : null),
-      h('div', { class: 'meta', style: 'margin:2px 0 0' }, `${x.name || '—'}${x.by ? ' · ' + x.by : ''} · ${fmtDate(x.at)}`))));
-  };
-  box.append(h('div', { class: 'card', style: 'margin-top:16px' },
-    h('div', { class: 'qhead' }, h('span', {}, '📜 سجل الإدارة')),
-    h('div', { class: 'hint' }, 'آخر 300 عملية: مين عدّل الأسئلة أو الإعدادات، غيّر حالة متقدم، حذف نتيجة، فك انتظار... (يحتفظ بآخر 1000).'),
-    h('input', { type: 'search', placeholder: '🔍 ابحث بالاسم أو العملية...', oninput: (e) => paint(e.target.value) }), list));
-  paint('');
+function statusOf(m) {
+  const info = ST.info[m.discordId];
+  if (!info) return { t: '⏳ لم تُجلب بياناته بعد — اضغط تحديث', c: 'warn' };
+  if (info.inGuild === false) return { t: '🚪 خرج من السيرفر — مخفي تلقائياً', c: 'bad' };
+  if (!autoRank(m)) return { t: '⚠️ لا يملك أي رول رتبة — مخفي تلقائياً', c: 'warn' };
+  if (m.hidden) return { t: '🙈 مخفي يدوياً', c: 'warn' };
+  return null;
 }
-async function renderBackupCard(box) {
-  let b; try { b = await api('owner/backup'); } catch (e) { return; }
-  const status = h('div', { class: 'hint' });
-  const paint = (x) => {
-    status.textContent = !x.enabled ? 'غير مفعّل (يشتغل على الاستضافة فقط).'
-      : x.ok === false ? '❌ آخر محاولة فشلت: ' + x.error
-      : x.lastAt ? `✅ آخر نسخة: ${fmtDate(x.lastAt)} (${Math.max(1, Math.round(x.size / 1024))} KB)` : '⏳ ما تمت أول نسخة بعد (تتم تلقائياً بعد التشغيل بنصف دقيقة).';
-    status.style.color = x.ok === false ? '#ff8d98' : '';
-  };
-  paint(b);
-  box.append(h('div', { class: 'card', style: 'margin-top:16px' },
-    h('div', { class: 'qhead' }, h('span', {}, '🗄️ النسخ الاحتياطي التلقائي')),
-    h('div', { class: 'hint' }, 'كل تعديل (أسئلة، نتائج، إعدادات، صور) يُحفظ بعد 20 ثانية كملف مشفّر في روم خاص اسمه #hp1-data في سيرفرك، ويُسترجع تلقائياً لو Render مسح الملفات. البوت يحتاج صلاحية «Manage Channels» لإنشاء الروم أول مرة (أو أنشئه أنت كروم خاص وأعطِ البوت صلاحية رؤيته وإرسال الملفات).'),
-    status,
-    h('div', { style: 'margin-top:14px' }, h('button', { class: 'btn', onclick: async (e) => {
-      e.target.disabled = true; e.target.textContent = '... جاري النسخ';
-      try { const r = await api('owner/backup', 'POST'); paint({ enabled: true, ...r }); toast('✅ تم النسخ الاحتياطي'); }
-      catch (err) { toast(err.message, true); try { paint({ enabled: true, ...(await api('owner/backup')) }); } catch {} }
-      e.target.disabled = false; e.target.textContent = 'نسخ احتياطي الآن';
-    } }, 'نسخ احتياطي الآن'))));
+function setSection(m, sid) { const r = autoRank(m); if (r && r.section === sid) delete m.section; else m.section = sid; }
+function placeMember(id, beforeId, sid) {
+  const arr = ST.config.members, i = arr.findIndex(x => x.discordId === id); if (i < 0 || id === beforeId) return;
+  const [m] = arr.splice(i, 1);
+  if (sid !== undefined && sid !== null) setSection(m, sid);
+  const j = beforeId ? arr.findIndex(x => x.discordId === beforeId) : -1;
+  if (j < 0) arr.push(m); else arr.splice(j, 0, m);
+  renderStaff(); stMark();
 }
-async function renderDiscordCard(box) {
-  let c; try { c = await api('owner/discord'); } catch (e) { return box.append(h('div', { class: 'card empty' }, e.message)); }
-  const secret = h('input', { type: 'password', autocomplete: 'off', placeholder: c.hasSecret ? '•••••••• (محفوظ — اتركه فاضي لو ما تبي تغيّره)' : 'الصق الـ Client Secret' , style: 'direction:ltr' });
-  const guild = h('input', { type: 'text', inputMode: 'numeric', value: c.guildId || '', placeholder: 'أيدي السيرفر', style: 'direction:ltr' });
-  const pass = h('input', { type: 'text', inputMode: 'numeric', value: c.passRoleId || '', placeholder: 'أيدي رول الناجح (اختياري)', style: 'direction:ltr' });
-  const redir = h('input', { type: 'text', value: c.redirectUri || '', placeholder: c.effectiveRedirect, style: 'direction:ltr' });
-  box.append(h('div', { class: 'card', style: 'margin-top:16px' },
-    h('div', { class: 'qhead' }, h('span', {}, '🔌 اتصال ديسكورد')),
-    h('div', { class: 'hint' }, 'التوكن هو الشي الوحيد في ملف .env. باقي الإعدادات هنا. الـ Client ID يُؤخذ تلقائياً من التوكن: ' + (c.clientId || '—')),
-    h('label', { class: 'f' }, 'Client Secret'), secret,
-    h('div', { class: 'hint' }, c.hasSecret ? '✅ محفوظ' : '⚠️ غير محفوظ — تسجيل الدخول بديسكورد ما يشتغل بدونه.'),
-    h('label', { class: 'f' }, 'أيدي السيرفر'), guild,
-    h('div', { class: 'hint' }, c.guildAuto ? 'تم اكتشافه تلقائياً من البوت.' : 'اتركه فاضي ليُكتشف تلقائياً (لو البوت في سيرفر واحد).'),
-    h('label', { class: 'f' }, 'رول الناجح (يُعطى تلقائياً عند النجاح)'), pass,
-    h('div', { class: 'hint' }, 'لازم رتبة البوت تكون فوق هذا الرول.'),
-    h('label', { class: 'f' }, 'رابط الرجوع (Redirect)'), redir,
-    h('div', { class: 'hint' }, 'اتركه فاضي ليُحسب تلقائياً. لازم تضيف هذا الرابط في Discord Developer Portal ← OAuth2 ← Redirects:  ' + c.effectiveRedirect),
-    h('div', { style: 'margin-top:16px' }, h('button', { class: 'btn', onclick: async () => {
-      try { await api('owner/discord', 'PUT', { clientSecret: secret.value, guildId: guild.value, passRoleId: pass.value, redirectUri: redir.value }); toast('✅ تم حفظ إعدادات ديسكورد'); loadOwner(); }
-      catch (e) { toast(e.message, true); }
-    } }, 'حفظ'))));
+function swapInSection(m, dir) {
+  const sid = effSection(m), arr = ST.config.members;
+  const list = arr.filter(x => effSection(x) === sid), k = list.indexOf(m), o = list[k + dir]; if (!o) return;
+  const a = arr.indexOf(m), b = arr.indexOf(o); [arr[a], arr[b]] = [arr[b], arr[a]]; renderStaff(); stMark();
+}
+const opt = (v, text, sel) => h('option', { value: v, selected: !!sel }, text);
+const dotName = (r) => r.name;
+
+function memberRow(m) {
+  const cfg = ST.config, info = ST.info[m.discordId] || {}, auto = autoRank(m), st = statusOf(m);
+  const row = h('div', { class: 'mrow' + (st ? ' off' : ''), 'data-id': m.discordId });
+  const grip = h('span', { class: 'grip', title: 'اسحب لتغيير المكان' }, '⠿');
+  grip.addEventListener('mousedown', () => row.draggable = true);
+  row.addEventListener('dragend', () => { row.draggable = false; row.classList.remove('dragging'); document.querySelectorAll('.dropbefore,.dropafter,.over').forEach(x => x.classList.remove('dropbefore', 'dropafter', 'over')); });
+  row.addEventListener('dragstart', (e) => { e.dataTransfer.setData('text/plain', m.discordId); e.dataTransfer.effectAllowed = 'move'; row.classList.add('dragging'); });
+  row.addEventListener('dragover', (e) => {
+    e.preventDefault(); e.stopPropagation();
+    const r = row.getBoundingClientRect(), after = e.clientY > r.top + r.height / 2;
+    row.classList.toggle('dropafter', after); row.classList.toggle('dropbefore', !after);
+  });
+  row.addEventListener('dragleave', () => row.classList.remove('dropbefore', 'dropafter'));
+  row.addEventListener('drop', (e) => {
+    e.preventDefault(); e.stopPropagation();
+    const id = e.dataTransfer.getData('text/plain'), after = row.classList.contains('dropafter');
+    row.classList.remove('dropbefore', 'dropafter');
+    if (!id || id === m.discordId) return;
+    const rest = ST.config.members.filter(x => x.discordId !== id), idx = rest.findIndex(x => x.discordId === m.discordId);
+    const before = after ? (rest[idx + 1] ? rest[idx + 1].discordId : null) : m.discordId;
+    placeMember(id, before, effSection(m));
+  });
+
+  const av = h('img', { class: 'av', src: info.avatar || '', alt: '' }); av.onerror = () => { av.style.visibility = 'hidden'; };
+  const nameIn = h('input', { type: 'text', value: m.name || '', placeholder: info.name || '(اسم ديسكورد)', maxLength: 60,
+    oninput: (e) => { const v = e.target.value.trim(); if (v) m.name = v; else delete m.name; stMark(); } });
+  const nameCell = h('div', {}, nameIn,
+    h('div', { class: 'mid' }, m.discordId + (m.name && info.name ? '  ·  تلقائي: ' + info.name : '')),
+    st ? h('span', { class: 'chip ' + st.c }, st.t) : null);
+
+  const rankSel = h('select', { title: 'الرتبة', onchange: (e) => { if (e.target.value) m.rankId = e.target.value; else delete m.rankId; renderStaff(); stMark(); } },
+    opt('', m.rankId ? 'تلقائي (حسب الرولات)' : 'تلقائي: ' + (auto ? auto.title : 'لا توجد رتبة'), !m.rankId),
+    cfg.ranks.map(r => opt(r.id, (r.emoji ? r.emoji + ' ' : '') + r.title, m.rankId === r.id)));
+  const eff = effSection(m);
+  const secSel = h('select', { title: 'القسم', onchange: (e) => { setSection(m, e.target.value); renderStaff(); stMark(); } },
+    eff ? null : opt('', '— بدون قسم —', true),
+    cfg.sections.map(s => opt(s.id, s.label, eff === s.id)));
+  const tools = h('div', { class: 'mtools' },
+    h('button', { class: 'btn sec sm', title: 'أعلى', onclick: () => swapInSection(m, -1) }, '↑'),
+    h('button', { class: 'btn sec sm', title: 'أسفل', onclick: () => swapInSection(m, 1) }, '↓'),
+    h('button', { class: 'btn sec sm', title: m.hidden ? 'إظهار' : 'إخفاء', onclick: () => { if (m.hidden) delete m.hidden; else m.hidden = true; renderStaff(); stMark(); } }, m.hidden ? '👁' : '🙈'),
+    h('button', { class: 'btn danger sm', title: 'حذف من القائمة', onclick: () => {
+      if (!confirm('حذف هذا العضو من قائمة الطاقم؟')) return;
+      ST.config.members = ST.config.members.filter(x => x !== m); renderStaff(); stMark();
+    } }, '✕'));
+  row.append(grip, av, nameCell, h('div', { class: 'c-rank' }, rankSel), h('div', { class: 'c-sec' }, secSel), tools);
+  return row;
 }
 
-/* ---------- إعدادات الموقع: القوانين + تواصل معنا ---------- */
-let R = [], RS = '', RC = 0, C = [], CS = '', ST = [], STS = '', SC = 0, QI = {}, QIS = '', focusLast = null;
-async function loadSite() {
-  if (DIRTY.rules || DIRTY.contacts || DIRTY.staff || DIRTY.quiz) { renderSite(); return; }
-  try { const d = await api('site'); R = d.rules; RS = JSON.stringify(R); C = d.contacts; CS = JSON.stringify(C); ST = d.staff || []; STS = JSON.stringify(ST);
-    QI = d.quizIntro || { title: '', paragraphs: [], startMessage: '', agreeText: '', durationMinutes: 15 }; QIS = JSON.stringify(QI);
-    if (RC >= R.length) RC = 0; if (SC >= ST.length) SC = 0; renderSite(); }
-  catch (e) { toast(e.message, true); }
-}
-function renderSite() {
-  const box = $('#site'); box.replaceChildren();
-  box.append(h('div', { class: 'chips' },
-    h('button', { class: 'chip' + (siteSub === 'rules' ? ' active' : ''), onclick: () => { siteSub = 'rules'; renderSite(); refreshBar(); } }, '📜 القوانين'),
-    h('button', { class: 'chip' + (siteSub === 'contacts' ? ' active' : ''), onclick: () => { siteSub = 'contacts'; renderSite(); refreshBar(); } }, '📞 تواصل معنا'),
-    h('button', { class: 'chip' + (siteSub === 'quiz' ? ' active' : ''), onclick: () => { siteSub = 'quiz'; renderSite(); refreshBar(); } }, '📝 تعليمات الاختبار'),
-    h('button', { class: 'chip' + (siteSub === 'staff' ? ' active' : ''), onclick: () => { siteSub = 'staff'; renderSite(); refreshBar(); } }, '👑 الطاقم الإداري')));
-  ({ rules: renderRules, contacts: renderContacts, quiz: renderQuiz, staff: renderStaff })[siteSub](box);
-  if (focusLast) { const t = box.querySelectorAll(focusLast); if (t.length) { t[t.length - 1].focus(); t[t.length - 1].scrollIntoView({ block: 'center' }); } focusLast = null; }
+async function addIds(text) {
+  const ids = [...new Set(String(text).match(/\d{17,20}/g) || [])];
+  if (!ids.length) return toast('ما لقيت أي أيدي صالح (17-20 رقم).', true);
+  try {
+    const r = await api('staff/lookup', 'POST', { ids });
+    Object.assign(ST.info, r.info); ST.roles = r.roles;
+    let added = 0; const skipped = [];
+    for (const id of ids) {
+      const info = ST.info[id];
+      if (!info || info.inGuild === false) { skipped.push(id + ' (ليس في السيرفر)'); continue; }
+      if (ST.config.members.some(m => m.discordId === id)) { skipped.push(id + ' (موجود)'); continue; }
+      ST.config.members.push({ discordId: id }); added++;
+    }
+    renderStaff(); stMark();
+    toast(added ? `✅ أضيف ${added} — تذكّر تضغط حفظ` + (skipped.length ? ` (تخطّيت ${skipped.length})` : '') : 'لم يُضف أحد: ' + skipped.join('، '), !added);
+  } catch (e) { toast(e.message, true); }
 }
 
-/* القوانين */
-const rDirty = () => setDirty('rules', JSON.stringify(R) !== RS);
-function renderRules(box) {
-  box.append(h('div', { class: 'hint', style: 'margin-bottom:10px' }, 'اختر القسم ثم أضف أو احذف أو عدّل القوانين. الترقيم يتم تلقائياً في الموقع.'));
-  box.append(h('div', { class: 'chips' },
-    R.map((c, i) => h('button', { class: 'chip' + (i === RC ? ' active' : ''), onclick: () => { RC = i; renderSite(); } }, c.title || '(بدون اسم)')),
-    h('button', { class: 'chip add', disabled: R.length >= 12, onclick: () => { R.push({ title: 'قسم جديد', intro: [], highlight: '', rules: [''] }); RC = R.length - 1; rDirty(); focusLast = '.rtitle'; renderSite(); } }, '＋ قسم جديد')));
-  const c = R[RC];
-  if (!c) return;
-  box.append(h('div', { class: 'card' },
-    h('div', { class: 'qhead' }, h('span', {}, 'اسم القسم'),
-      h('div', { class: 'qtools' },
-        h('button', { class: 'btn sec sm', disabled: RC === 0, title: 'تقديم', onclick: () => { [R[RC - 1], R[RC]] = [R[RC], R[RC - 1]]; RC--; rDirty(); renderSite(); } }, '→'),
-        h('button', { class: 'btn sec sm', disabled: RC === R.length - 1, title: 'تأخير', onclick: () => { [R[RC + 1], R[RC]] = [R[RC], R[RC + 1]]; RC++; rDirty(); renderSite(); } }, '←'),
-        h('button', { class: 'btn danger sm', disabled: R.length <= 1, onclick: () => { if (confirm(`حذف القسم «${c.title}» بكل قوانينه؟`)) { R.splice(RC, 1); RC = Math.max(0, RC - 1); rDirty(); renderSite(); } } }, 'حذف القسم'))),
-    h('input', { type: 'text', class: 'rtitle', value: c.title, maxLength: 40, oninput: (e) => { c.title = e.target.value; rDirty(); } }),
-    h('label', { class: 'f' }, 'سطر مميز أعلى القوانين (اختياري)'),
-    h('input', { type: 'text', value: c.highlight || '', maxLength: 300, placeholder: 'مثال: جميع المميزات قابلة للزيادة والنقصان', oninput: (e) => { c.highlight = e.target.value; rDirty(); } }),
-    h('label', { class: 'f' }, 'ملاحظات أعلى القسم (اختياري)'),
-    (c.intro || []).map((t, j) => h('div', { class: 'rrow' },
-      h('textarea', { value: t, oninput: (e) => { c.intro[j] = e.target.value; rDirty(); } }),
-      h('div', { class: 'qtools' }, h('button', { class: 'btn danger sm', onclick: () => { c.intro.splice(j, 1); rDirty(); renderSite(); } }, '✕')))),
-    h('div', { class: 'row' }, h('button', { class: 'btn sec sm', disabled: (c.intro || []).length >= 10, onclick: () => { (c.intro = c.intro || []).push(''); rDirty(); focusLast = '.rrow textarea'; renderSite(); } }, '＋ ملاحظة'))));
-  box.append(h('div', { class: 'row', style: 'justify-content:space-between;margin:16px 0 4px' },
-    h('div', { class: 'qhead', style: 'margin:0' }, `القوانين (${c.rules.length})`),
-    h('button', { class: 'btn', onclick: () => { c.rules.push(''); rDirty(); focusLast = '.rlist textarea'; renderSite(); } }, '＋ قانون جديد')));
-  const list = h('div', { class: 'card rlist' });
-  if (!c.rules.length) list.append(h('div', { class: 'empty' }, 'لا توجد قوانين في هذا القسم.'));
-  c.rules.forEach((t, j) => list.append(h('div', { class: 'rrow' },
-    h('span', { class: 'num' }, (j + 1) + '-'),
-    h('textarea', { value: t, placeholder: 'نص القانون', oninput: (e) => { c.rules[j] = e.target.value; rDirty(); } }),
+function renderStaff() {
+  const box = $('#staff'), scroll = window.scrollY; box.replaceChildren();
+  const cfg = ST.config;
+  const seg = h('div', { class: 'seg' },
+    h('button', { class: stView === 'roster' ? 'on' : '', onclick: () => { stView = 'roster'; renderStaff(); } }, '👥 الأعضاء'),
+    h('button', { class: stView === 'setup' ? 'on' : '', onclick: () => { stView = 'setup'; renderStaff(); } }, '⚙️ الرتب والأقسام'));
+  const synced = ST.syncedAt ? new Date(ST.syncedAt).toLocaleTimeString('ar-SA', { timeStyle: 'short' }) : '—';
+  box.append(h('div', { class: 'row', style: 'justify-content:space-between;margin:0 0 14px;flex-wrap:wrap' }, seg,
     h('div', { class: 'qtools' },
-      h('button', { class: 'btn sec sm', disabled: j === 0, onclick: () => { [c.rules[j - 1], c.rules[j]] = [c.rules[j], c.rules[j - 1]]; rDirty(); renderSite(); } }, '↑'),
-      h('button', { class: 'btn sec sm', disabled: j === c.rules.length - 1, onclick: () => { [c.rules[j + 1], c.rules[j]] = [c.rules[j], c.rules[j + 1]]; rDirty(); renderSite(); } }, '↓'),
-      h('button', { class: 'btn danger sm', onclick: () => { c.rules.splice(j, 1); rDirty(); renderSite(); } }, 'حذف')))));
-  box.append(list);
+      h('span', { class: 'hint', style: 'align-self:center;margin:0' }, 'آخر تحديث من ديسكورد: ' + synced),
+      h('button', { class: 'btn sec sm', onclick: async (ev) => {
+        ev.target.disabled = true;
+        try { const p = await api('staff/sync', 'POST'); Object.assign(ST.info, p.info); ST.roles = p.roles; ST.syncedAt = p.syncedAt; renderStaff(); toast('✅ تم التحديث من ديسكورد'); }
+        catch (e) { toast(e.message, true); ev.target.disabled = false; }
+      } }, '🔄 تحديث'))));
+  if (ST.isDefault && !cfg.members.length) box.append(h('div', { class: 'card hint' },
+    '👋 ابدأ من تبويب «الرتب والأقسام»: اربط كل رتبة برول من السيرفر، ثم ارجع هنا وأضف أيدي الأشخاص. الاسم والصورة والرتبة تنسحب تلقائياً من ديسكورد.'));
+  stView === 'roster' ? renderRoster(box) : renderSetup(box);
+  window.scrollTo(0, scroll);
 }
-SAVERS.rules = {
-  async save() { try { const r = await api('site/rules', 'PUT', { rules: R }); R = r.rules; RS = JSON.stringify(R); if (RC >= R.length) RC = 0; rDirty(); renderSite(); toast('✅ تم حفظ القوانين'); } catch (e) { toast(e.message, true); } },
-  discard() { R = JSON.parse(RS); if (RC >= R.length) RC = 0; rDirty(); renderSite(); },
-};
 
-/* تواصل معنا */
-const cDirty = () => setDirty('contacts', JSON.stringify(C) !== CS);
-function fileToImageDataUrl(file, max = 512, mime = 'image/png') { // يصغّر الصورة (512px افتراضياً)
-  return new Promise((resolve, reject) => {
-    const fr = new FileReader();
-    fr.onerror = () => reject(new Error('تعذّر قراءة الملف'));
-    fr.onload = () => {
-      const img = new Image();
-      img.onerror = () => reject(new Error('الملف ليس صورة صالحة'));
-      img.onload = () => {
-        const k = Math.min(1, max / Math.max(img.width, img.height));
-        const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(img.width * k)); cv.height = Math.max(1, Math.round(img.height * k));
-        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-        resolve(cv.toDataURL(mime, 0.85));
-      };
-      img.src = fr.result;
-    };
-    fr.readAsDataURL(file);
-  });
-}
-function imgInput(obj, dirtyFn) { // input مخفي لرفع صورة وتعيينها في obj.image
-  return h('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp,image/gif', hidden: true, onchange: async (e) => {
-    const f = e.target.files[0]; if (!f) return;
-    try {
-      const data = await fileToImageDataUrl(f);
-      const r = await api('site/upload', 'POST', { data });
-      obj.image = r.url; dirtyFn(); renderSite(); toast('✅ تم رفع الصورة — لا تنسى «حفظ»');
-    } catch (err) { toast(err.message, true); }
-  } });
-}
-function renderContacts(box) {
-  box.append(h('div', { class: 'row', style: 'justify-content:space-between;margin:0 0 14px' },
-    h('div', { class: 'hint' }, 'كل وسيلة تواصل لها صورة واسم (والرابط اختياري). بدون رابط يظهر الزر «قريباً».'),
-    h('button', { class: 'btn', disabled: C.length >= 24, onclick: () => { C.push({ name: '', description: '', url: '', buttonText: '', image: '' }); cDirty(); focusLast = '.cname'; renderSite(); } }, '＋ تواصل جديد')));
-  if (!C.length) box.append(h('div', { class: 'card empty' }, 'لا توجد وسائل تواصل.'));
-  C.forEach((c, i) => {
-    const pic = h('div', { class: 'pic' }, c.image ? h('img', { src: c.image, alt: '' }) : '🖼️');
-    const file = imgInput(c, cDirty);
-    const field = (key, ph, extra = {}) => h('input', { type: 'text', value: c[key] || '', placeholder: ph, oninput: (e) => { c[key] = e.target.value; cDirty(); }, ...extra });
-    box.append(h('div', { class: 'card' },
-      h('div', { class: 'qhead' }, h('span', {}, `تواصل ${i + 1}`),
-        h('div', { class: 'qtools' },
-          h('button', { class: 'btn sec sm', disabled: i === 0, onclick: () => { [C[i - 1], C[i]] = [C[i], C[i - 1]]; cDirty(); renderSite(); } }, '↑'),
-          h('button', { class: 'btn sec sm', disabled: i === C.length - 1, onclick: () => { [C[i + 1], C[i]] = [C[i], C[i + 1]]; cDirty(); renderSite(); } }, '↓'),
-          h('button', { class: 'btn danger sm', onclick: () => { if (confirm('حذف وسيلة التواصل هذه؟')) { C.splice(i, 1); cDirty(); renderSite(); } } }, 'حذف'))),
-      h('div', { class: 'contact-card' },
-        h('div', { style: 'display:grid;gap:8px;justify-items:center' }, pic,
-          h('button', { class: 'btn sec sm', onclick: () => file.click() }, c.image ? 'تغيير الصورة' : 'رفع صورة'), file,
-          c.image ? h('button', { class: 'btn danger sm', onclick: () => { c.image = ''; cDirty(); renderSite(); } }, 'إزالة') : null),
-        h('div', { class: 'fields' },
-          field('name', 'الاسم (مثال: ديسكورد)', { class: 'cname', maxLength: 60 }),
-          field('description', 'وصف قصير', { maxLength: 300 }),
-          field('url', 'الرابط https://...', { style: 'direction:ltr', maxLength: 300 }),
-          field('buttonText', 'نص الزر (مثال: انضم الآن)', { maxLength: 30 })))));
-  });
-}
-SAVERS.contacts = {
-  async save() { try { const r = await api('site/contacts', 'PUT', { contacts: C }); C = r.contacts; CS = JSON.stringify(C); cDirty(); renderSite(); toast('✅ تم حفظ وسائل التواصل'); } catch (e) { toast(e.message, true); } },
-  discard() { C = JSON.parse(CS); cDirty(); renderSite(); },
-};
-
-
-/* تعليمات الاختبار */
-const qDirty = () => setDirty('quiz', JSON.stringify(QI) !== QIS);
-function renderQuiz(box) {
-  QI.paragraphs = QI.paragraphs || [];
-  const f = (key, label, ph, max) => [h('label', { class: 'f' }, label),
-    h('input', { type: 'text', value: QI[key] || '', placeholder: ph || '', maxLength: max, oninput: (e) => { QI[key] = e.target.value; qDirty(); } })];
-  box.append(h('div', { class: 'card' },
-    f('title', 'عنوان التعليمات', 'تعليمات وشروط الاختبار', 100),
-    h('label', { class: 'f' }, 'فقرات التعليمات'),
-    h('div', { class: 'hint', style: 'margin:-2px 0 6px' }, 'اكتب {minutes} داخل أي فقرة ويتبدل تلقائياً بمدة الاختبار.'),
-    QI.paragraphs.map((t, j) => h('div', { class: 'rrow' },
-      h('span', { class: 'num' }, (j + 1) + '-'),
-      h('textarea', { value: t, oninput: (e) => { QI.paragraphs[j] = e.target.value; qDirty(); } }),
-      h('div', { class: 'qtools' },
-        h('button', { class: 'btn sec sm', disabled: j === 0, onclick: () => { [QI.paragraphs[j - 1], QI.paragraphs[j]] = [QI.paragraphs[j], QI.paragraphs[j - 1]]; qDirty(); renderSite(); } }, '↑'),
-        h('button', { class: 'btn sec sm', disabled: j === QI.paragraphs.length - 1, onclick: () => { [QI.paragraphs[j + 1], QI.paragraphs[j]] = [QI.paragraphs[j], QI.paragraphs[j + 1]]; qDirty(); renderSite(); } }, '↓'),
-        h('button', { class: 'btn danger sm', onclick: () => { QI.paragraphs.splice(j, 1); qDirty(); renderSite(); } }, 'حذف')))),
-    h('div', { class: 'row' }, h('button', { class: 'btn sec sm', disabled: QI.paragraphs.length >= 12, onclick: () => { QI.paragraphs.push(''); qDirty(); focusLast = '.rrow textarea'; renderSite(); } }, '＋ فقرة')),
-    f('startMessage', 'رسالة قبل البدء', 'استعن بالله وابدأ الاختبار', 120),
-    f('agreeText', 'نص خانة الموافقة', 'أوافق على جميع الشروط والأحكام ✅', 150),
-    h('label', { class: 'f' }, 'مدة الاختبار (بالدقائق)'),
-    h('input', { type: 'number', min: 1, max: 180, value: QI.durationMinutes, oninput: (e) => { QI.durationMinutes = +e.target.value; qDirty(); } }),
-    h('div', { class: 'hint' }, 'هذي المدة هي اللي يشتغل عليها المؤقت في صفحة الاختبار.')));
-}
-SAVERS.quiz = {
-  async save() { try { const r = await api('site/quiz', 'PUT', QI); QI = r.quizIntro; QIS = JSON.stringify(QI); qDirty(); renderSite(); toast('✅ تم حفظ التعليمات'); } catch (e) { toast(e.message, true); } },
-  discard() { QI = JSON.parse(QIS); qDirty(); renderSite(); },
-};
-
-/* الطاقم الإداري */
-const sDirty = () => setDirty('staff', JSON.stringify(ST) !== STS);
-const STYLE_LABELS = { featured: 'بارز (شخص واحد كبير في الأعلى)', cols1: 'عمود واحد (وسط)', cols2: 'عمودين', cols3: '3 أعمدة' };
-function renderStaff(box) {
-  box.append(h('div', { class: 'hint', style: 'margin-bottom:10px' }, 'الطاقم مقسّم لأقسام (أصحاب السيرفر، الإدارة العليا...). أضف أو احذف أو غيّر أماكن الأعضاء ويمكنك نقل العضو لقسم ثاني.'));
-  box.append(h('div', { class: 'chips' },
-    ST.map((t, i) => h('button', { class: 'chip' + (i === SC ? ' active' : ''), onclick: () => { SC = i; renderSite(); } }, t.title || (t.style === 'featured' ? '⭐ البارز' : '(بدون اسم)'))),
-    h('button', { class: 'chip add', disabled: ST.length >= 12, onclick: () => { ST.push({ title: 'قسم جديد', style: 'cols3', members: [] }); SC = ST.length - 1; sDirty(); focusLast = '.stitle'; renderSite(); } }, '＋ قسم جديد')));
-  const t = ST[SC];
-  if (!t) { box.append(h('div', { class: 'card empty' }, 'لا توجد أقسام. أضف قسم جديد.')); return; }
-  t.members = t.members || [];
-  box.append(h('div', { class: 'card' },
-    h('div', { class: 'qhead' }, h('span', {}, 'اسم القسم'),
-      h('div', { class: 'qtools' },
-        h('button', { class: 'btn sec sm', disabled: SC === 0, title: 'تقديم', onclick: () => { [ST[SC - 1], ST[SC]] = [ST[SC], ST[SC - 1]]; SC--; sDirty(); renderSite(); } }, '→'),
-        h('button', { class: 'btn sec sm', disabled: SC === ST.length - 1, title: 'تأخير', onclick: () => { [ST[SC + 1], ST[SC]] = [ST[SC], ST[SC + 1]]; SC++; sDirty(); renderSite(); } }, '←'),
-        h('button', { class: 'btn danger sm', onclick: () => { if (confirm(`حذف القسم «${t.title}» بكل أعضائه؟`)) { ST.splice(SC, 1); SC = Math.max(0, SC - 1); sDirty(); renderSite(); } } }, 'حذف القسم'))),
-    h('input', { type: 'text', class: 'stitle', value: t.title, maxLength: 80, placeholder: 'اسم القسم (اتركه فاضي للقسم البارز)', oninput: (e) => { t.title = e.target.value; sDirty(); } }),
-    h('label', { class: 'f' }, 'شكل العرض'),
-    h('select', { onchange: (e) => { t.style = e.target.value; sDirty(); renderSite(); } },
-      Object.entries(STYLE_LABELS).map(([k, v]) => h('option', { value: k, selected: t.style === k }, v)))));
-  box.append(h('div', { class: 'row', style: 'justify-content:space-between;margin:16px 0 4px' },
-    h('div', { class: 'qhead', style: 'margin:0' }, `الأعضاء (${t.members.length})`),
-    h('button', { class: 'btn', disabled: t.members.length >= 40, onclick: () => { t.members.push({ name: '', role: '', description: '', image: '' }); sDirty(); focusLast = '.mname'; renderSite(); } }, '＋ عضو جديد')));
-  if (!t.members.length) box.append(h('div', { class: 'card empty' }, 'لا يوجد أعضاء في هذا القسم.'));
-  t.members.forEach((m, i) => {
-    const pic = h('div', { class: 'pic' }, m.image ? h('img', { src: m.image, alt: '' }) : '🖼️');
-    const file = imgInput(m, sDirty);
-    const fld = (key, ph, extra = {}) => h('input', { type: 'text', value: m[key] || '', placeholder: ph, oninput: (e) => { m[key] = e.target.value; sDirty(); }, ...extra });
-    const move = h('select', { title: 'نقل لقسم آخر', onchange: (e) => {
-      const to = ST[+e.target.value]; if (!to) return;
-      t.members.splice(i, 1); (to.members = to.members || []).push(m); sDirty(); renderSite(); toast('تم النقل إلى «' + (to.title || 'القسم') + '»');
-    } }, h('option', { value: '' }, '↪ نقل إلى...'),
-      ST.map((x, k) => k === SC ? null : h('option', { value: k }, x.title || (x.style === 'featured' ? '⭐ البارز' : 'قسم ' + (k + 1)))));
-    box.append(h('div', { class: 'card' },
-      h('div', { class: 'qhead' }, h('span', {}, `عضو ${i + 1}`),
-        h('div', { class: 'qtools' }, ST.length > 1 ? move : null,
-          h('button', { class: 'btn sec sm', disabled: i === 0, onclick: () => { [t.members[i - 1], t.members[i]] = [t.members[i], t.members[i - 1]]; sDirty(); renderSite(); } }, '↑'),
-          h('button', { class: 'btn sec sm', disabled: i === t.members.length - 1, onclick: () => { [t.members[i + 1], t.members[i]] = [t.members[i], t.members[i + 1]]; sDirty(); renderSite(); } }, '↓'),
-          h('button', { class: 'btn danger sm', onclick: () => { if (confirm('حذف هذا العضو؟')) { t.members.splice(i, 1); sDirty(); renderSite(); } } }, 'حذف'))),
-      h('div', { class: 'contact-card' },
-        h('div', { style: 'display:grid;gap:8px;justify-items:center' }, pic,
-          h('button', { class: 'btn sec sm', onclick: () => file.click() }, m.image ? 'تغيير الصورة' : 'رفع صورة'), file,
-          m.image ? h('button', { class: 'btn danger sm', onclick: () => { m.image = ''; sDirty(); renderSite(); } }, 'إزالة') : null),
-        h('div', { class: 'fields' },
-          fld('name', 'الاسم', { class: 'mname', maxLength: 80 }),
-          fld('role', 'الرتبة (مثال: 👑 Co Owner)', { maxLength: 80 }),
-          t.style === 'featured' ? fld('description', 'وصف تحت الاسم (اختياري)', { maxLength: 300 }) : null))));
-  });
-}
-SAVERS.staff = {
-  async save() { try { const r = await api('site/staff', 'PUT', { staff: ST }); ST = r.staff; STS = JSON.stringify(ST); if (SC >= ST.length) SC = 0; sDirty(); renderSite(); toast('✅ تم حفظ الطاقم الإداري'); } catch (e) { toast(e.message, true); } },
-  discard() { ST = JSON.parse(STS); if (SC >= ST.length) SC = 0; sDirty(); renderSite(); },
-};
-
-/* ---------- تصميم الموقع: الشعار + الخلفية + الألوان ---------- */
-const DG_DEFAULT = { logo: '', background: '', bgOpacity: 28, colors: { gold: '#d4ae56', goldLt: '#f7e6bb', goldDk: '#8a6e2e', ink: '#0a0803', ink2: '#120e05', panel: '#171205', txt: '#f3ecdd', muted: '#a89f8b' } };
-const DG_LABELS = { gold: ['اللون الرئيسي', 'الأزرار والحدود'], goldLt: ['اللون الفاتح', 'العناوين والنصوص المميزة'], goldDk: ['اللون الغامق', 'التدرجات والظلال'],
-  ink: ['لون الخلفية', 'خلف كل الصفحة'], ink2: ['خلفية ثانوية', 'أقسام الصفحة'], panel: ['لون البطاقات', 'البطاقات والصناديق'], txt: ['لون النص', 'النص العادي'], muted: ['النص الخافت', 'الوصف والملاحظات'] };
-let DG = null, DGS = '';
-const dgDirty = () => setDirty('design', JSON.stringify(DG) !== DGS);
-const dgNorm = (d) => { d = d || {}; return { logo: d.logo || '', background: d.background || '', bgOpacity: Number.isFinite(d.bgOpacity) ? d.bgOpacity : DG_DEFAULT.bgOpacity, colors: { ...DG_DEFAULT.colors, ...(d.colors || {}) } }; };
-async function loadDesign() {
-  if (DIRTY.design && DG) { renderDesign(); return; }
-  try { const d = await api('design'); DG = dgNorm(d.design); DGS = JSON.stringify(DG); renderDesign(); }
-  catch (e) { toast(e.message, true); }
-}
-/* ---------- استخراج ألوان الموقع من الشعار ---------- */
-function rgb2hsl(r, g, b) {
-  r /= 255; g /= 255; b /= 255;
-  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
-  if (!d) return [0, 0, l];
-  const s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn);
-  const hh = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
-  return [hh * 60, s, l];
-}
-function hsl2hex(hh, s, l) {
-  hh = ((hh % 360) + 360) % 360; s = Math.min(1, Math.max(0, s)); l = Math.min(1, Math.max(0, l));
-  const k = n => (n + hh / 30) % 12, a = s * Math.min(l, 1 - l);
-  const f = n => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)))));
-  return '#' + [f(0), f(8), f(4)].map(v => v.toString(16).padStart(2, '0')).join('');
-}
-async function paletteFromLogo(src) {
-  const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('تعذّر قراءة الشعار')); i.src = src; });
-  const W = 64, cv = document.createElement('canvas'); cv.width = cv.height = W;
-  const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(img, 0, 0, W, W);
-  const px = cx.getImageData(0, 0, W, W).data;
-  const bins = Array.from({ length: 24 }, () => ({ w: 0, s: 0, hx: 0, hy: 0 }));
-  let neutral = 0;
-  for (let i = 0; i < px.length; i += 4) {
-    if (px[i + 3] < 128) continue;                                  // شفاف
-    const [hh, s, l] = rgb2hsl(px[i], px[i + 1], px[i + 2]);
-    if (l < .1 || l > .93) continue;                                // أسود/أبيض تقريباً
-    if (s < .2) { neutral++; continue; }                            // رمادي
-    const w = s * (1 - Math.abs(l - .5));                           // نفضّل الألوان الواضحة
-    const b = bins[Math.floor(hh / 15) % 24];
-    b.w += w; b.s += s * w; b.hx += Math.cos(hh * Math.PI / 180) * w; b.hy += Math.sin(hh * Math.PI / 180) * w;
+function renderRoster(box) {
+  const cfg = ST.config;
+  const idsIn = h('textarea', { placeholder: 'ألصق أيدي ديسكورد — واحد أو أكثر (سطر أو مسافة بينهم)', style: 'min-height:44px;height:44px' });
+  box.append(h('div', { class: 'card' }, h('div', { class: 'toolbar' },
+    h('div', { class: 'grow' }, h('label', { class: 'f', style: 'margin-top:0' }, 'إضافة أعضاء بالأيدي'), idsIn),
+    h('button', { class: 'btn', onclick: async () => { await addIds(idsIn.value); idsIn.value = ''; } }, '＋ إضافة'),
+    h('button', { class: 'btn sec', title: 'يرتّب الجميع حسب أولوية الرتب', onclick: () => {
+      const ord = new Map(cfg.ranks.map((r, i) => [r.id, i]));
+      cfg.members.sort((a, b) => (ord.get((autoRank(a) || {}).id) ?? 999) - (ord.get((autoRank(b) || {}).id) ?? 999));
+      renderStaff(); stMark(); toast('تم الترتيب حسب أولوية الرتب');
+    } }, '↕ ترتيب تلقائي')),
+    h('div', { class: 'hint' }, 'الاسم يُسحب من اسم السيرفر (النك نيم) والرتبة من أعلى رول يملكه. اكتب في خانة الاسم لو تبي اسم مختلف، أو اختر رتبة/قسم يدوياً، أو اسحب ⠿ لتغيير المكان.')));
+  const groups = cfg.sections.map(s => ({ s, list: cfg.members.filter(m => effSection(m) === s.id) }));
+  const orphan = cfg.members.filter(m => !effSection(m));
+  for (const { s, list } of groups) {
+    const body = h('div', { class: 'sec-body' }, list.length ? list.map(memberRow) : h('div', { class: 'sec-empty' }, 'لا يوجد أعضاء — اسحب أحداً إلى هنا'));
+    body.addEventListener('dragover', (e) => { e.preventDefault(); body.classList.add('over'); });
+    body.addEventListener('dragleave', (e) => { if (!body.contains(e.relatedTarget)) body.classList.remove('over'); });
+    body.addEventListener('drop', (e) => { e.preventDefault(); body.classList.remove('over'); placeMember(e.dataTransfer.getData('text/plain'), null, s.id); });
+    box.append(h('div', { class: 'sec-card' },
+      h('div', { class: 'sec-head' }, h('b', {}, s.label), h('small', {}, `${list.length} عضو · ${s.featured ? 'بطاقة مميزة' : s.cols + (s.cols === 1 ? ' عمود' : ' أعمدة')}`)), body));
   }
-  const best = bins.reduce((m, b) => b.w > m.w ? b : m, bins[0]);
-  if (best.w < 0.5) {                                               // شعار أبيض/أسود/رمادي → ألوان محايدة
-    return { gold: '#c9c9c9', goldLt: '#f2f2f2', goldDk: '#6e6e6e', ink: '#060606', ink2: '#0d0d0d', panel: '#141414', txt: '#f2f2f2', muted: '#a0a0a0' };
-  }
-  const H = (Math.atan2(best.hy, best.hx) * 180 / Math.PI + 360) % 360;
-  const S = Math.min(.9, Math.max(.45, best.s / best.w));
-  return {
-    gold: hsl2hex(H, S, .58), goldLt: hsl2hex(H, S * .75, .85), goldDk: hsl2hex(H, S * .8, .3),
-    ink: hsl2hex(H, Math.min(S, .5), .03), ink2: hsl2hex(H, Math.min(S, .5), .05), panel: hsl2hex(H, Math.min(S, .45), .08),
-    txt: hsl2hex(H, .2, .93), muted: hsl2hex(H, .12, .62),
+  if (orphan.length) box.append(h('div', { class: 'sec-card' },
+    h('div', { class: 'sec-head' }, h('b', {}, 'غير معروضين'), h('small', {}, 'بدون رتبة أو قسم')),
+    h('div', { class: 'sec-body' }, orphan.map(memberRow))));
+}
+
+function renderSetup(box) {
+  const cfg = ST.config, rerender = () => { renderStaff(); stMark(); };
+  const mv = (arr, i, d) => { const j = i + d; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; rerender(); };
+  // sections
+  const sc = h('div', { class: 'card' }, h('div', { class: 'qhead' }, h('span', {}, 'الأقسام (حسب ترتيب ظهورها في الموقع)'),
+    h('button', { class: 'btn sm', onclick: () => { cfg.sections.push({ id: 's' + Math.random().toString(16).slice(2, 8), label: 'قسم جديد', cols: 2, featured: false }); rerender(); } }, '＋ قسم')));
+  cfg.sections.forEach((s, i) => sc.append(h('div', { class: 'r2s' },
+    h('input', { type: 'text', value: s.label, maxLength: 60, oninput: (e) => { s.label = e.target.value; stMark(); } }),
+    h('select', { onchange: (e) => { s.cols = +e.target.value; stMark(); } }, opt(1, 'عمود واحد', s.cols === 1), opt(2, 'عمودين', s.cols === 2), opt(3, '3 أعمدة', s.cols === 3)),
+    h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: !!s.featured, onchange: (e) => { s.featured = e.target.checked; stMark(); } }), 'بطاقة كبيرة'),
+    h('div', { class: 'mtools' },
+      h('button', { class: 'btn sec sm', disabled: i === 0, onclick: () => mv(cfg.sections, i, -1) }, '↑'),
+      h('button', { class: 'btn sec sm', disabled: i === cfg.sections.length - 1, onclick: () => mv(cfg.sections, i, 1) }, '↓'),
+      h('button', { class: 'btn danger sm', disabled: cfg.sections.length <= 1, onclick: () => {
+        if (!confirm('حذف القسم؟ الرتب والأعضاء المرتبطون به ينتقلون لأول قسم.')) return;
+        const to = cfg.sections.find(x => x !== s).id;
+        cfg.ranks.forEach(r => { if (r.section === s.id) r.section = to; }); cfg.members.forEach(m => { if (m.section === s.id) m.section = to; });
+        cfg.sections.splice(i, 1); rerender();
+      } }, '✕')))));
+  // ranks
+  const roleOpts = (cur) => {
+    const known = ST.roles.some(r => r.id === cur);
+    return [opt('', '— اختر رول من السيرفر —', !cur), (!known && cur) ? opt(cur, '(رول غير معروف) ' + cur, true) : null,
+      ST.roles.map(r => opt(r.id, '● ' + dotName(r), r.id === cur))];
   };
+  const rc = h('div', { class: 'card' }, h('div', { class: 'qhead' }, h('span', {}, 'الرتب (الأعلى أولاً — لو يملك أكثر من رول تؤخذ الأعلى)'),
+    h('button', { class: 'btn sm', onclick: () => { cfg.ranks.push({ id: 'r' + Math.random().toString(16).slice(2, 8), title: 'رتبة جديدة', emoji: '', roleId: '', section: cfg.sections[0].id }); rerender(); } }, '＋ رتبة')));
+  if (!ST.roles.length) rc.append(h('div', { class: 'hint' }, '⚠️ تعذّر جلب رولات السيرفر — تأكد أن البوت داخل السيرفر ثم اضغط تحديث.'));
+  cfg.ranks.forEach((r, i) => rc.append(h('div', { class: 'r2' },
+    h('span', { class: 'grip', style: 'cursor:default' }, i + 1),
+    h('input', { type: 'text', value: r.emoji, placeholder: '👑', maxLength: 8, style: 'text-align:center', oninput: (e) => { r.emoji = e.target.value; stMark(); } }),
+    h('input', { type: 'text', value: r.title, placeholder: 'اسم الرتبة', maxLength: 40, oninput: (e) => { r.title = e.target.value; stMark(); } }),
+    h('select', { title: 'الرول المرتبط', onchange: (e) => { r.roleId = e.target.value; stMark(); } }, roleOpts(r.roleId)),
+    h('select', { title: 'القسم الافتراضي', onchange: (e) => { r.section = e.target.value; rerender(); } }, cfg.sections.map(s => opt(s.id, s.label, r.section === s.id))),
+    h('div', { class: 'mtools' },
+      h('button', { class: 'btn sec sm', disabled: i === 0, onclick: () => mv(cfg.ranks, i, -1) }, '↑'),
+      h('button', { class: 'btn sec sm', disabled: i === cfg.ranks.length - 1, onclick: () => mv(cfg.ranks, i, 1) }, '↓'),
+      h('button', { class: 'btn danger sm', onclick: () => {
+        if (!confirm('حذف الرتبة؟')) return;
+        cfg.members.forEach(m => { if (m.rankId === r.id) delete m.rankId; }); cfg.ranks.splice(i, 1); rerender();
+      } }, '✕')))));
+  box.append(sc, rc);
 }
-const autoColorsOn = () => { try { return localStorage.getItem('hp1AutoColors') !== '0'; } catch { return true; } };
-async function applyLogoColors(src, quiet) {
-  try { DG.colors = await paletteFromLogo(src); dgDirty(); renderDesign(); if (!quiet) toast('🎨 تم أخذ ألوان الشعار — راجع المعاينة ثم اضغط «حفظ»'); }
+
+async function loadStaff() {
+  try { ST = await api('staff'); stSaved = JSON.stringify(ST.config); stDirty = false; renderStaff(); }
   catch (e) { toast(e.message, true); }
 }
-function dgUpload(key, max, mime) {
-  return h('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp,image/gif', hidden: true, onchange: async (e) => {
-    const f = e.target.files[0]; if (!f) return;
-    try {
-      const data = await fileToImageDataUrl(f, max, mime);
-      const r = await api('design/upload', 'POST', { data });
-      DG[key] = r.url; dgDirty(); renderDesign(); toast('✅ تم رفع الصورة — لا تنسى «حفظ»');
-      if (key === 'logo' && autoColorsOn()) await applyLogoColors(r.url);
-    } catch (err) { toast(err.message, true); }
-  } });
-}
-const hexRgb = (x) => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)).join(',');
-function renderDesign() {
-  const box = $('#design'); box.replaceChildren();
-  const c = DG.colors, logoSrc = DG.logo || '/logo.png', bgSrc = DG.background || '/background.png';
-  const logoFile = dgUpload('logo', 512, 'image/png'), bgFile = dgUpload('background', 1920, 'image/jpeg');
+$('#saveS').addEventListener('click', async () => {
+  try {
+    const p = await api('staff', 'PUT', ST.config);
+    ST = p; stSaved = JSON.stringify(ST.config); stDirty = false; $('#staffbar').hidden = true; renderStaff(); toast('✅ تم حفظ الطاقم — يظهر في الموقع خلال دقيقة');
+  } catch (e) { toast(e.message, true); }
+});
+$('#discardS').addEventListener('click', () => { ST.config = JSON.parse(stSaved); stMark(); renderStaff(); });
 
-  box.append(h('div', { class: 'card' },
-    h('div', { class: 'qhead' }, h('span', {}, '🖼️ شعار الموقع')),
-    h('div', { class: 'dline' },
-      h('div', { class: 'dpic' }, h('img', { src: logoSrc, alt: '' })),
-      h('div', { class: 'fields' },
-        h('div', { class: 'hint' }, 'يظهر في أعلى الموقع وفي الصفحة الرئيسية وفي أيقونة التبويب. الأفضل صورة مربعة (PNG شفاف).'),
-        h('div', { class: 'row', style: 'margin:0' },
-          h('button', { class: 'btn sm', onclick: () => logoFile.click() }, 'رفع شعار جديد'), logoFile,
-          h('button', { class: 'btn sec sm', onclick: () => applyLogoColors(logoSrc) }, '🎨 خذ ألوان الموقع من الشعار'),
-          DG.logo ? h('button', { class: 'btn danger sm', onclick: () => { DG.logo = ''; dgDirty(); renderDesign(); } }, 'الرجوع للشعار الأصلي') : null),
-        h('label', { class: 'row', style: 'margin:8px 0 0;cursor:pointer' },
-          h('input', { type: 'checkbox', checked: autoColorsOn(), onchange: (e) => { try { localStorage.setItem('hp1AutoColors', e.target.checked ? '1' : '0'); } catch {} } }),
-          h('span', {}, 'أخذ الألوان تلقائياً عند رفع شعار جديد'))))));
-
-  box.append(h('div', { class: 'card' },
-    h('div', { class: 'qhead' }, h('span', {}, '🌄 خلفية الموقع')),
-    h('div', { class: 'dline' },
-      h('div', { class: 'dbg', style: `background-image:url("${bgSrc}")` }),
-      h('div', { class: 'fields' },
-        h('div', { class: 'hint' }, 'صورة تظهر خلف كل الصفحات. يفضّل صورة عرضية بدقة عالية (تُصغَّر تلقائياً إلى 1920px).'),
-        h('div', { class: 'row', style: 'margin:0' },
-          h('button', { class: 'btn sm', onclick: () => bgFile.click() }, 'رفع خلفية جديدة'), bgFile,
-          DG.background ? h('button', { class: 'btn danger sm', onclick: () => { DG.background = ''; dgDirty(); renderDesign(); } }, 'الرجوع للخلفية الأصلية') : null),
-        h('label', { class: 'f', style: 'margin:6px 0 0' }, `وضوح الخلفية: ${DG.bgOpacity}%`),
-        h('input', { type: 'range', min: 0, max: 100, value: DG.bgOpacity, oninput: (e) => { DG.bgOpacity = +e.target.value; e.target.previousSibling.textContent = `وضوح الخلفية: ${DG.bgOpacity}%`; dgDirty(); paintPrev(); } })))));
-
-  const grid = h('div', { class: 'cgrid' });
-  Object.keys(DG_DEFAULT.colors).forEach(k => {
-    const code = h('code', {}, c[k]);
-    grid.append(h('label', { class: 'citem' },
-      h('input', { type: 'color', value: c[k], oninput: (e) => { c[k] = e.target.value; code.textContent = c[k]; dgDirty(); paintPrev(); } }),
-      h('span', {}, h('b', {}, DG_LABELS[k][0]), h('small', {}, DG_LABELS[k][1])), code));
-  });
-  box.append(h('div', { class: 'card' },
-    h('div', { class: 'qhead' }, h('span', {}, '🎨 ألوان الموقع'),
-      h('button', { class: 'btn sec sm', onclick: () => { DG.colors = { ...DG_DEFAULT.colors }; dgDirty(); renderDesign(); } }, 'إرجاع الألوان الأصلية')),
-    h('div', { class: 'hint' }, 'غيّر أي لون وشوف المعاينة تتغير مباشرة، وبعدها اضغط «حفظ».'),
-    grid));
-
-  const prev = h('div', { class: 'prev', id: 'prev' },
-    h('div', { class: 'pbg' }),
-    h('div', { class: 'pin' },
-      h('div', { class: 'ph' }, h('img', { src: logoSrc, alt: '' }), h('b', { class: 'pt' }, 'اسم الموقع')),
-      h('div', { class: 'pcard' }, h('b', { class: 'pl' }, 'عنوان مميز'), h('div', { class: 'pm' }, 'هذا نص تجريبي لمعاينة الألوان.'), h('div', { class: 'ptx' }, 'نص عادي داخل البطاقة.')),
-      h('span', { class: 'pbtn' }, 'زر تجريبي')));
-  box.append(h('div', { class: 'card' }, h('div', { class: 'qhead' }, h('span', {}, '👁️ معاينة')), prev));
-  paintPrev();
-}
-function paintPrev() {
-  const pv = $('#prev'); if (!pv || !DG) return;
-  const c = DG.colors;
-  pv.style.background = c.ink; pv.style.borderColor = `rgba(${hexRgb(c.gold)},.45)`;
-  const bg = $('.pbg', pv); bg.style.backgroundImage = `url("${DG.background || '/background.png'}")`; bg.style.opacity = DG.bgOpacity / 100;
-  const ph = $('.ph', pv); ph.style.background = c.panel; ph.style.border = `1px solid rgba(${hexRgb(c.gold)},.45)`;
-  $('.pt', pv).style.color = c.goldLt;
-  const card = $('.pcard', pv); card.style.background = c.panel; card.style.border = `1px solid rgba(${hexRgb(c.gold)},.3)`; card.style.borderRight = `4px solid ${c.gold}`;
-  $('.pl', pv).style.color = c.goldLt; $('.pm', pv).style.color = c.muted; $('.ptx', pv).style.color = c.txt;
-  const b = $('.pbtn', pv); b.style.background = `linear-gradient(135deg,${c.goldLt},${c.gold})`; b.style.color = '#140f04';
-}
-SAVERS.design = {
-  async save() { try { const r = await api('design', 'PUT', DG); DG = dgNorm(r.design); DGS = JSON.stringify(DG); dgDirty(); renderDesign(); toast('✅ تم حفظ تصميم الموقع'); } catch (e) { toast(e.message, true); } },
-  discard() { DG = JSON.parse(DGS); dgDirty(); renderDesign(); },
-};
-
-/* ---------- init ---------- */
-(async () => {
-  try { ME = await api('me'); } catch (e) { toast(e.message, true); }
-  renderTabs();
-  if (access('questions')) loadQ().catch(e => toast(e.message, true)); else lockPane('questions');
-  if (access('settings')) loadSettings().catch(e => toast(e.message, true)); else lockPane('settings');
-  if (!access('subs')) lockPane('subs');
-  if (!access('site')) lockPane('site');
-  if (!access('design')) lockPane('design');
-  fetch('/api/site', { cache: 'no-store' }).then(r => r.json()).then(d => { const l = d.design && d.design.logo; if (l && /^\/[\w\/.-]+$/.test(l)) document.querySelector('header img').src = l; }).catch(() => {});
-  renderPerm('questions');
-})();
+loadQ().catch(e => toast(e.message, true));
+loadSettings().catch(e => toast(e.message, true));
 </script>
 </body>
 </html>
