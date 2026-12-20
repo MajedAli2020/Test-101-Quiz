@@ -127,7 +127,7 @@ function readSession(req) {
   } catch { return null; }
 }
 const cookie = (value, maxAgeSec) =>
-  `l1_admin=${value}; Path=/admin; HttpOnly; SameSite=Strict; Max-Age=${maxAgeSec}` +
+  `l1_admin=${value}; Path=/admin; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSec}` +
   (SECURE_COOKIE ? '; Secure' : '');
 
 /* جلسة المتقدّم (تسجيل الدخول بديسكورد) — كوكي موقّع بمفتاح مستقل عن الأدمن */
