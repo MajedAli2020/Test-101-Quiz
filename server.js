@@ -651,7 +651,9 @@ const server = http.createServer(async (req, res) => {
         const name = String(u.global_name || u.username || '').slice(0, 60);
         let adm = false, memberRes = null;
         if (ADMIN_ROLE_ID && D.guildId && D.botToken) {
-          memberRes = await discordRaw('GET', `/guilds/${D.guildId}/members/${u.id}`);
+          const lookup = discordRaw('GET', `/guilds/${D.guildId}/members/${u.id}`);
+          // تسجيل الدخول العادي ما ينتظر فحص الرول أكثر من 3 ثواني
+          memberRes = purpose === 'a' ? await lookup : await Promise.race([lookup, new Promise((r) => setTimeout(() => r({ status: 0, data: null }), 3000))]);
           adm = !!(memberRes.status === 200 && memberRes.data && Array.isArray(memberRes.data.roles) && memberRes.data.roles.includes(ADMIN_ROLE_ID));
         }
         const cookies = [clear, userCookie(makeUserSession({ id: u.id, name, avatar: u.avatar || '', adm }), 7 * 86400)];
