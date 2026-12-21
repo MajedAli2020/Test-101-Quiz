@@ -323,7 +323,7 @@ function effSection(m) {
 function statusOf(m) {
   const info = ST.info[m.discordId];
   if (!info) return { t: '⏳ لم تُجلب بياناته بعد — اضغط تحديث', c: 'warn' };
-  if (info.inGuild === false) return { t: '🚪 خرج من السيرفر — مخفي تلقائياً', c: 'bad' };
+  if (info.inGuild === false && !m.rankId) return { t: '🚪 خارج السيرفر — اختر له رتبة يدوياً عشان يظهر', c: 'warn' };
   if (!autoRank(m)) return { t: '⚠️ لا يملك أي رول رتبة — مخفي تلقائياً', c: 'warn' };
   if (m.hidden) return { t: '🙈 مخفي يدوياً', c: 'warn' };
   return null;
@@ -403,7 +403,7 @@ async function addIds(text) {
     let added = 0; const skipped = [];
     for (const id of ids) {
       const info = ST.info[id];
-      if (!info || info.inGuild === false) { skipped.push(id + ' (ليس في السيرفر)'); continue; }
+      if (!info || (info.inGuild === false && !info.exists)) { skipped.push(id + ' (حساب غير موجود)'); continue; }
       if (ST.config.members.some(m => m.discordId === id)) { skipped.push(id + ' (موجود)'); continue; }
       ST.config.members.push({ discordId: id }); added++;
     }

@@ -279,8 +279,13 @@ function refreshStaff(onlyIds) {
         const r = await discordRaw('GET', `/guilds/${D.guildId}/members/${id}`);
         if (r.status === 200 && r.data && r.data.user) STAFF_CACHE.info[id] = { ...memberInfo(r.data), at: Date.now() };
         else if (r.status === 404) {
+          // ليس في السيرفر: نجيب اسمه وصورته من حسابه العام (يقدر الأدمن يضيفه بشرط يحدد له رتبة يدوياً)
           const old = STAFF_CACHE.info[id] || {};
-          STAFF_CACHE.info[id] = { name: old.name || '', avatar: old.avatar || defaultAvatar(id), roleIds: [], inGuild: false, at: Date.now() };
+          const ur = await discordRaw('GET', `/users/${id}`);
+          const u = ur.status === 200 && ur.data && ur.data.id ? ur.data : null;
+          const name = u ? String(u.global_name || u.username || '').replace(/[\u0000-\u001f]/g, '').slice(0, 60) : (old.name || '');
+          const avatar = u ? (u.avatar ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=128` : defaultAvatar(id)) : (old.avatar || defaultAvatar(id));
+          STAFF_CACHE.info[id] = { name, avatar, roleIds: [], inGuild: false, exists: !!u || !!old.name, at: Date.now() };
         } // غير ذلك (429/5xx/انقطاع): نُبقي القديم
       }
     };
@@ -309,7 +314,8 @@ function buildPublicStaff() {
   for (const m of cfg.members) {
     if (m.hidden) continue;
     const info = STAFF_CACHE.info[m.discordId];
-    if (!info || info.inGuild === false) continue;        // خرج من السيرفر ← يختفي تلقائياً
+    if (!info) continue;
+    if (info.inGuild === false && !m.rankId) continue;    // خارج السيرفر ← يظهر فقط لو الأدمن حدد له رتبة يدوياً
     const rank = resolveRank(m, cfg.ranks, info);
     if (!rank) continue;                                  // فقد كل الرولات ← يختفي تلقائياً
     const sec = byId.get(m.section) || byId.get(rank.section) || secs[secs.length - 1];
