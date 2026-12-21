@@ -850,7 +850,7 @@ html.logo-plain .hero-ring{display:none}
 </footer>
 
 <script src="/site.js?v=3"></script>
-<script src="/monitor.js?v=1"></script>
+<script src="/monitor.js?v=2"></script>
 <script>
 /* ===================== DISCORD LOGIN ===================== */
 async function loadMe(){
@@ -993,6 +993,7 @@ function showPage(id,el){
 }
 function handleLawsNavigation(el){
   if(quizIsRunning){
+    ExamMonitor.pageChange("citylaws",el);
     showCustomAlert("لا يمكنك فتح قوانين المدينة أثناء أداء الاختبار.","القوانين مقفلة","🔐");
     return;
   }

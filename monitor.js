@@ -9,7 +9,7 @@ const DEFAULT_MONITOR = {
   enabled: true,
   warnAfter: 3,          // يظهر التحذير عند هذا العدد من المخالفات
   endAfter: 0,           // إنهاء الاختبار تلقائياً (0 = معطّل)
-  minAwaySeconds: 1,     // خروج أقصر من هذا يتسجل لكن ما يُحسب
+  minAwaySeconds: 0,     // خروج أقصر من هذا يتسجل لكن ما يُحسب
   countCopy: true,       // النسخ/القص/اللصق يُحسب مخالفة
   blockCopy: false,      // منع النسخ واللصق والكليك اليمين
   channelId: '',         // روم لوق المراقبة (فاضي = روم النتائج)
