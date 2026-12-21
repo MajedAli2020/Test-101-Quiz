@@ -788,6 +788,7 @@ html.logo-plain .hero-ring{display:none}
         <span id="quizAgreeText"></span>
       </label>
 
+      <p id="monitorNotice" style="color:var(--gold-lt);font-weight:800;text-align:center;margin-bottom:14px"></p>
       <button class="btn" id="startBtn" disabled onclick="startQuiz()"></button>
       <p id="cooldownNote" style="text-align:center;color:var(--gold-lt);font-weight:700;margin-top:14px"></p>
     </div>
@@ -847,6 +848,7 @@ html.logo-plain .hero-ring{display:none}
 </footer>
 
 <script src="/site.js?v=3"></script>
+<script src="/monitor.js?v=1"></script>
 <script>
 /* ===================== DISCORD LOGIN ===================== */
 async function loadMe(){
@@ -978,6 +980,7 @@ playerName.addEventListener("input",checkStartButton);
 
 /* ===================== NAVIGATION ===================== */
 function showPage(id,el){
+  if(window.ExamMonitor)ExamMonitor.pageChange(id,el);
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   document.getElementById(id).classList.add("active");
   document.querySelectorAll("nav a,.drawer a").forEach(a=>a.classList.remove("active"));
@@ -1177,10 +1180,11 @@ async function startQuiz(){
       return;
     }
   }catch(e){}
+  playerNameValue=playerName.value.trim();
+  if(!await ExamMonitor.start(playerNameValue))return;
   shuffleArray(questions);
   questions.forEach(shuffleQuestionOptions);
 
-  playerNameValue=playerName.value.trim();
   discordIdValue=discordId.value.trim();
   ageValue=ageInput.value.trim();
 
@@ -1275,6 +1279,7 @@ function showResultMessage(d){
 /* ===================== SEND RESULT ===================== */
 async function finishQuiz(){
   clearInterval(timerInterval);
+  ExamMonitor.stop();
   document.getElementById("quizScreen").classList.add("hidden");
   document.getElementById("resultScreen").classList.remove("hidden");
   document.getElementById("resultTitle").textContent="جاري تصحيح الاختبار...";
@@ -1282,10 +1287,12 @@ async function finishQuiz(){
   document.getElementById("scoreBadge").textContent="";
   window.scrollTo({top:0,behavior:"smooth"});
   try{
+    await ExamMonitor.flush();
     const res=await fetch("/api/submit",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
       body:JSON.stringify({
+        attemptId:ExamMonitor.attemptId(),
         name:playerNameValue,discordId:discordIdValue,age:ageValue,
         answers:questions.map((q,i)=>({id:q.id,answer:answers[i]!==undefined?q.options[answers[i]]:null}))
       })

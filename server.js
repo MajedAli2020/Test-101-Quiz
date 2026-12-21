@@ -10,6 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { DEFAULTS, FONTS, validateSite, headInject, htmlClasses, humanMinutes } = require('./site-lib');
+const { createMonitor, validateMonitor } = require('./monitor');
 
 const ROOT = __dirname;
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -76,6 +77,7 @@ const FILES = {
   staff: path.join(DATA_DIR, 'staff.json'),
   staffCache: path.join(DATA_DIR, 'staff-cache.json'),
   site: path.join(DATA_DIR, 'site.json'),
+  attempts: path.join(DATA_DIR, 'attempts.json'),
 };
 const readJSON = (f, fallback) => {
   try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return fallback; }
@@ -511,18 +513,28 @@ async function postToDiscord(sub) {
     buf += block;
   });
   if (buf) chunks.push(buf);
-  const color = sub.passed ? 0x6fbf73 : 0xd6606c;
+  const color = sub.passed ? 0x57f287 : 0xed4245;
+  const filled = Math.round(sub.percent / 10);
+  const m = sub.monitor;
   const embeds = [{
-    title: 'طلب تفعيل - ' + getSite().brand.fullName, color,
+    title: (sub.passed ? '✅ ' : '❌ ') + 'طلب تفعيل - ' + getSite().brand.fullName, color,
+    description: `${'🟩'.repeat(filled)}${'⬛'.repeat(10 - filled)}  **${sub.percent}%**`,
     fields: [
-      { name: 'المتقدم', value: sub.name.slice(0, 100) || '-', inline: true },
-      { name: 'العمر', value: String(sub.age), inline: true },
-      { name: 'Discord', value: `<@${sub.discordId}>` + (sub.username ? ` (${sub.username})` : ''), inline: true },
-      { name: 'النتيجة', value: `${sub.correctCount}/${sub.total} (${sub.percent}%)`, inline: true },
-      { name: 'الحالة', value: sub.passed ? '✅ اجتاز الاختبار' : '❌ لم يجتز الاختبار', inline: true },
+      { name: '👤 المتقدم', value: sub.name.slice(0, 100) || '-', inline: true },
+      { name: '🎂 العمر', value: String(sub.age), inline: true },
+      { name: '💬 Discord', value: `<@${sub.discordId}>\n\`${sub.discordId}\``, inline: true },
+      { name: '📝 النتيجة', value: `${sub.correctCount} من ${sub.total}`, inline: true },
+      { name: '📌 الحالة', value: sub.passed ? '**اجتاز الاختبار**' : '**لم يجتز الاختبار**', inline: true },
+      { name: '🕒 وقت التسليم', value: `<t:${Math.floor(sub.at / 1000)}:f>`, inline: true },
+      ...(m ? [
+        { name: '🛡️ المراقبة', value: `${m.level}\nمخالفات: ${m.violations} • تحذيرات: ${m.warnings}`, inline: true },
+        { name: '⏱️ المدة', value: monitor.duration(m.durationMs), inline: true },
+        { name: '🔢 المحاولة', value: `#${m.number}`, inline: true },
+      ] : []),
     ],
     footer: { text: getSite().brand.fullName + ' | نظام الإدارة' }, timestamp: new Date(sub.at).toISOString(),
   }];
+  if (sub.avatar) embeds[0].thumbnail = { url: sub.avatar };
   chunks.forEach((c, i) => embeds.push({ title: i === 0 ? 'تفاصيل الإجابات' : `تفاصيل الإجابات (${i + 1})`, description: c, color }));
   for (const group of packEmbeds(embeds)) {
     const payload = { embeds: group, allowed_mentions: { users: [sub.discordId] } };
@@ -534,6 +546,20 @@ async function postToDiscord(sub) {
     if (!r.ok) await postWebhook(payload);
   }
 }
+
+/* لوق المراقبة: الروم المحدد وإلا الويبهوك */
+async function sendMonitorLog(channelId, payload) {
+  if (channelId) {
+    const r = await postChannelMessage(channelId, payload);
+    if (r.ok) return;
+    console.error('Monitor log post failed:', r.status, r.code || '', r.message || '');
+  }
+  if (WEBHOOK) await postWebhook(payload);
+}
+const monitor = createMonitor({
+  file: FILES.attempts, readJSON, writeJSON, getConfig, sendLog: sendMonitorLog,
+  getBrand: () => getSite().brand.fullName, getQuizMinutes: () => getSite().quiz.minutes || 15,
+});
 
 function clearCooldown(id) {
   let cleared = 0;
@@ -563,6 +589,9 @@ async function handleSubmit(req, res) {
   const left = remainingCooldown(discordId);
   if (left > 0) return json(res, 429, { error: 'إعادة الاختبار غير متاحة الآن.', remainingMs: left });
 
+  const watching = monitor.settings().enabled;
+  if (watching && !monitor.findOpen(discordId, body.attemptId)) return json(res, 409, { error: 'انتهت جلسة الاختبار، حدّث الصفحة وابدأ من جديد.' });
+
   const questions = getQuestions();
   if (!questions.length) return json(res, 503, { error: 'لا توجد أسئلة.' });
   const given = new Map(body.answers.map((a) => [String(a && a.id), a && typeof a.answer === 'string' ? a.answer : null]));
@@ -580,6 +609,11 @@ async function handleSubmit(req, res) {
   const passed = percent >= getConfig().passPercent;
 
   const sub = { id: crypto.randomUUID(), at: Date.now(), name, discordId, username: user.name, age, correctCount, total, percent, passed, details };
+  if (watching) {
+    const m = monitor.finish(discordId, body.attemptId, sub);
+    if (m) sub.monitor = m;
+  }
+  if (user.avatar) sub.avatar = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128`;
   const all = getSubmissions(); all.push(sub);
   writeJSON(FILES.submissions, all.slice(-5000));
   postToDiscord(sub); // لا ننتظرهما
@@ -653,6 +687,19 @@ async function handleAdminApi(req, res, pathname, url) {
       return json(res, 200, getConfig());
     }
   }
+  if (pathname === '/admin/api/monitor') {
+    if (req.method === 'GET') return json(res, 200, monitor.view());
+    if (req.method === 'PUT') {
+      const b = await readBody(req, 8192);
+      let clean;
+      try { clean = validateMonitor(b || {}); } catch (e) { return json(res, 400, { error: e.message }); }
+      writeJSON(FILES.config, { ...readJSON(FILES.config, {}), monitor: clean });
+      return json(res, 200, clean);
+    }
+    if (req.method === 'DELETE') { monitor.remove(); return json(res, 200, { ok: true }); }
+  }
+  const delAt = /^\/admin\/api\/monitor\/([\w-]{1,64})$/.exec(pathname);
+  if (delAt && req.method === 'DELETE') { monitor.remove(delAt[1]); return json(res, 200, { ok: true }); }
   if (pathname === '/admin/api/channels' && req.method === 'GET') {
     const r = await discordRaw('GET', `/guilds/${D.guildId}/channels`);
     if (r.status !== 200 || !Array.isArray(r.data)) return json(res, 502, { error: 'تعذر جلب الرومات من ديسكورد (تأكد أن البوت داخل السيرفر).' });
@@ -887,6 +934,29 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/api/cooldown' && req.method === 'GET') {
       const u = readUser(req);
       return json(res, 200, { remainingMs: u ? remainingCooldown(u.id) : 0 });
+    }
+    if (pathname === '/api/attempt/start' && req.method === 'POST') {
+      const user = readUser(req);
+      if (!user) return json(res, 401, { error: 'سجّل الدخول بحساب ديسكورد أولاً.' });
+      if (!hit('start:' + user.id, 15, 3600_000).ok) return json(res, 429, { error: 'محاولات كثيرة، حاول لاحقاً.' });
+      const b = await readBody(req, 4096);
+      if (remainingCooldown(user.id) > 0) return json(res, 429, { error: 'إعادة الاختبار غير متاحة الآن.' });
+      const s = monitor.settings();
+      if (!s.enabled) return json(res, 200, { enabled: false });
+      const a = monitor.start(user, { name: String(b.name || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 60) || user.name });
+      return json(res, 200, { enabled: true, attemptId: a.id, violations: a.violations, warnAfter: s.warnAfter,
+        blockCopy: s.blockCopy, warnTitle: s.warnTitle, warnText: s.warnText });
+    }
+    if (pathname === '/api/attempt/event' && req.method === 'POST') {
+      const user = readUser(req);
+      if (!user) return json(res, 401, { error: 'غير مصرّح.' });
+      if (!hit('event:' + user.id, 120, 60_000).ok) return json(res, 429, { error: 'طلبات كثيرة.' });
+      const r = monitor.record(user.id, await readBody(req, 4096));
+      return r ? json(res, 200, r) : json(res, 404, { error: 'لا توجد محاولة.' });
+    }
+    if (pathname === '/api/monitor' && req.method === 'GET') {
+      const s = monitor.settings();
+      return json(res, 200, { notice: s.enabled ? s.notice : '' });
     }
     if (pathname === '/api/submit' && req.method === 'POST') return await handleSubmit(req, res);
     if (pathname.startsWith('/api/')) return json(res, 404, { error: 'غير موجود.' });

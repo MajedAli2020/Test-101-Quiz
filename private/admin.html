@@ -113,6 +113,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
     <button class="tab active" data-t="questions">الأسئلة</button>
     <button class="tab" data-t="settings">الإعدادات</button>
     <button class="tab" data-t="subs">نتائج المتقدمين</button>
+    <button class="tab" data-t="monitor">🛡️ المراقبة</button>
     <button class="tab" data-t="staff">الطاقم الإداري</button>
     <button class="tab" data-t="look">🎨 المظهر والألوان</button>
     <button class="tab" data-t="brand">🏷️ الهوية والشعارات</button>
@@ -124,6 +125,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
   <section id="questions"></section>
   <section id="settings" hidden></section>
   <section id="subs" hidden></section>
+  <section id="monitor" hidden></section>
   <section id="staff" hidden></section>
   <section id="look" hidden></section>
   <section id="brand" hidden></section>
@@ -183,11 +185,12 @@ const fmtDate = (ms) => new Date(ms).toLocaleString('ar-SA', { dateStyle: 'mediu
 /* ---------- tabs ---------- */
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b));
-  ['questions', 'settings', 'subs', 'staff', 'look', 'brand', 'home', 'laws', 'pages', 'quizsite'].forEach(id => $('#' + id).hidden = id !== b.dataset.t);
+  ['questions', 'settings', 'subs', 'monitor', 'staff', 'look', 'brand', 'home', 'laws', 'pages', 'quizsite'].forEach(id => $('#' + id).hidden = id !== b.dataset.t);
   $('#savebar').hidden = !(b.dataset.t === 'questions' && dirty);
   $('#staffbar').hidden = !(b.dataset.t === 'staff' && stDirty);
   if (SITE_TABS.includes(b.dataset.t)) { if (!SD) loadSite(); else touch(); } else $('#sitebar').hidden = true;
   if (b.dataset.t === 'subs') loadSubs();
+  if (b.dataset.t === 'monitor') loadMonitor();
   if (b.dataset.t === 'staff' && !ST) loadStaff();
 }));
 $('#logout').addEventListener('click', async () => { try { await api('logout', 'POST'); } finally { location.href = '/admin'; } });
@@ -269,6 +272,118 @@ async function loadSettings() {
       } }, 'إرسال رسالة تجربة'))));
 }
 
+/* ---------- المراقبة ---------- */
+let MON = null, monTimer = null, monFilter = '', monOnly = false;
+const monOpen = new Set();
+
+async function loadMonitor() {
+  clearInterval(monTimer);
+  const box = $('#monitor'); box.replaceChildren(h('div', { class: 'empty' }, 'جاري التحميل...'));
+  try {
+    MON = await api('monitor');
+    let channels = null;
+    try { channels = (await api('channels')).channels; } catch {}
+    box.replaceChildren(monSettings(channels), h('div', { id: 'monLog' }));
+    renderMonLog();
+    // تحديث مباشر للسجل (بدون ما يمسح تعديلاتك في الإعدادات)
+    monTimer = setInterval(async () => {
+      if ($('#monitor').hidden) return clearInterval(monTimer);
+      if (document.hidden) return;
+      try { MON = await api('monitor'); renderMonLog(); } catch {}
+    }, 5000);
+  } catch (e) { box.replaceChildren(h('div', { class: 'empty' }, e.message)); }
+}
+
+function monSettings(channels) {
+  const s = MON.settings;
+  const check = (key, label) => {
+    const i = h('input', { type: 'checkbox', checked: !!s[key] });
+    return { i, key, el: h('label', { class: 'chk' }, i, label), get: () => i.checked };
+  };
+  const num = (key, label, min, max) => {
+    const i = h('input', { type: 'number', min, max, value: s[key] });
+    return { key, el: h('div', {}, h('label', { class: 'f' }, label), i), get: () => +i.value };
+  };
+  const text = (key, label) => {
+    const i = h('input', { type: 'text', value: s[key], maxLength: key === 'warnTitle' ? 80 : 300 });
+    return { key, el: h('div', {}, h('label', { class: 'f' }, label), i), get: () => i.value };
+  };
+  let chan;
+  if (channels) {
+    chan = h('select', {}, h('option', { value: '' }, 'نفس روم النتائج'), channels.map((c) => h('option', { value: c.id }, `# ${c.name}` + (c.category ? ` — ${c.category}` : ''))));
+    if (s.channelId && !channels.some((c) => c.id === s.channelId)) chan.append(h('option', { value: s.channelId }, s.channelId));
+    chan.value = s.channelId;
+  } else chan = h('input', { type: 'text', value: s.channelId, placeholder: 'أيدي الروم (فاضي = روم النتائج)' });
+
+  const toggles = [check('enabled', 'تشغيل المراقبة'), check('countCopy', 'احسب النسخ واللصق مخالفة'), check('blockCopy', 'امنع النسخ واللصق والكليك اليمين'),
+    check('logStart', 'لوق في ديسكورد عند بداية الاختبار'), check('logWarnings', 'تنبيه فوري في ديسكورد عند التحذير')];
+  const nums = [num('warnAfter', 'يطلع التحذير بعد (مخالفات)', 1, 50), num('endAfter', 'أنهِ الاختبار تلقائياً بعد (0 = لا)', 0, 100), num('minAwaySeconds', 'تجاهل الخروج الأقل من (ثانية)', 0, 60)];
+  const texts = [text('notice', 'التنبيه قبل بدء الاختبار'), text('warnTitle', 'عنوان التحذير'), text('warnText', 'نص التحذير ({count} = عدد المخالفات)')];
+  return h('div', { class: 'card' },
+    h('div', { class: 'g2' }, toggles.map((t) => t.el)),
+    h('div', { class: 'g2' }, nums.map((n) => n.el)),
+    texts.map((t) => t.el),
+    h('label', { class: 'f' }, 'روم لوق المراقبة'), chan,
+    h('div', { class: 'row', style: 'margin-top:16px' },
+      h('button', { class: 'btn', onclick: async () => {
+        const body = { channelId: chan.value.trim() };
+        [...toggles, ...nums, ...texts].forEach((f) => body[f.key] = f.get());
+        try { MON.settings = await api('monitor', 'PUT', body); toast('✅ تم حفظ إعدادات المراقبة'); }
+        catch (e) { toast(e.message, true); }
+      } }, 'حفظ الإعدادات'),
+      h('button', { class: 'btn sec', onclick: async () => {
+        try { await api('config/test-channel', 'POST', { channelId: chan.value.trim() || (await api('config')).resultsChannelId }); toast('✅ أُرسلت رسالة تجربة'); }
+        catch (e) { toast(e.message, true); }
+      } }, 'رسالة تجربة')));
+}
+
+function renderMonLog() {
+  const box = $('#monLog'); if (!box) return;
+  const typing = document.activeElement && document.activeElement.id === 'monSearch';
+  const all = MON.attempts, warnAt = MON.settings.warnAfter;
+  const stat = (v, label, color) => h('div', { class: 'stat' }, h('b', color ? { style: 'color:' + color } : {}, v), h('span', {}, label));
+  const search = h('input', { id: 'monSearch', type: 'search', placeholder: '🔍 ابحث بالاسم أو أيدي الديسكورد...', value: monFilter,
+    oninput: (e) => { monFilter = e.target.value; renderMonLog(); } });
+  const only = h('input', { type: 'checkbox', checked: monOnly, onchange: () => { monOnly = only.checked; renderMonLog(); } });
+  const list = all.filter((a) => (!monOnly || a.violations > 0) && (!monFilter || a.name.includes(monFilter) || a.discordId.includes(monFilter)));
+  const status = { open: '🔴 يختبر الآن', done: 'سلّم', abandoned: 'ما سلّم' };
+  box.replaceChildren(
+    h('div', { class: 'stats' },
+      stat(all.filter((a) => a.status === 'open').length, 'يختبرون الآن', 'var(--ok)'),
+      stat(all.length, 'محاولات مسجلة'),
+      stat(all.filter((a) => a.violations >= warnAt).length, 'مشبوهة', '#ff8d98')),
+    search,
+    h('div', { class: 'row', style: 'justify-content:space-between;flex-wrap:wrap;margin-bottom:12px' },
+      h('label', { class: 'chk' }, only, 'اللي عليهم مخالفات فقط'),
+      h('button', { class: 'btn danger sm', onclick: async () => {
+        if (!confirm('مسح كل سجل المراقبة المنتهي؟')) return;
+        try { await api('monitor', 'DELETE'); MON = await api('monitor'); renderMonLog(); } catch (e) { toast(e.message, true); }
+      } }, 'مسح السجل')),
+    ...(list.length ? list.map((a) => {
+      const cls = a.violations >= warnAt ? 'bad' : 'ok';
+      const det = h('div', { class: 'det', hidden: !monOpen.has(a.id) }, a.events.map((e) => {
+        const t = MON.types[e.type];
+        return h('div', { class: e.counted ? 'bad' : '' },
+          h('span', { class: 'ltr', style: 'color:var(--muted);margin-inline-end:8px' }, new Date(e.at).toLocaleTimeString('en-GB')),
+          `${t.icon} ${t.label}`, e.ms != null ? ` — ${(e.ms / 1000).toFixed(1)} ث` : '', e.detail ? ` — «${e.detail}»` : '');
+      }));
+      return h('div', { class: 'card' },
+        h('div', { class: 'sub-top' },
+          h('div', {}, h('b', {}, a.name), ' ', h('span', { class: 'badge ' + cls }, `مخالفات: ${a.violations}`), ' ', h('span', { class: 'hint' }, status[a.status]),
+            h('div', { class: 'meta' }, `${a.discordId} · ${fmtDate(a.startedAt)}`),
+            h('div', { class: 'hint' }, `🚪 خروج: ${a.exits} (${Math.round(a.awayMs / 1000)} ث) · 🧭 صفحات: ${a.pages} · 📋 نسخ/لصق: ${a.copy} · ⚠️ تحذيرات: ${a.warnings}` +
+              (a.result ? ` · النتيجة: ${a.result.percent}%` : ''))),
+          h('div', { class: 'qtools' },
+            h('button', { class: 'btn sec sm', onclick: () => { det.hidden = !det.hidden; det.hidden ? monOpen.delete(a.id) : monOpen.add(a.id); } }, 'السجل'),
+            h('button', { class: 'btn danger sm', onclick: async () => {
+              if (!confirm('حذف هذا السجل؟')) return;
+              try { await api('monitor/' + a.id, 'DELETE'); MON = await api('monitor'); renderMonLog(); } catch (e) { toast(e.message, true); }
+            } }, 'حذف'))),
+        det);
+    }) : [h('div', { class: 'empty' }, 'لا يوجد سجل.')]));
+  if (typing) { const n = $('#monSearch'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
+}
+
 /* ---------- submissions ---------- */
 let S = [];
 async function loadSubs() { S = await api('submissions'); renderSubs(); }
@@ -292,7 +407,8 @@ function renderSubs(filter = '') {
     box.append(h('div', { class: 'card' },
       h('div', { class: 'sub-top' },
         h('div', {}, h('b', {}, s.name), ` — ${s.age} سنة `, h('span', { class: 'badge ' + (s.passed ? 'ok' : 'bad') }, `${s.correctCount}/${s.total} (${s.percent}%) ${s.passed ? 'ناجح' : 'راسب'}`),
-          h('div', { class: 'meta' }, `${s.discordId} · ${fmtDate(s.at)}`)),
+          h('div', { class: 'meta' }, `${s.discordId} · ${fmtDate(s.at)}`),
+          s.monitor ? h('div', { class: 'hint' }, `${s.monitor.level} — مخالفات: ${s.monitor.violations} · خروج: ${s.monitor.exits} · تغيير صفحات: ${s.monitor.pages} · نسخ/لصق: ${s.monitor.copy}`) : null),
         h('div', { class: 'qtools' },
           h('button', { class: 'btn sec sm', onclick: () => det.hidden = !det.hidden }, 'التفاصيل'),
           s.passed ? null : h('button', { class: 'btn sec sm', onclick: async () => {
