@@ -55,7 +55,9 @@ const T = {
   img: (v, p) => {
     const s = String(v || '').trim();
     if (!s) return '';
-    if (/^\/(uploads\/)?[\w\-.]{1,100}\.(png|jpe?g|webp|gif|ico|svg)$/i.test(s) || /^https:\/\/cdn\.discordapp\.com\/[\w\-./?=&%]{1,300}$/.test(s)) return s;
+    // الصور من لوحة التحكم فقط: أي مسار قديم لملف داخل الموقع يُعتبر «بدون صورة»
+    if (/^\/[\w\-.]{1,100}\.(png|jpe?g|webp|gif|ico|svg)$/i.test(s)) return '';
+    if (/^\/uploads\/[\w\-.]{1,100}\.(png|jpe?g|webp|gif|ico)$/i.test(s) || /^https:\/\/cdn\.discordapp\.com\/[\w\-./?=&%]{1,300}$/.test(s)) return s;
     fail(`${p}: مسار صورة غير صالح. ارفع الصورة من اللوحة ثم اخترها.`);
   },
   int: (min, max) => (v, p) => { const n = Number(v); if (!Number.isInteger(n) || n < min || n > max) fail(`${p}: رقم من ${min} إلى ${max}.`); return n; },

@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" type="image/png" href="/l1-favicon.png">
 <title>لوحة التحكم | L-1</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -101,6 +100,10 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .tile{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;background:rgba(255,255,255,.02)}
 .tile img{width:100%;height:90px;object-fit:contain;background:#000;border-radius:8px;cursor:pointer}
 .tile .cap{font-size:11px;color:var(--muted);margin:6px 0;word-break:break-all}
+.dz{display:flex;align-items:center;justify-content:center;height:130px;border:2px dashed var(--line);border-radius:12px;cursor:pointer;color:var(--muted);text-align:center;font-size:13px;padding:8px;overflow:hidden;background:#000}
+.dz.wide{height:180px}.dz:hover,.dz.over{border-color:var(--gold);color:var(--gold-lt)}
+.dz img{max-width:100%;max-height:100%;object-fit:contain}
+.gh{color:var(--gold-lt);margin:18px 0 10px;font-size:16px}
 </style>
 </head>
 <body>
@@ -115,6 +118,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
     <button class="tab" data-t="subs">نتائج المتقدمين</button>
     <button class="tab" data-t="monitor">🛡️ المراقبة</button>
     <button class="tab" data-t="staff">الطاقم الإداري</button>
+    <button class="tab" data-t="images">🖼️ الصور</button>
     <button class="tab" data-t="look">🎨 المظهر والألوان</button>
     <button class="tab" data-t="brand">🏷️ الهوية والشعارات</button>
     <button class="tab" data-t="home">🏠 الرئيسية</button>
@@ -127,6 +131,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
   <section id="subs" hidden></section>
   <section id="monitor" hidden></section>
   <section id="staff" hidden></section>
+  <section id="images" hidden></section>
   <section id="look" hidden></section>
   <section id="brand" hidden></section>
   <section id="home" hidden></section>
@@ -185,7 +190,7 @@ const fmtDate = (ms) => new Date(ms).toLocaleString('ar-SA', { dateStyle: 'mediu
 /* ---------- tabs ---------- */
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b));
-  ['questions', 'settings', 'subs', 'monitor', 'staff', 'look', 'brand', 'home', 'laws', 'pages', 'quizsite'].forEach(id => $('#' + id).hidden = id !== b.dataset.t);
+  ['questions', 'settings', 'subs', 'monitor', 'staff', 'images', 'look', 'brand', 'home', 'laws', 'pages', 'quizsite'].forEach(id => $('#' + id).hidden = id !== b.dataset.t);
   $('#savebar').hidden = !(b.dataset.t === 'questions' && dirty);
   $('#staffbar').hidden = !(b.dataset.t === 'staff' && stDirty);
   if (SITE_TABS.includes(b.dataset.t)) { if (!SD) loadSite(); else touch(); } else $('#sitebar').hidden = true;
@@ -636,7 +641,7 @@ loadQ().catch(e => toast(e.message, true));
 /* =====================================================================
    محرر الموقع الكامل: المظهر / الهوية / الرئيسية / القوانين / الصفحات / الاختبار
    ===================================================================== */
-const SITE_TABS = ['look', 'brand', 'home', 'laws', 'pages', 'quizsite'];
+const SITE_TABS = ['images', 'look', 'brand', 'home', 'laws', 'pages', 'quizsite'];
 let SD = null, W = null, savedSite = '', siteDirty = false, pagesSub = 'sectors', autoDerive = true, CI = {};
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const curTab = () => (document.querySelector('.tab.active') || {}).dataset.t;
@@ -671,12 +676,117 @@ function lines(o, k, opt = {}) {
   });
   return el;
 }
-function im(o, k) {
-  const th = h('img', { class: 'thumb', src: o[k] || '' });
-  const t = h('input', { type: 'text', value: o[k] || '', placeholder: '/logo.png', style: 'direction:ltr', oninput: (e) => { o[k] = e.target.value.trim(); th.src = o[k]; touch(); } });
-  const b = h('button', { class: 'btn sec sm', onclick: async () => { const p = await pickMedia(); if (p != null) { o[k] = p; t.value = p; th.src = p; touch(); } } }, 'اختيار / رفع');
-  return h('div', { class: 'row', style: 'margin:0' }, th, t, b);
+function im(o, k, max = 512) {
+  const box = h('div');
+  const draw = () => box.replaceChildren(dropZone(o[k], max, (p) => { o[k] = p; touch(); draw(); renderImages(); }));
+  draw();
+  return box;
 }
+
+/* تصغير الصورة قبل الرفع (المتحركة و GIF و ICO تبقى كما هي) */
+async function prepImage(file, max, png) {
+  const read = (b) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(b); });
+  const head = new TextDecoder('latin1').decode(await file.slice(0, 65536).arrayBuffer());
+  let out = null;
+  if (/^image\/(png|jpeg|webp)$/.test(file.type) && !head.includes('acTL') && !head.includes('ANIM')) {
+    const bm = await createImageBitmap(file);
+    const k = Math.min(1, max / Math.max(bm.width, bm.height));
+    const c = h('canvas', { width: Math.max(1, Math.round(bm.width * k)), height: Math.max(1, Math.round(bm.height * k)) });
+    c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+    const blob = await new Promise((ok) => c.toBlob(ok, png ? 'image/png' : 'image/webp', 0.86));
+    if (blob && (k < 1 || blob.size < file.size)) out = blob;
+  }
+  const final = out || file;
+  if (final.size > 6 * 1024 * 1024) throw new Error('الصورة أكبر من 6 ميجا، صغّرها وحاول مرة أخرى.');
+  return read(final);
+}
+async function uploadImage(file, max) {
+  if (!/^image\/(png|jpeg|webp|gif|x-icon|vnd\.microsoft\.icon)$/.test(file.type)) throw new Error('المسموح: PNG / JPG / WEBP / GIF / ICO.');
+  const data = await prepImage(file, max, max <= 128);
+  return (await api('uploads', 'POST', { name: file.name, data })).path;
+}
+
+/* خانة صورة: معاينة + سحب وإفلات + رفع + اختيار من المكتبة + إزالة */
+function dropZone(value, max, set, wide) {
+  const file = h('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp,image/gif,image/x-icon', hidden: true });
+  const area = h('div', { class: 'dz' + (wide ? ' wide' : ''), title: 'اضغط أو اسحب صورة هنا', onclick: () => file.click() },
+    value ? h('img', { src: value, alt: '' }) : h('span', {}, '⬆️ اسحب صورة هنا أو اضغط للرفع'));
+  const take = async (f) => {
+    if (!f) return;
+    area.replaceChildren(h('span', {}, 'جاري الرفع...'));
+    try { set(await uploadImage(f, max)); toast('✅ تم الرفع — اضغط «حفظ الموقع» لتطبيقها'); }
+    catch (e) { toast(e.message, true); set(value); }
+  };
+  file.addEventListener('change', () => take(file.files[0]));
+  area.addEventListener('dragover', (e) => { e.preventDefault(); area.classList.add('over'); });
+  area.addEventListener('dragleave', () => area.classList.remove('over'));
+  area.addEventListener('drop', (e) => { e.preventDefault(); area.classList.remove('over'); take(e.dataTransfer.files[0]); });
+  return h('div', {}, area, file, h('div', { class: 'row' },
+    h('button', { class: 'btn sec sm', onclick: async () => { const p = await pickMedia(max); if (p != null) set(p); } }, '🗂️ من المكتبة'),
+    value ? h('button', { class: 'btn danger sm', onclick: () => set('') }, 'إزالة') : null));
+}
+
+/* =================== 🖼️ الصور (كل صور الموقع في مكان واحد) =================== */
+function renderImages() {
+  const box = $('#images'); box.replaceChildren(); const B = W.brand, P = W.pages;
+  const slot = (title, hint, o, k, max, wide) => h('div', { class: 'card' },
+    h('div', { class: 'qhead' }, h('span', {}, title)),
+    dropZone(o[k], max, (p) => { o[k] = p; touch(); renderImages(); renderBrand(); renderPages(); }, wide),
+    hint ? h('div', { class: 'hint' }, hint) : null);
+  const group = (title, cards) => cards.length ? [h('h3', { class: 'gh' }, title), h('div', { class: 'g2' }, cards)] : [];
+  box.append(
+    ...group('الهوية', [
+      slot('الشعار', 'الهيدر والصفحة الرئيسية. يفضل مربع.', B, 'logo', 512),
+      slot('أيقونة التبويب', 'صغيرة ومربعة.', B, 'favicon', 128),
+      slot('خلفية الموقع', 'يفضل صورة عريضة.', B, 'background', 1920, true)]),
+    ...group('أيقونات الفوتر', W.footer.icons.map((it) => slot(it.label || 'أيقونة', '', it, 'image', 256))),
+    ...group('صفحة تواصل معنا', P.contact.cards.map((it) => slot(it.title, 'بدون صورة يظهر الإيموجي.', it, 'image', 256))),
+    ...group('صفحة المشرفين', P.credits.items.map((it) => slot(it.name, it.role, it, 'image', 512))),
+    h('div', { class: 'hint', style: 'margin:6px 0 14px' }, 'صور الطاقم الإداري تنسحب تلقائياً من ديسكورد. لإضافة مشرف أو أيقونة جديدة استخدم تبويب «الصفحات» أو «الهوية».'),
+    libraryCard());
+}
+
+function libraryCard() {
+  const grid = h('div', { class: 'mgrid' });
+  const load = async () => {
+    let ups = []; try { ups = await api('uploads'); } catch (e) { return toast(e.message, true); }
+    const used = JSON.stringify(W) + savedSite;
+    grid.replaceChildren(...(ups.length ? ups.map((u) => h('div', { class: 'tile' },
+      h('img', { src: u.path, alt: '' }), h('div', { class: 'cap ltr' }, u.name + ' · ' + Math.round(u.size / 1024) + 'KB'),
+      used.includes(u.path) ? h('span', { class: 'badge ok' }, 'مستخدمة') : h('button', { class: 'btn danger sm', onclick: async () => {
+        if (!confirm('حذف هذه الصورة نهائياً؟')) return;
+        try { await api('uploads/' + encodeURIComponent(u.name), 'DELETE'); load(); } catch (e) { toast(e.message, true); }
+      } }, 'حذف'))) : [h('div', { class: 'empty' }, 'ما رفعت أي صورة بعد.')]));
+  };
+  load();
+  const backup = async () => {
+    try {
+      const images = [];
+      for (const u of await api('uploads')) {
+        const blob = await (await fetch(u.path)).blob();
+        const data = await new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(blob); });
+        images.push({ name: u.name, data });
+      }
+      const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ images, site: W })], { type: 'application/json' })), download: 'images-backup-' + new Date().toISOString().slice(0, 10) + '.json' });
+      document.body.append(a); a.click(); a.remove();
+    } catch (e) { toast(e.message, true); }
+  };
+  const file = h('input', { type: 'file', accept: 'application/json', hidden: true });
+  file.addEventListener('change', async () => {
+    try {
+      const d = JSON.parse(await file.files[0].text());
+      if (!Array.isArray(d.images) || !d.site || !d.site.pages) throw new Error('ملف غير صالح.');
+      for (const x of d.images) await api('uploads', 'POST', { name: x.name, data: x.data, keep: true });
+      W = d.site; touch(); renderSiteAll(); toast('✅ رجعت الصور — اضغط «حفظ الموقع»');
+    } catch (e) { toast(e.message, true); }
+  });
+  return h('div', { class: 'card' },
+    h('div', { class: 'qhead' }, h('span', {}, '🗂️ مكتبة الصور'), h('div', { class: 'qtools' },
+      h('button', { class: 'btn sec sm', onclick: backup }, '📥 نسخة احتياطية للصور'),
+      h('button', { class: 'btn sec sm', onclick: () => file.click() }, '📤 استعادة'), file)),
+    grid);
+}
+
 function card(title, ...kids) { return h('div', { class: 'card' }, title ? h('div', { class: 'qhead' }, h('span', {}, title)) : null, ...kids); }
 function listEd(arr, build, mkItem, opt = {}) {
   const box = h('div');
@@ -695,44 +805,25 @@ function listEd(arr, build, mkItem, opt = {}) {
   return box;
 }
 
-/* ---------- مكتبة الصور (رفع/اختيار) ---------- */
-const BUILTIN_IMGS = ['/logo.png', '/background.png', '/discord.png', '/tiktok.png', '/majid.png', '/abdullah.png'];
-function pickMedia() {
+/* ---------- اختيار من المكتبة ---------- */
+function pickMedia(max) {
   return new Promise((resolve) => {
     const ov = h('div', { class: 'modal' });
     const done = (v) => { ov.remove(); resolve(v); };
     const grid = h('div', { class: 'mgrid' });
     const file = h('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp,image/gif,image/x-icon', hidden: true });
-    file.addEventListener('change', () => {
-      const f = file.files[0]; if (!f) return;
-      if (f.size > 6 * 1024 * 1024) return toast('الحجم أكبر من 6 ميجا — صغّر الصورة أولاً.', true);
-      const rd = new FileReader();
-      rd.onload = async () => {
-        try { const r = await api('uploads', 'POST', { name: f.name, data: rd.result }); toast('✅ تم رفع الصورة'); done(r.path); }
-        catch (e) { toast(e.message, true); }
-      };
-      rd.readAsDataURL(f);
+    file.addEventListener('change', async () => {
+      if (!file.files[0]) return;
+      try { done(await uploadImage(file.files[0], max || 512)); toast('✅ تم رفع الصورة'); } catch (e) { toast(e.message, true); }
     });
-    const tile = (p, label, del) => h('div', { class: 'tile' },
-      h('img', { src: p, onclick: () => done(p) }), h('div', { class: 'cap ltr' }, label || p),
-      del ? h('button', { class: 'btn danger sm', onclick: async () => {
-        if (!confirm('حذف هذه الصورة نهائياً؟')) return;
-        try { await api('uploads/' + encodeURIComponent(del), 'DELETE'); load(); } catch (e) { toast(e.message, true); }
-      } }, 'حذف') : null);
-    async function load() {
-      grid.replaceChildren();
-      let ups = []; try { ups = await api('uploads'); } catch (e) { toast(e.message, true); }
-      ups.forEach((u) => grid.append(tile(u.path, u.name + ' · ' + Math.round(u.size / 1024) + 'KB', u.name)));
-      BUILTIN_IMGS.forEach((p) => grid.append(tile(p, p + ' (ملف الموقع)')));
-    }
     ov.append(h('div', { class: 'mbox' },
       h('div', { class: 'qhead' }, h('span', {}, '🖼️ اختر صورة أو ارفع جديدة'), h('button', { class: 'btn sec sm', onclick: () => done(null) }, 'إغلاق')),
-      h('div', { class: 'row', style: 'margin:0 0 12px' }, h('button', { class: 'btn', onclick: () => file.click() }, '⬆️ رفع صورة'), file,
-        h('button', { class: 'btn sec', onclick: () => done('') }, 'بدون صورة'),
-        h('span', { class: 'hint' }, 'PNG / JPG / WEBP / GIF حتى 6 ميجا. الأفضل صور خفيفة لسرعة الموقع.')),
+      h('div', { class: 'row', style: 'margin:0 0 12px' }, h('button', { class: 'btn', onclick: () => file.click() }, '⬆️ رفع صورة'), file),
       grid));
     ov.addEventListener('click', (e) => { if (e.target === ov) done(null); });
-    document.body.append(ov); load();
+    document.body.append(ov);
+    api('uploads').then((ups) => grid.replaceChildren(...ups.map((u) => h('div', { class: 'tile' },
+      h('img', { src: u.path, alt: '', onclick: () => done(u.path) }), h('div', { class: 'cap ltr' }, u.name))))).catch((e) => toast(e.message, true));
   });
 }
 
@@ -834,10 +925,6 @@ function renderBrand() {
     g2(fld('الاسم القصير (بجانب الشعار)', tx(B, 'name')), fld('الوصف تحت الاسم', tx(B, 'subtitle'))),
     g2(fld('الاسم الكامل (رسائل البوت والويبهوك)', tx(B, 'fullName')), fld('عنوان التبويب في المتصفح', tx(B, 'pageTitle'))),
     fld('وصف الموقع (لمحركات البحث وروابط المشاركة)', tx(B, 'description', { area: true, rows: 2 }))));
-  box.append(card('🖼️ الشعارات والصور',
-    fld('الشعار الرئيسي (الهيدر + الصفحة الرئيسية)', im(B, 'logo'), 'ملاحظة: الشعار الحالي logo.png حجمه كبير ومتحرك؛ الأفضل رفع نسخة أخف لسرعة الموقع.'),
-    fld('أيقونة التبويب (Favicon)', im(B, 'favicon'), 'اختياري — يفضل صورة مربعة صغيرة PNG أو ICO.'),
-    fld('صورة خلفية الموقع', im(B, 'background'))));
   const rer = renderBrand;
   box.append(card('🧭 قائمة التنقل (الترتيب والأسماء والإظهار)',
     h('div', { class: 'hint' }, 'غيّر اسم أي صفحة، رتّبها بالأسهم، وحدد مكان ظهورها: الشريط العلوي أو قائمة الجوال.'),
@@ -941,7 +1028,7 @@ function renderQuizSite() {
 }
 
 /* =================== تحميل / حفظ =================== */
-function renderSiteAll() { renderLook(); renderBrand(); renderHome(); renderLaws(); renderPages(); renderQuizSite(); touch(); }
+function renderSiteAll() { renderImages(); renderLook(); renderBrand(); renderHome(); renderLaws(); renderPages(); renderQuizSite(); touch(); }
 async function loadSite() {
   try { SD = await api('site'); W = clone(SD.site); savedSite = JSON.stringify(W); renderSiteAll(); }
   catch (e) { toast(e.message, true); }

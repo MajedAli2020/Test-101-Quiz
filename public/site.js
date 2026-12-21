@@ -48,10 +48,12 @@
     if (cfg.subtitle) { var p = mk('p', 'subtitle-text'); rich(p, cfg.subtitle); root.appendChild(p); }
   }
   function img(src, alt, fb, cls) {
+    if (!src) return mk('div', 'avatar-fallback', fb || '؟');
     var i = document.createElement('img');
     if (cls) i.className = cls;
     i.alt = alt || ''; i.dataset.fb = fb || '؟'; i.loading = 'lazy';
-    if (src) i.src = src;
+    i.src = src;
+    i.addEventListener('error', function () { i.replaceWith(mk('div', 'avatar-fallback', fb || '؟')); });
     return i;
   }
   var firstChar = function (s) { return (String(s || '').replace(/[^\p{L}\p{N}]/gu, '').charAt(0)) || '؟'; };

@@ -27,9 +27,9 @@
     "name": "L-1",
     "subtitle": "مــود الــشــرطــة",
     "fullName": "L-1 Police Mod",
-    "logo": "/logo.png",
+    "logo": "",
     "favicon": "",
-    "background": "/background.png",
+    "background": "",
     "pageTitle": "L-1 Police Mod | مود الشرطة",
     "description": "موقع مود الشرطة L-1 — القوانين والقطاعات والاختبار الإلكتروني."
   },
@@ -315,7 +315,7 @@
         },
         {
           "icon": "",
-          "image": "/tiktok.png",
+          "image": "",
           "title": "تيك توك | TikTok",
           "text": "تابعنا على تيك توك لمشاهدة محتوى مشوق وحصري عن السيرفر.",
           "buttonText": "تابعنا الآن",
@@ -323,7 +323,7 @@
         },
         {
           "icon": "",
-          "image": "/discord.png",
+          "image": "",
           "title": "ديسكورد | Discord",
           "text": "انضم إلى خادمنا على ديسكورد للحصول على دعم فوري ومجتمع نشط.",
           "buttonText": "انضم الآن",
@@ -336,13 +336,13 @@
       "subtitle": "القائمون على الاختبار الإلكتروني",
       "items": [
         {
-          "image": "/majid.png",
+          "image": "",
           "role": "مسؤول الاختبار الإلكتروني ⭐",
           "name": "مـاجـد الـسـبـيـعـي",
           "sub": ""
         },
         {
-          "image": "/abdullah.png",
+          "image": "",
           "role": "مشرف الاختبار الإلكتروني ⭐",
           "name": "عـبـدالله الـيـامـي",
           "sub": ""
@@ -530,12 +530,12 @@
     "year": "© 2026",
     "icons": [
       {
-        "image": "/tiktok.png",
+        "image": "",
         "url": "https://www.tiktok.com/@hp1_s",
         "label": "تيك توك"
       },
       {
-        "image": "/discord.png",
+        "image": "",
         "url": "https://discord.gg/hp1",
         "label": "ديسكورد"
       }

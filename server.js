@@ -766,7 +766,9 @@ async function handleAdminApi(req, res, pathname, url) {
       if (!ext) return json(res, 400, { error: 'الصيغة غير مدعومة. المسموح: PNG / JPG / WEBP / GIF / ICO.' });
       if (fs.readdirSync(UPLOAD_DIR).length >= 300) return json(res, 400, { error: 'وصلت الحد الأقصى للصور (300). احذف صوراً قديمة.' });
       const base = String(b.name || '').replace(/\.[^.]*$/, '').replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'img';
-      const name = `${base}-${crypto.randomBytes(3).toString('hex')}.${ext}`;
+      const given = String(b.name || '');
+      const restore = b.keep === true && UPLOAD_NAME.test(given) && !given.includes('..');
+      const name = restore ? given : `${base}-${crypto.randomBytes(3).toString('hex')}.${ext}`;
       fs.writeFileSync(path.join(UPLOAD_DIR, name), buf);
       return json(res, 200, { name, path: '/uploads/' + name, size: buf.length });
     }
