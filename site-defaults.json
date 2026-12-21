@@ -18,6 +18,7 @@
     "font": "Cairo",
     "fontAccent": "Amiri",
     "bgOpacity": 28,
+    "bgBlur": 0,
     "aurora": true,
     "grid": true,
     "animations": true,

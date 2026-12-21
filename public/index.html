@@ -45,11 +45,13 @@ body{
 ::selection{background:var(--gold);color:var(--on-gold)}
 
 /* ---------- ambient background ---------- */
+.avatar-fallback.hero-logo{border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:44px}
+html.logo-square .avatar-fallback.hero-logo{border-radius:16px}
 .bg-layer{position:fixed;inset:0;z-index:-5;pointer-events:none}
 .bg-img{
-  position:fixed;inset:0;z-index:-6;
-  background:var(--bg-image) center/cover no-repeat fixed;
-  opacity:var(--bg-op,.28);filter:saturate(.7) contrast(1.05);
+  position:fixed;inset:calc(var(--bg-blur,0px) * -2);z-index:-6; /* أكبر من الشاشة حتى لا تظهر حواف مع البلور */
+  background:var(--bg-image) center/cover no-repeat;
+  opacity:var(--bg-op,.28);filter:saturate(.7) contrast(1.05) blur(var(--bg-blur,0px));
 }
 .bg-aurora{
   position:fixed;inset:-20%;z-index:-5;pointer-events:none;
@@ -936,7 +938,7 @@ document.querySelectorAll("img[data-fb]").forEach(img=>{
   const fallback=()=>{
     if(!img.isConnected)return;
     const d=document.createElement("div");
-    d.className="avatar-fallback";
+    d.className=("avatar-fallback "+img.className).trim();
     d.textContent=img.dataset.fb||"L-1";
     img.replaceWith(d);
   };

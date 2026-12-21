@@ -104,6 +104,9 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .dz.wide{height:180px}.dz:hover,.dz.over{border-color:var(--gold);color:var(--gold-lt)}
 .dz img{max-width:100%;max-height:100%;object-fit:contain}
 .gh{color:var(--gold-lt);margin:18px 0 10px;font-size:16px}
+.bgprev{position:relative;height:200px;border-radius:12px;overflow:hidden;background:var(--ink);border:1px solid var(--line)}
+.bgprev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bgprev span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;text-shadow:0 2px 8px #000}
 </style>
 </head>
 <body>
@@ -726,6 +729,28 @@ function dropZone(value, max, set, wide) {
     value ? h('button', { class: 'btn danger sm', onclick: () => set('') }, 'إزالة') : null));
 }
 
+/* بلور وشفافية الخلفية مع معاينة مباشرة */
+function bgControls() {
+  const T = W.theme;
+  const img = h('img', { src: W.brand.background || '', alt: '' });
+  const view = h('div', { class: 'bgprev' }, W.brand.background ? img : null, h('span', {}, W.brand.background ? 'معاينة الخلفية' : 'ارفع صورة خلفية أولاً'));
+  const paint = () => {
+    // المعاينة أصغر من الشاشة، فنصغّر البلور بنفس النسبة تقريباً
+    img.style.filter = `saturate(.7) blur(${T.bgBlur * view.clientWidth / 1400}px)`;
+    img.style.opacity = T.bgOpacity / 100;
+  };
+  const range = (key, label, max, unit) => {
+    const title = h('label', { class: 'f' }, `${label}: ${T[key]}${unit}`);
+    return h('div', {}, title, h('input', { type: 'range', min: 0, max, value: T[key], 'data-bg': key, oninput: (e) => {
+      T[key] = Number(e.target.value); title.textContent = `${label}: ${T[key]}${unit}`; paint(); touch();
+    }, onchange: () => { renderImages(); renderLook(); } }));
+  };
+  requestAnimationFrame(paint);
+  new ResizeObserver(paint).observe(view);
+  return h('div', { class: 'card' }, h('div', { class: 'qhead' }, h('span', {}, '🌫️ تأثيرات الخلفية')),
+    view, h('div', { class: 'g2' }, range('bgBlur', 'البلور (التمويه)', 30, 'px'), range('bgOpacity', 'وضوح الصورة', 100, '%')));
+}
+
 /* =================== 🖼️ الصور (كل صور الموقع في مكان واحد) =================== */
 function renderImages() {
   const box = $('#images'); box.replaceChildren(); const B = W.brand, P = W.pages;
@@ -739,6 +764,7 @@ function renderImages() {
       slot('الشعار', 'الهيدر والصفحة الرئيسية. يفضل مربع.', B, 'logo', 512),
       slot('أيقونة التبويب', 'صغيرة ومربعة.', B, 'favicon', 128),
       slot('خلفية الموقع', 'يفضل صورة عريضة.', B, 'background', 1920, true)]),
+    bgControls(),
     ...group('أيقونات الفوتر', W.footer.icons.map((it) => slot(it.label || 'أيقونة', '', it, 'image', 256))),
     ...group('صفحة تواصل معنا', P.contact.cards.map((it) => slot(it.title, 'بدون صورة يظهر الإيموجي.', it, 'image', 256))),
     ...group('صفحة المشرفين', P.credits.items.map((it) => slot(it.name, it.role, it, 'image', 512))),
@@ -912,6 +938,7 @@ function renderLook() {
       fld('خط الجمل المميزة (الشعار النصي)', h('select', { onchange: (e) => { T.fontAccent = e.target.value; touch(); } }, SD.fonts.map((f) => h('option', { value: f, selected: T.fontAccent === f }, f))))),
     g2(fld('استدارة الحواف (0 حادة — 40 دائرية): ' + T.radius, h('input', { type: 'range', min: 0, max: 40, value: T.radius, oninput: (e) => { T.radius = Number(e.target.value); e.target.previousSibling.textContent = 'استدارة الحواف (0 حادة — 40 دائرية): ' + T.radius; touch(); updPreview(); } })),
       fld('شفافية صورة الخلفية %', nm(T, 'bgOpacity', 0, 100))),
+    bgControls(),
     fld('شكل الشعار', sel(T, 'logoStyle', [['circle', 'دائري مع حلقة متحركة'], ['square', 'مربع بحواف ناعمة'], ['plain', 'بدون إطار (الشعار كما هو)']])),
     h('div', { class: 'row', style: 'flex-wrap:wrap;gap:18px' }, chk('توهج الخلفية المتحرك', T, 'aurora'), chk('شبكة الخلفية', T, 'grid'), chk('الحركات والانتقالات', T, 'animations'))));
   updPreview();

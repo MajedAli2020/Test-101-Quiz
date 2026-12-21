@@ -84,7 +84,7 @@ const SCHEMA = obj({
     gold: color, goldLt: color, goldDk: color, ink: color, txt: color, txt2: color, muted: color, head: color, onGold: color,
     ok: color, bad: color, btnA: color, btnB: color, btnC: color,
     radius: int(0, 40), font: oneOf(Object.keys(FONTS)), fontAccent: oneOf(Object.keys(FONTS)),
-    bgOpacity: int(0, 100), aurora: bool, grid: bool, animations: bool, logoStyle: oneOf(['circle', 'square', 'plain']),
+    bgOpacity: int(0, 100), bgBlur: int(0, 30), aurora: bool, grid: bool, animations: bool, logoStyle: oneOf(['circle', 'square', 'plain']),
   }),
   brand: obj({ name: str(40, { required: true }), subtitle: str(60), fullName: str(80, { required: true }), logo: img, favicon: img, background: img, pageTitle: str(120, { required: true }), description: str(300) }),
   nav: (v, p) => {
@@ -157,7 +157,7 @@ function themeCss(t) {
   add('radius', t.radius + 'px');
   add('font', `'${t.font}',system-ui,sans-serif`);
   add('font-accent', `'${t.fontAccent}',serif`);
-  add('bg-op', (t.bgOpacity / 100).toFixed(2));
+  add('bg-op', (t.bgOpacity / 100).toFixed(2)); add('bg-blur', t.bgBlur + 'px');
   return ':root{' + v.join(';') + '}';
 }
 
