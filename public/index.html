@@ -3,11 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/png" href="l1-favicon.png">
-<title>L-1 Police Mod | مود الشرطة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    L-1 POLICE MOD — LUXURY EDITION
@@ -20,20 +17,24 @@
   --gold-dk:#2e738a;
   --ink:#03080a;
   --ink2:#040f13;
-  --panel:rgba(7,21,25,.72);
-  --panel-solid:#041318;
-  --line:rgba(86,181,212,.18);
-  --line-str:rgba(86,181,212,.45);
+  --panel:rgba(var(--sh4),.72);
+  --panel-solid:rgb(var(--sh4));
+  --line:rgba(var(--gold-rgb),.18);
+  --line-str:rgba(var(--gold-rgb),.45);
   --txt:#ddeef3;
   --muted:#8ba1a8;
-  --glow:0 0 40px rgba(86,181,212,.18);
+  --glow:0 0 40px rgba(var(--gold-rgb),.18);
   --radius:22px;
   --head-h:92px;
+  --gold-rgb:86,181,212;--gold-lt-rgb:187,231,247;--gold-dk-rgb:40,134,160;--ink-rgb:3,8,10;
+  --sh1:4,10,13;--sh2:4,12,15;--sh3:5,14,18;--sh4:7,20,25;--sh5:15,36,45;--sh6:18,44,55;--sh7:22,55,67;--sh8:40,91,108;
+  --txt2:#c4d8de;--dim:#627379;--head:#ffffff;--on-gold:#031318;--ok:#7fd48a;--ok-rgb:127,212,138;--bad:#ff9a8f;--bad-rgb:255,154,143;
+  --btn-a:#69c1e2;--btn-b:#2f83a1;--btn-c:#134e62;--font:'Cairo',system-ui,sans-serif;--font-accent:'Amiri',serif;--bg-op:.28;--bg-image:none;
 }
 
 html{scroll-behavior:smooth}
 body{
-  font-family:'Cairo',system-ui,sans-serif;
+  font-family:var(--font);
   background:var(--ink);
   color:var(--txt);
   min-height:100vh;
@@ -41,28 +42,28 @@ body{
   position:relative;
   -webkit-font-smoothing:antialiased;
 }
-::selection{background:var(--gold);color:#031115}
+::selection{background:var(--gold);color:var(--on-gold)}
 
 /* ---------- ambient background ---------- */
 .bg-layer{position:fixed;inset:0;z-index:-5;pointer-events:none}
 .bg-img{
   position:fixed;inset:0;z-index:-6;
-  background:url("background.png") center/cover no-repeat fixed;
-  opacity:.28;filter:saturate(.7) contrast(1.05);
+  background:var(--bg-image) center/cover no-repeat fixed;
+  opacity:var(--bg-op,.28);filter:saturate(.7) contrast(1.05);
 }
 .bg-aurora{
   position:fixed;inset:-20%;z-index:-5;pointer-events:none;
   background:
-    radial-gradient(38% 34% at 22% 18%,rgba(86,181,212,.16),transparent 70%),
-    radial-gradient(34% 30% at 82% 26%,rgba(40,134,160,.14),transparent 70%),
-    radial-gradient(45% 40% at 50% 100%,rgba(86,181,212,.10),transparent 70%);
+    radial-gradient(38% 34% at 22% 18%,rgba(var(--gold-rgb),.16),transparent 70%),
+    radial-gradient(34% 30% at 82% 26%,rgba(var(--gold-dk-rgb),.14),transparent 70%),
+    radial-gradient(45% 40% at 50% 100%,rgba(var(--gold-rgb),.10),transparent 70%);
   animation:drift 24s ease-in-out infinite alternate;
 }
 @keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-3%,2%,0) scale(1.08)}}
 .bg-grid{
   position:fixed;inset:0;z-index:-5;pointer-events:none;opacity:.35;
-  background-image:linear-gradient(rgba(86,181,212,.045) 1px,transparent 1px),
-                   linear-gradient(90deg,rgba(86,181,212,.045) 1px,transparent 1px);
+  background-image:linear-gradient(rgba(var(--gold-rgb),.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(var(--gold-rgb),.045) 1px,transparent 1px);
   background-size:64px 64px;
   mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 78%);
   -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 78%);
@@ -77,7 +78,7 @@ body{
 #scrollBar{
   position:fixed;top:0;right:0;height:3px;width:0;z-index:2000;
   background:linear-gradient(90deg,var(--gold-dk),var(--gold-lt),var(--gold));
-  box-shadow:0 0 14px rgba(86,181,212,.6);transition:width .12s linear;
+  box-shadow:0 0 14px rgba(var(--gold-rgb),.6);transition:width .12s linear;
 }
 
 /* ============================ HEADER ============================ */
@@ -85,7 +86,7 @@ header{
   position:fixed;top:0;right:0;left:0;z-index:1200;height:var(--head-h);
   display:flex;align-items:center;justify-content:space-between;
   padding:0 clamp(16px,4vw,54px);
-  background:linear-gradient(180deg,rgba(3,8,10,.86),rgba(3,8,10,.5));
+  background:linear-gradient(180deg,rgba(var(--ink-rgb),.86),rgba(var(--ink-rgb),.5));
   backdrop-filter:blur(18px) saturate(1.3);
   -webkit-backdrop-filter:blur(18px) saturate(1.3);
   border-bottom:1px solid transparent;
@@ -93,7 +94,7 @@ header{
 }
 header.scrolled{
   height:74px;
-  background:rgba(3,8,10,.94);
+  background:rgba(var(--ink-rgb),.94);
   border-bottom-color:var(--line);
   box-shadow:0 18px 50px rgba(0,0,0,.55);
 }
@@ -102,41 +103,41 @@ header.scrolled{
   position:relative;width:58px;height:58px;flex-shrink:0;border-radius:50%;
   padding:2px;background:conic-gradient(from 0deg,var(--gold-dk),var(--gold-lt),var(--gold-dk),var(--gold),var(--gold-dk));
   animation:spin 9s linear infinite;
-  box-shadow:0 0 22px rgba(86,181,212,.35);
+  box-shadow:0 0 22px rgba(var(--gold-rgb),.35);
   transition:.35s;
 }
 header.scrolled .logo-frame{width:48px;height:48px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .logo-frame .inner{
-  width:100%;height:100%;border-radius:50%;overflow:hidden;background:#040b0d;
+  width:100%;height:100%;border-radius:50%;overflow:hidden;background:rgb(var(--sh2));
   display:flex;align-items:center;justify-content:center;animation:spin 9s linear infinite reverse;
 }
 .logo-frame img{width:100%;height:100%;object-fit:cover}
 .logo-text strong{display:block;font-size:22px;font-weight:900;letter-spacing:.5px;
-  background:linear-gradient(120deg,#fff,var(--gold-lt) 45%,var(--gold));
+  background:linear-gradient(120deg,var(--head),var(--gold-lt) 45%,var(--gold));
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .logo-text small{display:block;color:var(--muted);font-size:11.5px;letter-spacing:2px}
 
 nav{display:flex;gap:6px;align-items:center}
 nav a{
-  position:relative;color:#d0e1e6;text-decoration:none;font-weight:700;font-size:14.5px;
+  position:relative;color:var(--txt2);text-decoration:none;font-weight:700;font-size:14.5px;
   padding:9px 13px;border-radius:12px;cursor:pointer;transition:.25s;white-space:nowrap;
 }
-nav a:hover{color:var(--gold-lt);background:rgba(86,181,212,.08)}
-nav a.active{color:var(--gold-lt);background:rgba(86,181,212,.12)}
+nav a:hover{color:var(--gold-lt);background:rgba(var(--gold-rgb),.08)}
+nav a.active{color:var(--gold-lt);background:rgba(var(--gold-rgb),.12)}
 nav a.active:after{
   content:"";position:absolute;bottom:2px;right:50%;transform:translateX(50%);
   width:18px;height:2px;border-radius:4px;background:var(--gold-lt);box-shadow:0 0 10px var(--gold)}
-nav a.locked-laws{color:#67777d!important;opacity:.6;cursor:not-allowed!important}
+nav a.locked-laws{color:var(--dim)!important;opacity:.6;cursor:not-allowed!important}
 
 .head-cta{display:flex;align-items:center;gap:10px}
 .discord-btn{
-  position:relative;overflow:hidden;border:1px solid var(--line-str);color:#e8f9ff;
-  padding:11px 22px;border-radius:50px;background:rgba(13,48,60,.55);
+  position:relative;overflow:hidden;border:1px solid var(--line-str);color:var(--head);
+  padding:11px 22px;border-radius:50px;background:rgba(var(--sh7),.55);
   text-decoration:none;font-weight:800;font-size:14px;transition:.3s;white-space:nowrap;
 }
 .discord-btn:hover{transform:translateY(-2px);border-color:var(--gold-lt);
-  background:rgba(26,81,99,.8);box-shadow:0 10px 30px rgba(86,181,212,.22)}
+  background:rgba(var(--sh8),.8);box-shadow:0 10px 30px rgba(var(--gold-rgb),.22)}
 .discord-btn:before{
   content:"";position:absolute;inset:0;transform:translateX(-120%);
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent)}
@@ -144,7 +145,7 @@ nav a.locked-laws{color:#67777d!important;opacity:.6;cursor:not-allowed!importan
 @keyframes sheen{to{transform:translateX(120%)}}
 
 .burger{display:none;width:46px;height:46px;border-radius:14px;border:1px solid var(--line);
-  background:rgba(86,181,212,.07);cursor:pointer;flex-direction:column;gap:5px;align-items:center;justify-content:center}
+  background:rgba(var(--gold-rgb),.07);cursor:pointer;flex-direction:column;gap:5px;align-items:center;justify-content:center}
 .burger span{display:block;width:20px;height:2px;background:var(--gold-lt);border-radius:4px;transition:.3s}
 .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .burger.open span:nth-child(2){opacity:0}
@@ -153,14 +154,14 @@ nav a.locked-laws{color:#67777d!important;opacity:.6;cursor:not-allowed!importan
 /* mobile drawer */
 .drawer{
   position:fixed;inset:0 0 0 0;z-index:1150;display:none;
-  background:rgba(2,7,8,.97);backdrop-filter:blur(14px);
+  background:rgba(var(--ink-rgb),.97);backdrop-filter:blur(14px);
   padding:calc(var(--head-h) + 20px) 22px 30px;overflow-y:auto;
 }
 .drawer.show{display:block;animation:fadeIn .25s ease}
 .drawer a{
-  display:block;color:#d6e9ef;text-decoration:none;font-weight:800;font-size:17px;
+  display:block;color:var(--txt2);text-decoration:none;font-weight:800;font-size:17px;
   padding:16px 18px;margin-bottom:8px;border-radius:16px;border:1px solid var(--line);
-  background:linear-gradient(120deg,rgba(8,33,42,.6),rgba(5,17,21,.6));cursor:pointer}
+  background:linear-gradient(120deg,rgba(var(--sh5),.6),rgba(var(--sh3),.6));cursor:pointer}
 .drawer a:hover,.drawer a.active{border-color:var(--line-str);color:var(--gold-lt)}
 
 /* ============================ PAGES ============================ */
@@ -175,75 +176,75 @@ nav a.locked-laws{color:#67777d!important;opacity:.6;cursor:not-allowed!importan
 .hero-badge{
   display:inline-flex;align-items:center;gap:9px;margin-bottom:26px;
   padding:9px 20px;border-radius:50px;font-size:13px;font-weight:700;letter-spacing:.5px;
-  color:var(--gold-lt);background:rgba(86,181,212,.09);border:1px solid var(--line-str);
-  box-shadow:0 0 26px rgba(86,181,212,.1)}
-.pulse-dot{width:8px;height:8px;border-radius:50%;background:#7fd48a;box-shadow:0 0 10px #7fd48a;animation:pulse 1.8s infinite}
+  color:var(--gold-lt);background:rgba(var(--gold-rgb),.09);border:1px solid var(--line-str);
+  box-shadow:0 0 26px rgba(var(--gold-rgb),.1)}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 1.8s infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
 
 .hero-logo-wrap{position:relative;width:clamp(190px,26vw,250px);height:clamp(190px,26vw,250px);margin:0 auto 6px}
 .hero-ring{
   position:absolute;inset:-18px;border-radius:50%;
-  background:conic-gradient(from 0deg,transparent,rgba(86,181,212,.65),transparent 42%,rgba(187,231,247,.5),transparent 75%);
+  background:conic-gradient(from 0deg,transparent,rgba(var(--gold-rgb),.65),transparent 42%,rgba(var(--gold-lt-rgb),.5),transparent 75%);
   animation:spin 12s linear infinite;
   mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 0);
   -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 0)}
 .hero-ring.r2{inset:-38px;animation:spin 20s linear infinite reverse;opacity:.5}
 .hero-logo{
   width:100%;height:100%;object-fit:contain;border-radius:50%;
-  filter:drop-shadow(0 0 22px rgba(86,181,212,.4)) drop-shadow(0 0 60px rgba(86,181,212,.18));
+  filter:drop-shadow(0 0 22px rgba(var(--gold-rgb),.4)) drop-shadow(0 0 60px rgba(var(--gold-rgb),.18));
   animation:float 5s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 
 .hero h1{font-size:clamp(34px,6vw,70px);line-height:1.25;margin:22px 0 8px;font-weight:900;
   text-shadow:0 8px 40px rgba(0,0,0,.7)}
 .hero h1 .grad{
-  background:linear-gradient(115deg,#fff 5%,var(--gold-lt) 35%,var(--gold) 60%,#e6f8ff 90%);
+  background:linear-gradient(115deg,var(--head) 5%,var(--gold-lt) 35%,var(--gold) 60%,var(--gold-lt) 90%);
   background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:shine 6s linear infinite}
 @keyframes shine{to{background-position:220% center}}
-.hero .tagline{font-family:'Amiri',serif;font-size:clamp(16px,2.2vw,23px);color:#c1d7de;margin:14px auto 34px;max-width:680px;line-height:2}
+.hero .tagline{font-family:var(--font-accent);font-size:clamp(16px,2.2vw,23px);color:var(--txt2);margin:14px auto 34px;max-width:680px;line-height:2}
 .buttons{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
 
 /* ---------- stats ---------- */
 .stats-strip{
   max-width:1100px;margin:70px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
   background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.stat{background:rgba(4,14,17,.85);padding:28px 14px;text-align:center;transition:.3s}
-.stat:hover{background:rgba(9,30,36,.9)}
+.stat{background:rgba(var(--sh2),.85);padding:28px 14px;text-align:center;transition:.3s}
+.stat:hover{background:rgba(var(--sh5),.9)}
 .stat b{display:block;font-size:clamp(24px,3.4vw,38px);font-weight:900;color:var(--gold-lt);
-  text-shadow:0 0 22px rgba(86,181,212,.3)}
+  text-shadow:0 0 22px rgba(var(--gold-rgb),.3)}
 .stat span{display:block;margin-top:6px;color:var(--muted);font-size:13px;font-weight:600}
 
 /* ============================ BUTTONS ============================ */
 .btn{
   position:relative;overflow:hidden;padding:15px 34px;border-radius:50px;
-  border:1px solid rgba(187,231,247,.55);
-  background:linear-gradient(135deg,#69c1e2,#2f83a1 55%,#134e62);
-  color:#04161b;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;
+  border:1px solid rgba(var(--gold-lt-rgb),.55);
+  background:linear-gradient(135deg,var(--btn-a),var(--btn-b) 55%,var(--btn-c));
+  color:var(--on-gold);font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;
   transition:.3s;display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  text-decoration:none;box-shadow:0 10px 30px rgba(86,181,212,.2)}
-.btn:hover{transform:translateY(-3px);box-shadow:0 16px 42px rgba(86,181,212,.34)}
+  text-decoration:none;box-shadow:0 10px 30px rgba(var(--gold-rgb),.2)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 42px rgba(var(--gold-rgb),.34)}
 .btn:before{content:"";position:absolute;inset:0;transform:translateX(-120%);
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent)}
 .btn:hover:before{animation:sheen .75s ease}
 .btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none;filter:grayscale(.4)}
-.btn.secondary{background:rgba(4,12,14,.75);color:#ddeef3;border-color:var(--line-str);box-shadow:none}
-.btn.secondary:hover{background:rgba(8,33,42,.9);border-color:var(--gold-lt);box-shadow:0 12px 34px rgba(86,181,212,.16)}
+.btn.secondary{background:rgba(var(--sh1),.75);color:var(--txt);border-color:var(--line-str);box-shadow:none}
+.btn.secondary:hover{background:rgba(var(--sh5),.9);border-color:var(--gold-lt);box-shadow:0 12px 34px rgba(var(--gold-rgb),.16)}
 .btn.small-btn{padding:10px 24px;font-size:14px}
 
 /* ============================ TITLES ============================ */
 .section-title{
   text-align:center;font-size:clamp(26px,4.2vw,42px);font-weight:900;margin-bottom:14px;
-  background:linear-gradient(120deg,#fff,var(--gold-lt) 50%,var(--gold));
+  background:linear-gradient(120deg,var(--head),var(--gold-lt) 50%,var(--gold));
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 26px rgba(86,181,212,.18))}
+  filter:drop-shadow(0 0 26px rgba(var(--gold-rgb),.18))}
 .section-title .emo,.law-title .emo,.staff-tier-label .emo,.crown-tag .emo{
   -webkit-text-fill-color:initial;color:initial;
   background:none;-webkit-background-clip:border-box;background-clip:border-box;
   filter:none;display:inline-block}
 .title-underline{width:110px;height:3px;margin:0 auto 14px;border-radius:10px;
   background:linear-gradient(90deg,transparent,var(--gold-lt),transparent);
-  box-shadow:0 0 16px rgba(86,181,212,.55)}
+  box-shadow:0 0 16px rgba(var(--gold-rgb),.55)}
 .subtitle-text{text-align:center;color:var(--muted);font-size:15px;margin-bottom:42px;letter-spacing:1px}
 .divider-line{width:90%;max-width:1100px;height:1px;margin:56px auto;
   background:linear-gradient(90deg,transparent,var(--line-str),transparent);opacity:.7}
@@ -257,20 +258,20 @@ nav a.locked-laws{color:#67777d!important;opacity:.6;cursor:not-allowed!importan
 
 .info-row{max-width:1150px;margin:64px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .info-row-card{
-  position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(10,32,39,.8),rgba(4,14,17,.85));
+  position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(var(--sh5),.8),rgba(var(--sh2),.85));
   border:1px solid var(--line);border-radius:var(--radius);padding:38px 26px;text-align:center;transition:.35s}
 .info-row-card:before{
   content:"";position:absolute;inset:0;opacity:0;transition:.35s;
-  background:radial-gradient(60% 50% at 50% 0%,rgba(86,181,212,.14),transparent 70%)}
-.info-row-card:hover{transform:translateY(-8px);border-color:var(--line-str);box-shadow:0 22px 50px rgba(0,0,0,.5),0 0 40px rgba(86,181,212,.1)}
+  background:radial-gradient(60% 50% at 50% 0%,rgba(var(--gold-rgb),.14),transparent 70%)}
+.info-row-card:hover{transform:translateY(-8px);border-color:var(--line-str);box-shadow:0 22px 50px rgba(0,0,0,.5),0 0 40px rgba(var(--gold-rgb),.1)}
 .info-row-card:hover:before{opacity:1}
 .info-icon-circle{
   position:relative;width:72px;height:72px;border-radius:50%;margin:0 auto 20px;font-size:29px;
   display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(circle at 30% 25%,rgba(86,181,212,.22),rgba(86,181,212,.06));
-  border:1px solid var(--line-str);box-shadow:inset 0 0 20px rgba(86,181,212,.12),0 0 22px rgba(86,181,212,.1)}
+  background:radial-gradient(circle at 30% 25%,rgba(var(--gold-rgb),.22),rgba(var(--gold-rgb),.06));
+  border:1px solid var(--line-str);box-shadow:inset 0 0 20px rgba(var(--gold-rgb),.12),0 0 22px rgba(var(--gold-rgb),.1)}
 .info-row-card h3{position:relative;color:var(--gold-lt);margin-bottom:11px;font-size:19px;font-weight:800}
-.info-row-card p{position:relative;color:#a1b7bd;font-size:14px;line-height:2}
+.info-row-card p{position:relative;color:var(--muted);font-size:14px;line-height:2}
 
 /* ---------- reveal ---------- */
 .reveal{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.22,1,.36,1)}
@@ -279,21 +280,21 @@ nav a.locked-laws{color:#67777d!important;opacity:.6;cursor:not-allowed!importan
 /* ============================ RULES / SECTORS ============================ */
 .rules-list{display:grid;gap:13px}
 .rule-card{
-  position:relative;padding:19px 22px 19px 20px;border-radius:14px;color:#d0e1e6;line-height:2;font-size:15px;
-  background:linear-gradient(135deg,rgba(10,32,39,.75),rgba(5,16,19,.8));
-  border:1px solid var(--line);border-right:3px solid rgba(86,181,212,.35);transition:.28s}
+  position:relative;padding:19px 22px 19px 20px;border-radius:14px;color:var(--txt2);line-height:2;font-size:15px;
+  background:linear-gradient(135deg,rgba(var(--sh5),.75),rgba(var(--sh3),.8));
+  border:1px solid var(--line);border-right:3px solid rgba(var(--gold-rgb),.35);transition:.28s}
 .rule-card:hover{border-color:var(--line-str);border-right-color:var(--gold-lt);
   transform:translateX(-5px);box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .rule-card b{color:var(--gold-lt);display:block;margin-bottom:6px;font-size:16.5px}
 
 .sectors-list{display:grid;gap:18px}
 .sector-card{
-  padding:26px;border-radius:18px;line-height:2;color:#d0e1e6;transition:.3s;
-  background:linear-gradient(150deg,rgba(10,35,44,.82),rgba(4,15,18,.88));
+  padding:26px;border-radius:18px;line-height:2;color:var(--txt2);transition:.3s;
+  background:linear-gradient(150deg,rgba(var(--sh5),.82),rgba(var(--sh2),.88));
   border:1px solid var(--line);border-right:4px solid var(--gold)}
 .sector-card:hover{transform:translateY(-4px);border-color:var(--line-str);box-shadow:0 18px 44px rgba(0,0,0,.45)}
 .sector-card b{display:block;color:var(--gold-lt);font-size:21px;font-weight:900;margin-bottom:10px}
-.sector-card p{font-size:15px;color:#bdd1d8}
+.sector-card p{font-size:15px;color:var(--txt2)}
 
 /* ============================ LAWS ============================ */
 .law-box{
@@ -301,23 +302,23 @@ nav a.locked-laws{color:#67777d!important;opacity:.6;cursor:not-allowed!importan
   border-radius:var(--radius);overflow:hidden;backdrop-filter:blur(12px);
   box-shadow:0 30px 70px rgba(0,0,0,.5)}
 .law-header{display:flex;align-items:center;justify-content:space-between;gap:14px;
-  padding:22px 26px;background:linear-gradient(180deg,rgba(7,23,29,.95),rgba(4,15,19,.9));
+  padding:22px 26px;background:linear-gradient(180deg,rgba(var(--sh4),.95),rgba(var(--sh3),.9));
   border-bottom:1px solid var(--line)}
 .law-title{font-size:clamp(19px,3vw,26px);font-weight:900;color:var(--gold-lt)}
 .law-close-btn{width:40px;height:40px;min-width:40px;border-radius:50%;border:1px solid var(--line-str);
-  background:transparent;color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.25s}
-.law-close-btn:hover{color:var(--gold-lt);background:rgba(86,181,212,.12);transform:rotate(90deg)}
-.law-tabs{display:flex;flex-wrap:wrap;gap:10px;padding:18px 26px;background:rgba(5,17,21,.75);border-bottom:1px solid var(--line)}
+  background:transparent;color:var(--head);font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.25s}
+.law-close-btn:hover{color:var(--gold-lt);background:rgba(var(--gold-rgb),.12);transform:rotate(90deg)}
+.law-tabs{display:flex;flex-wrap:wrap;gap:10px;padding:18px 26px;background:rgba(var(--sh3),.75);border-bottom:1px solid var(--line)}
 .law-tab-btn{padding:11px 22px;border-radius:50px;border:1px solid var(--line);background:rgba(255,255,255,.04);
-  color:#bcd0d6;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;transition:.25s;white-space:nowrap}
-.law-tab-btn:hover{border-color:var(--line-str);color:#fff}
+  color:var(--txt2);font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;transition:.25s;white-space:nowrap}
+.law-tab-btn:hover{border-color:var(--line-str);color:var(--head)}
 .law-tab-btn.active{background:linear-gradient(135deg,var(--gold-lt),var(--gold-dk));border-color:var(--gold-lt);
-  color:#031318;box-shadow:0 8px 24px rgba(86,181,212,.28)}
+  color:var(--on-gold);box-shadow:0 8px 24px rgba(var(--gold-rgb),.28)}
 .law-search{padding:16px 26px 0}
 .law-search input{
   width:100%;padding:13px 18px;border-radius:14px;border:1px solid var(--line);
-  background:rgba(3,10,12,.7);color:#fff;font-family:inherit;font-size:15px;outline:none;transition:.25s}
-.law-search input:focus{border-color:var(--line-str);box-shadow:0 0 0 3px rgba(86,181,212,.1)}
+  background:rgba(var(--sh1),.7);color:var(--head);font-family:inherit;font-size:15px;outline:none;transition:.25s}
+.law-search input:focus{border-color:var(--line-str);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.1)}
 .law-panels{padding:22px 26px 32px}
 .law-panel.hidden{display:none}
 .no-result{text-align:center;color:var(--muted);padding:26px;font-weight:700}
@@ -325,29 +326,29 @@ nav a.locked-laws{color:#67777d!important;opacity:.6;cursor:not-allowed!importan
 /* ============================ SAFE ZONES ============================ */
 .safezone-grid{max-width:1150px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .safezone-card{
-  position:relative;overflow:hidden;background:linear-gradient(165deg,rgba(10,32,39,.7),rgba(4,13,16,.85));
+  position:relative;overflow:hidden;background:linear-gradient(165deg,rgba(var(--sh5),.7),rgba(var(--sh2),.85));
   border:1px solid var(--line);border-radius:var(--radius);padding:34px 26px;text-align:center;transition:.35s}
 .safezone-card:hover{transform:translateY(-8px);border-color:var(--line-str);box-shadow:0 22px 50px rgba(0,0,0,.5)}
 .safezone-title{color:var(--gold-lt);font-size:19px;font-weight:900;margin:16px 0 8px}
-.safezone-badge{display:inline-block;color:#8ed69a;font-size:12px;font-weight:700;margin-bottom:16px;
-  padding:5px 14px;border-radius:50px;background:rgba(126,212,138,.1);border:1px solid rgba(126,212,138,.3)}
-.safezone-desc{color:#b4c8cf;font-size:14px;line-height:2;text-align:right}
+.safezone-badge{display:inline-block;color:var(--ok);font-size:12px;font-weight:700;margin-bottom:16px;
+  padding:5px 14px;border-radius:50px;background:rgba(var(--ok-rgb),.1);border:1px solid rgba(var(--ok-rgb),.3)}
+.safezone-desc{color:var(--txt2);font-size:14px;line-height:2;text-align:right}
 .safezone-desc b{color:var(--gold-lt)}
 
 /* ============================ STAFF ============================ */
 .founder-highlight{
   position:relative;overflow:hidden;max-width:1100px;margin:auto;text-align:center;
   padding:clamp(36px,6vw,64px) 32px;border-radius:26px;
-  background:linear-gradient(160deg,rgba(11,40,50,.9),rgba(4,12,14,.95));
+  background:linear-gradient(160deg,rgba(var(--sh6),.9),rgba(var(--sh1),.95));
   border:1px solid var(--line-str);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05)}
 .founder-highlight:before{content:"";position:absolute;inset:-50% -10% auto;height:200%;
-  background:radial-gradient(45% 30% at 50% 22%,rgba(86,181,212,.17),transparent 70%)}
+  background:radial-gradient(45% 30% at 50% 22%,rgba(var(--gold-rgb),.17),transparent 70%)}
 .founder-highlight>*{position:relative}
-.contact-name{font-size:clamp(20px,3vw,26px);font-weight:900;color:#fff;margin-top:18px}
+.contact-name{font-size:clamp(20px,3vw,26px);font-weight:900;color:var(--head);margin-top:18px}
 .founder-highlight .crown-tag{
   display:inline-block;margin-top:12px;padding:8px 22px;border-radius:50px;font-size:13.5px;font-weight:800;
-  color:#031318;background:linear-gradient(135deg,var(--gold-lt),var(--gold));
-  box-shadow:0 10px 28px rgba(86,181,212,.3)}
+  color:var(--on-gold);background:linear-gradient(135deg,var(--gold-lt),var(--gold));
+  box-shadow:0 10px 28px rgba(var(--gold-rgb),.3)}
 .founder-desc{color:var(--muted);font-size:14px;margin-top:16px}
 
 .staff-tier{max-width:1100px;margin:58px auto 0}
@@ -360,7 +361,7 @@ nav a.locked-laws{color:#67777d!important;opacity:.6;cursor:not-allowed!importan
 .staff-grid.tier-3{grid-template-columns:repeat(3,1fr)}
 .staff-card{
   position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;text-align:right;
-  background:linear-gradient(160deg,rgba(10,35,44,.82),rgba(4,14,17,.9));
+  background:linear-gradient(160deg,rgba(var(--sh5),.82),rgba(var(--sh2),.9));
   border:1px solid var(--line);border-radius:20px;padding:22px 24px;transition:.35s}
 .staff-card:after{content:"";position:absolute;top:0;right:0;width:100%;height:2px;
   background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:.35s}
@@ -371,60 +372,60 @@ nav a.locked-laws{color:#67777d!important;opacity:.6;cursor:not-allowed!importan
 .tier-2 .avatar-container{width:72px;height:72px}
 .tier-3 .avatar-container{width:62px;height:62px}
 .staff-info{flex:1;min-width:0}
-.staff-name{color:#fff;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.staff-name{color:var(--head);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tier-1 .staff-name{font-size:19px}
 .tier-2 .staff-name{font-size:17px}
 .tier-3 .staff-name{font-size:15.5px}
 .staff-role{display:inline-block;margin-top:9px;padding:6px 16px;border-radius:50px;font-size:12.5px;font-weight:800;
-  color:var(--gold-lt);background:rgba(86,181,212,.1);border:1px solid var(--line-str)}
+  color:var(--gold-lt);background:rgba(var(--gold-rgb),.1);border:1px solid var(--line-str)}
 
 .avatar-container{
   width:92px;height:92px;border-radius:50%;margin:0 auto;position:relative;overflow:hidden;
-  background:#091314;padding:0;border:2px solid transparent;
-  background-image:linear-gradient(#091314,#091314),linear-gradient(140deg,var(--gold-lt),var(--gold-dk));
+  background:rgb(var(--sh2));padding:0;border:2px solid transparent;
+  background-image:linear-gradient(rgb(var(--sh2)),rgb(var(--sh2))),linear-gradient(140deg,var(--gold-lt),var(--gold-dk));
   background-origin:border-box;background-clip:content-box,border-box;
-  box-shadow:0 0 24px rgba(86,181,212,.28)}
+  box-shadow:0 0 24px rgba(var(--gold-rgb),.28)}
 .avatar-container img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .avatar-container.lg{width:124px;height:124px}
 .avatar-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;
   font-weight:900;font-size:26px;color:var(--gold-lt);
-  background:radial-gradient(circle at 30% 25%,rgba(86,181,212,.22),rgba(6,17,21,.9))}
+  background:radial-gradient(circle at 30% 25%,rgba(var(--gold-rgb),.22),rgba(var(--sh3),.9))}
 
 /* ============================ CREDITS ============================ */
 .credits-grid{max-width:820px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 .credits-card{
-  background:linear-gradient(160deg,rgba(10,35,44,.82),rgba(4,14,17,.9));
+  background:linear-gradient(160deg,rgba(var(--sh5),.82),rgba(var(--sh2),.9));
   border:1px solid var(--line);border-radius:var(--radius);padding:36px 26px;text-align:center;transition:.35s}
 .credits-card:hover{transform:translateY(-8px);border-color:var(--line-str);box-shadow:0 22px 50px rgba(0,0,0,.5)}
 .credits-card .avatar-container{margin-bottom:18px}
 .credits-role{display:inline-block;color:var(--gold-lt);font-size:12.5px;font-weight:800;margin-bottom:12px;
-  padding:6px 16px;border-radius:50px;background:rgba(86,181,212,.1);border:1px solid var(--line-str)}
-.credits-name{color:#fff;font-size:20px;font-weight:900;margin-top:6px}
+  padding:6px 16px;border-radius:50px;background:rgba(var(--gold-rgb),.1);border:1px solid var(--line-str)}
+.credits-name{color:var(--head);font-size:20px;font-weight:900;margin-top:6px}
 .credits-sub{color:var(--muted);font-size:13px;margin-top:4px}
 
 /* ============================ SOCIAL ============================ */
 .social-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .social-card{
-  background:linear-gradient(160deg,rgba(10,32,39,.72),rgba(4,13,16,.85));
+  background:linear-gradient(160deg,rgba(var(--sh5),.72),rgba(var(--sh2),.85));
   border:1px solid var(--line);border-radius:20px;padding:34px 24px;text-align:center;transition:.35s}
 .social-card:hover{transform:translateY(-7px);border-color:var(--line-str);box-shadow:0 20px 46px rgba(0,0,0,.45)}
 .social-icon{width:58px;height:58px;border-radius:50%;margin:0 auto 16px;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;font-size:23px;color:#05191d;
-  background:linear-gradient(140deg,var(--gold-lt),var(--gold));box-shadow:0 0 24px rgba(86,181,212,.25)}
+  display:flex;align-items:center;justify-content:center;font-size:23px;color:var(--on-gold);
+  background:linear-gradient(140deg,var(--gold-lt),var(--gold));box-shadow:0 0 24px rgba(var(--gold-rgb),.25)}
 .social-icon img{width:100%;height:100%;object-fit:cover}
 .social-card h3{color:var(--gold-lt);margin-bottom:10px;font-size:18px;font-weight:800}
-.social-card p{color:#9db3b9;font-size:13.5px;line-height:1.95;margin-bottom:20px;min-height:58px}
+.social-card p{color:var(--muted);font-size:13.5px;line-height:1.95;margin-bottom:20px;min-height:58px}
 
 /* ============================ QUIZ ============================ */
 .quiz-wrap{max-width:880px;margin:auto}
-.quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;color:#c4d8de;font-weight:700}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;color:var(--txt2);font-weight:700}
 .timer{font-size:clamp(20px,3vw,26px);font-weight:900;color:var(--gold-lt);letter-spacing:1px;
-  text-shadow:0 0 18px rgba(86,181,212,.35);font-variant-numeric:tabular-nums}
-.timer.warn{color:#ff9a8f;text-shadow:0 0 18px rgba(255,120,110,.4);animation:blink 1s steps(2) infinite}
+  text-shadow:0 0 18px rgba(var(--gold-rgb),.35);font-variant-numeric:tabular-nums}
+.timer.warn{color:var(--bad);text-shadow:0 0 18px rgba(var(--bad-rgb),.4);animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.45}}
-.progress{height:9px;background:rgba(86,181,212,.12);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:26px}
+.progress{height:9px;background:rgba(var(--gold-rgb),.12);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:26px}
 .progress span{display:block;height:100%;width:0;border-radius:20px;transition:.45s cubic-bezier(.4,0,.2,1);
-  background:linear-gradient(90deg,var(--gold-dk),var(--gold-lt));box-shadow:0 0 16px rgba(86,181,212,.5)}
+  background:linear-gradient(90deg,var(--gold-dk),var(--gold-lt));box-shadow:0 0 16px rgba(var(--gold-rgb),.5)}
 .question-box{
   background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
   padding:clamp(22px,3.5vw,40px);backdrop-filter:blur(12px);box-shadow:0 30px 70px rgba(0,0,0,.5)}
@@ -432,14 +433,14 @@ nav a.locked-laws{color:#67777d!important;opacity:.6;cursor:not-allowed!importan
 .options-container{display:grid;gap:13px;margin-top:22px}
 .option-btn{
   width:100%;padding:17px 20px;border-radius:16px;border:1px solid var(--line);
-  background:linear-gradient(135deg,rgba(11,33,41,.8),rgba(5,16,19,.85));
-  color:#d9ebf1;font-family:inherit;font-size:16px;font-weight:700;text-align:right;cursor:pointer;
+  background:linear-gradient(135deg,rgba(var(--sh5),.8),rgba(var(--sh3),.85));
+  color:var(--txt2);font-family:inherit;font-size:16px;font-weight:700;text-align:right;cursor:pointer;
   transition:.25s;display:flex;align-items:center;gap:14px}
 .option-btn:hover{transform:translateX(-4px);border-color:var(--line-str);
-  background:linear-gradient(135deg,rgba(16,55,68,.85),rgba(7,23,27,.9))}
+  background:linear-gradient(135deg,rgba(var(--sh7),.85),rgba(var(--sh4),.9))}
 .option-btn.selected{border-color:var(--gold-lt);
-  background:linear-gradient(135deg,rgba(46,115,138,.85),rgba(21,72,89,.9));
-  box-shadow:0 10px 30px rgba(86,181,212,.2)}
+  background:linear-gradient(135deg,rgba(46,115,138,.85),rgba(var(--sh8),.9));
+  box-shadow:0 10px 30px rgba(var(--gold-rgb),.2)}
 .option-btn input{accent-color:var(--gold-lt);width:20px;height:20px;min-width:20px;cursor:pointer}
 .quiz-actions{margin-top:26px;display:flex;gap:12px}
 #nextBtn{flex:1}
@@ -447,75 +448,75 @@ nav a.locked-laws{color:#67777d!important;opacity:.6;cursor:not-allowed!importan
 
 .result{text-align:center;padding:clamp(28px,5vw,48px)}
 .result h2{font-size:clamp(23px,3.4vw,32px);margin-bottom:8px;font-weight:900;
-  background:linear-gradient(120deg,#fff,var(--gold-lt));-webkit-background-clip:text;background-clip:text;color:transparent}
-.result>p{color:#c4d8de;font-size:16px;line-height:2.1}
+  background:linear-gradient(120deg,var(--head),var(--gold-lt));-webkit-background-clip:text;background-clip:text;color:transparent}
+.result>p{color:var(--txt2);font-size:16px;line-height:2.1}
 .score-badge{display:inline-block;margin:18px 0 22px;padding:15px 34px;border-radius:50px;
   font-size:20px;font-weight:900;color:var(--gold-lt);
-  background:rgba(86,181,212,.1);border:1px solid var(--line-str);box-shadow:0 0 30px rgba(86,181,212,.12)}
-.score-badge.fail{color:#ffa79c;background:rgba(255,120,110,.08);border-color:rgba(255,120,110,.35)}
+  background:rgba(var(--gold-rgb),.1);border:1px solid var(--line-str);box-shadow:0 0 30px rgba(var(--gold-rgb),.12)}
+.score-badge.fail{color:var(--bad);background:rgba(var(--bad-rgb),.08);border-color:rgba(var(--bad-rgb),.35)}
 .score-ring{width:150px;height:150px;margin:6px auto 4px;position:relative}
 .score-ring svg{transform:rotate(-90deg)}
 .score-ring .val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   font-size:32px;font-weight:900;color:var(--gold-lt)}
 
-.name-label,.discord-id-label{display:block;color:#c4d8de;margin-bottom:9px;font-weight:800;font-size:14.5px}
+.name-label,.discord-id-label{display:block;color:var(--txt2);margin-bottom:9px;font-weight:800;font-size:14.5px}
 .name-input,.discord-id-input{
   width:100%;padding:15px 18px;border-radius:14px;border:1px solid var(--line);
-  background:rgba(3,10,12,.7);color:#fff;font-family:inherit;font-size:16px;outline:none;transition:.25s;margin-bottom:20px}
-.name-input::placeholder,.discord-id-input::placeholder{color:#66777d}
-.name-input:focus,.discord-id-input:focus{border-color:var(--line-str);box-shadow:0 0 0 3px rgba(86,181,212,.1)}
+  background:rgba(var(--sh1),.7);color:var(--head);font-family:inherit;font-size:16px;outline:none;transition:.25s;margin-bottom:20px}
+.name-input::placeholder,.discord-id-input::placeholder{color:var(--dim)}
+.name-input:focus,.discord-id-input:focus{border-color:var(--line-str);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.1)}
 .discord-id-input{direction:ltr;text-align:left}
 .nav-login{display:flex;align-items:center}
-.nav-login .nl-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;border:1px solid var(--gold);background:linear-gradient(135deg,#bbe7f7,#56b5d4);color:#031115;font:inherit;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;white-space:nowrap}
-.nav-login .nl-user{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:99px;border:1px solid var(--line-str);background:rgba(86,181,212,.08);color:var(--gold-lt);font:inherit;font-weight:700;font-size:14px;cursor:pointer;max-width:190px}
-.nav-login .nl-user img,.nav-login .nl-user .av{width:28px;height:28px;border-radius:50%;flex:none;background:var(--gold);color:#031115;display:grid;place-items:center;font-weight:900}
+.nav-login .nl-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;border:1px solid var(--gold);background:linear-gradient(135deg,var(--gold-lt),var(--gold));color:var(--on-gold);font:inherit;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.nav-login .nl-user{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:99px;border:1px solid var(--line-str);background:rgba(var(--gold-rgb),.08);color:var(--gold-lt);font:inherit;font-weight:700;font-size:14px;cursor:pointer;max-width:190px}
+.nav-login .nl-user img,.nav-login .nl-user .av{width:28px;height:28px;border-radius:50%;flex:none;background:var(--gold);color:var(--on-gold);display:grid;place-items:center;font-weight:900}
 .nav-login .nl-user span.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nav-login-m{display:none;padding:14px 16px}
 @media(max-width:1000px){.head-cta .nav-login{display:none}.nav-login-m{display:flex}}
-.discord-login{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 16px;padding:14px 16px;border:1px solid var(--line-str);border-radius:16px;background:rgba(86,181,212,.06)}
+.discord-login{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 16px;padding:14px 16px;border:1px solid var(--line-str);border-radius:16px;background:rgba(var(--gold-rgb),.06)}
 .discord-login .who{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--gold-lt)}
 .discord-login img{width:38px;height:38px;border-radius:50%;border:2px solid var(--gold)}
 .discord-login a.btn,.discord-login button.btn{text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .discord-login .lnk{background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;text-decoration:underline}
-.start-message{text-align:center;color:var(--gold-lt);font-size:20px;font-weight:900;margin:26px 0;font-family:'Amiri',serif}
+.start-message{text-align:center;color:var(--gold-lt);font-size:20px;font-weight:900;margin:26px 0;font-family:var(--font-accent)}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.agree-box{display:flex;align-items:center;gap:10px;color:#c4d8de;margin:6px 0 22px;cursor:pointer;
-  padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(3,10,12,.5);font-weight:700}
+.agree-box{display:flex;align-items:center;gap:10px;color:var(--txt2);margin:6px 0 22px;cursor:pointer;
+  padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(var(--sh1),.5);font-weight:700}
 .agree-box input{accent-color:var(--gold);width:18px;height:18px;cursor:pointer}
 #startBtn{width:100%;padding:16px}
-.rules-note{color:#b4c8cf;line-height:2.1;margin-bottom:12px;font-size:15px}
+.rules-note{color:var(--txt2);line-height:2.1;margin-bottom:12px;font-size:15px}
 
 /* ============================ ALERT ============================ */
 .custom-alert-overlay{display:none;position:fixed;inset:0;z-index:99999;
-  background:rgba(1,4,5,.82);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:20px}
+  background:rgba(var(--sh1),.82);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:20px}
 .custom-alert-overlay.show{display:flex}
 .custom-alert-box{width:min(460px,100%);text-align:center;padding:38px 30px;border-radius:24px;
-  background:linear-gradient(160deg,rgba(10,32,39,.98),rgba(4,12,14,.99));
+  background:linear-gradient(160deg,rgba(var(--sh5),.98),rgba(var(--sh1),.99));
   border:1px solid var(--line-str);box-shadow:0 30px 80px rgba(0,0,0,.7);animation:pop .3s ease}
 @keyframes pop{from{opacity:0;transform:scale(.92) translateY(12px)}to{opacity:1;transform:none}}
 .custom-alert-icon{width:70px;height:70px;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;
-  border-radius:50%;font-size:30px;background:rgba(86,181,212,.12);border:1px solid var(--line-str)}
+  border-radius:50%;font-size:30px;background:rgba(var(--gold-rgb),.12);border:1px solid var(--line-str)}
 .custom-alert-box h2{color:var(--gold-lt);font-size:24px;margin-bottom:12px;font-weight:900}
-.custom-alert-box p{color:#c4d8de;font-size:15px;line-height:2;margin-bottom:26px}
+.custom-alert-box p{color:var(--txt2);font-size:15px;line-height:2;margin-bottom:26px}
 .custom-alert-btn{width:100%}
 
 /* ============================ FOOTER ============================ */
 footer{text-align:center;padding:38px 18px 30px;margin-top:60px;color:var(--muted);font-size:13px;
-  border-top:1px solid var(--line);background:linear-gradient(180deg,transparent,rgba(3,10,12,.7))}
+  border-top:1px solid var(--line);background:linear-gradient(180deg,transparent,rgba(var(--sh1),.7))}
 .footer-icons{display:flex;justify-content:center;gap:16px;margin-bottom:18px}
 .footer-icons a{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  border:1px solid var(--line);overflow:hidden;transition:.28s;background:rgba(86,181,212,.05)}
-.footer-icons a:hover{transform:translateY(-4px);border-color:var(--line-str);box-shadow:0 10px 26px rgba(86,181,212,.2)}
+  border:1px solid var(--line);overflow:hidden;transition:.28s;background:rgba(var(--gold-rgb),.05)}
+.footer-icons a:hover{transform:translateY(-4px);border-color:var(--line-str);box-shadow:0 10px 26px rgba(var(--gold-rgb),.2)}
 .footer-icons img{width:100%;height:100%;object-fit:contain}
-.footer-text{color:#bfd3d9;font-size:14.5px;font-weight:800;margin-bottom:8px}
+.footer-text{color:var(--txt2);font-size:14.5px;font-weight:800;margin-bottom:8px}
 .footer-text b{color:var(--gold-lt)}
-.footer-year{color:#59696f;font-size:12px}
+.footer-year{color:var(--dim);font-size:12px}
 
 #toTop{position:fixed;bottom:26px;left:26px;z-index:900;width:50px;height:50px;border-radius:50%;
-  border:1px solid var(--line-str);background:rgba(5,17,21,.9);color:var(--gold-lt);font-size:20px;
+  border:1px solid var(--line-str);background:rgba(var(--sh3),.9);color:var(--gold-lt);font-size:20px;
   cursor:pointer;display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px);transition:.28s}
 #toTop.show{display:flex}
-#toTop:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(86,181,212,.25)}
+#toTop:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(var(--gold-rgb),.25)}
 
 .hidden{display:none!important}
 
@@ -543,7 +544,7 @@ footer{text-align:center;padding:38px 18px 30px;margin-top:60px;color:var(--mute
 
 /* ---- staff: dynamic (Discord-linked) ---- */
 .staff-card:after{background:linear-gradient(90deg,transparent,var(--rc,var(--gold)),transparent)}
-.staff-card .avatar-container img{background:#06121a}
+.staff-card .avatar-container img{background:rgb(var(--sh2))}
 .staff-role.has-rc{color:var(--rc);background:color-mix(in srgb,var(--rc) 13%,transparent);border-color:color-mix(in srgb,var(--rc) 50%,transparent)}
 .staff-grid.c1,.staff-grid.c2,.staff-grid.c3{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
 .staff-grid.c1>.staff-card{flex:0 0 min(100%,520px)}
@@ -555,7 +556,22 @@ footer{text-align:center;padding:38px 18px 30px;margin-top:60px;color:var(--mute
 .staff-solo+.staff-solo{margin-top:22px}
 @media(max-width:900px){.staff-grid.c3>.staff-card{flex-basis:calc((100% - 18px)/2)}}
 @media(max-width:640px){.staff-grid.c2>.staff-card,.staff-grid.c3>.staff-card{flex-basis:100%}}
+
+/* ---------- site settings (من لوحة التحكم) ---------- */
+.hl{color:var(--gold-lt);font-weight:800}
+html.no-aurora .bg-aurora{display:none}
+html.no-grid .bg-grid{display:none}
+html.no-anim *,html.no-anim *::before,html.no-anim *::after{animation:none!important;transition:none!important}
+html.no-anim .reveal{opacity:1;transform:none}
+html.logo-square .logo-frame,html.logo-square .logo-frame .inner,html.logo-square .logo-frame img,html.logo-square .hero-logo,html.logo-square .hero-ring{border-radius:16px}
+html.logo-plain .logo-frame{background:none;padding:0;animation:none;box-shadow:none;border-radius:0}
+html.logo-plain .logo-frame .inner{animation:none;background:none;border-radius:0}
+html.logo-plain .logo-frame img{object-fit:contain}
+html.logo-plain .hero-ring,html.logo-plain .hero-logo{border-radius:0}
+html.logo-plain .hero-ring{display:none}
+.rules-note b.hl{color:var(--gold-lt)}
 </style>
+<!--SITE_HEAD-->
 </head>
 <body>
 
@@ -567,135 +583,52 @@ footer{text-align:center;padding:38px 18px 30px;margin-top:60px;color:var(--mute
 
 <!-- ===================== HEADER ===================== -->
 <header id="siteHeader">
-  <div class="logo" onclick="showPage('home')">
-    <div class="logo-frame"><div class="inner"><img src="l1-logo.png" alt="L-1" data-fb="L1"></div></div>
+  <div class="logo" id="logoHome">
+    <div class="logo-frame"><div class="inner"><img id="brandLogo" alt="" data-fb="L1"></div></div>
     <div class="logo-text">
-      <strong><span class="ltr">L-1</span></strong>
-      <small>مــود الــشــرطــة</small>
+      <strong id="brandName"></strong>
+      <small id="brandSub"></small>
     </div>
   </div>
 
-  <nav id="mainNav">
-    <a class="active" onclick="showPage('home',this)">الرئيسية</a>
-    <a id="lawsNav" onclick="handleLawsNavigation(this)">قوانين المدينة</a>
-    <a onclick="showPage('sectors',this)">القطاعات</a>
-    <a onclick="showPage('news',this)">الأخبار</a>
-    <a onclick="showPage('about',this)">من نحن</a>
-    <a onclick="showPage('founders',this)">الطاقم الإداري</a>
-    <a onclick="showPage('safezones',this)">المناطق الآمنة</a>
-    <a onclick="showPage('faq',this)">الأسئلة الشائعة</a>
-    <a onclick="showPage('contact',this)">تواصل معنا</a>
-    <a onclick="showPage('credits',this)">الحقوق</a>
-  </nav>
+  <nav id="mainNav"></nav>
 
   <div class="head-cta">
     <div id="navLogin" class="nav-login"></div>
-    <a class="discord-btn" href="https://discord.gg/hp1" target="_blank">انضم إلى الدسكورد</a>
+    <a class="discord-btn" id="navBtn" target="_blank" rel="noopener"></a>
     <button class="burger" id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <!-- ===================== MOBILE DRAWER ===================== -->
 <div class="drawer" id="drawer">
-  <a class="active" onclick="showPage('home',this)">الرئيسية</a>
-  <a id="lawsNavM" onclick="handleLawsNavigation(this)">قوانين المدينة</a>
-  <a onclick="showPage('sectors',this)">مفهوم القطاعات</a>
-  <a onclick="showPage('news',this)">الأخبار</a>
-  <a onclick="showPage('about',this)">من نحن</a>
-  <a onclick="showPage('founders',this)">الطاقم الإداري</a>
-  <a onclick="showPage('safezones',this)">المناطق الآمنة</a>
-  <a onclick="showPage('faq',this)">الأسئلة الشائعة</a>
-  <a onclick="showPage('contact',this)">تواصل معنا</a>
-  <a onclick="showPage('credits',this)">الحقوق</a>
-  <a onclick="showPage('quiz',this)">📝 الاختبار الإلكتروني</a>
   <div id="navLoginM" class="nav-login nav-login-m"></div>
 </div>
 
-<!-- ===================== HOME ===================== -->
+<!-- كل الصفحات تُبنى من إعدادات الموقع (site.js) — عدّلها من لوحة التحكم -->
 <section id="home" class="page active">
   <div class="hero">
     <div class="hero-content">
-      <div class="hero-badge"><span class="pulse-dot"></span> - السيرفر يعمل الآن -</div>
-
-      <div class="hero-logo-wrap">
+      <div class="hero-badge" id="heroBadge"><span class="pulse-dot"></span> <span id="heroBadgeText"></span></div>
+      <div class="hero-logo-wrap" id="heroLogoWrap">
         <div class="hero-ring"></div>
         <div class="hero-ring r2"></div>
-        <img src="l1-logo.png" class="hero-logo" alt="L-1 Police Mod" data-fb="L-1">
+        <img id="heroLogo" class="hero-logo" alt="" data-fb="L-1">
       </div>
-
-      <h1>مرحباً بك في <span class="grad"><span class="ltr">L-1 Police Mod</span></span></h1>
-      <p class="tagline">من أفضل سيرفرات فايف إم يجمع بين الواقعية والمتعة والتطوير المستمر</p>
-
-      <div class="buttons">
-        <button class="btn" onclick="showPage('quiz')">📝 اختبار إلكتروني</button>
-        <a class="btn secondary" href="https://discord.gg/hp1" target="_blank">🎮 انضم إلى الدسكورد</a>
-      </div>
+      <h1 id="heroTitle"></h1>
+      <p class="tagline" id="heroTagline"></p>
+      <div class="buttons" id="heroButtons"></div>
     </div>
   </div>
-
-  <div class="stats-strip reveal">
-    <div class="stat"><b data-count="24">0</b><span>دعم على مدار اليوم</span></div>
-    <div class="stat"><b data-count="8">0</b><span>قطاعات أمنية</span></div>
-    <div class="stat"><b data-count="6">0</b><span>مناطق آمنة</span></div>
-    <div class="stat"><b data-count="100" data-suffix="%">0</b><span>بيئة عادلة</span></div>
-  </div>
-
-  <div class="info-row">
-    <div class="info-row-card reveal">
-      <div class="info-icon-circle">🎧</div>
-      <h3>دعم فوري</h3>
-      <p>فريق إدارة متواجد باستمرار لحل أي مشكلة أو استفسار</p>
-    </div>
-    <div class="info-row-card reveal">
-      <div class="info-icon-circle">🚀</div>
-      <h3>تطوير مستمر</h3>
-      <p>نحرص على تحديث الأنظمة وتطوير السيرفر بشكل دائم</p>
-    </div>
-    <div class="info-row-card reveal">
-      <div class="info-icon-circle">🛡️</div>
-      <h3>بيئة آمنة</h3>
-      <p>أنظمة حماية متطورة تضمن تجربة عادلة للجميع</p>
-    </div>
-  </div>
+  <div class="stats-strip reveal" id="statsStrip"></div>
+  <div class="info-row" id="featuresRow"></div>
 </section>
 
-<!-- ===================== NEWS ===================== -->
-<section id="news" class="page">
-  <h2 class="section-title">الأخبار</h2>
-  <div class="title-underline"></div>
-  <p class="subtitle-text">آخر مستجدات مود الشرطة</p>
-  <div class="content-box reveal">
-    <div class="rules-list">
-      <div class="rule-card"><b>آخر الأخبار</b>تابع آخر أخبار مود الشرطة <span class="ltr">L-1</span> عبر سيرفر الدسكورد الرسمي.</div>
-    </div>
-  </div>
-</section>
+<section id="news" class="page"><div id="p-news"></div></section>
+<section id="about" class="page"><div id="p-about"></div></section>
 
-<!-- ===================== ABOUT ===================== -->
-<section id="about" class="page">
-  <h2 class="section-title">من نحن</h2>
-  <div class="title-underline"></div>
-  <p class="subtitle-text"><span class="ltr">L-1 Police Mod</span></p>
-
-  <div class="content-box reveal">
-    <p class="rules-note">مرحباً بك في سيرفر <b style="color:var(--gold-lt)"><span class="ltr">L-1 Police Mod</span> | مود الشرطة</b>، عالم فايف إم الذي يجمع بين الواقعية، المتعة، والتطوير المستمر. نسعى لتقديم بيئة احترافية ترتكز على التفاعل، احترام القوانين، وتوفر تجربة فريدة لكل لاعب.</p>
-    <p class="rules-note">في <b style="color:var(--gold-lt)"><span class="ltr">L-1 Police Mod</span> | مود الشرطة</b>، نمنحك الحرية لتعيش شخصيتك وتبني قصتك، وتكون جزءاً من مدينة نابضة بالحياة. سواء كنت تسعى لأن تكون رجل أمن، عصابي، رجل أعمال، أو مواطن عادي – فلكل دور قيمته وأهميته هنا.</p>
-    <p class="rules-note" style="margin-bottom:34px">فريق الإدارة لدينا ملتزم بتقديم أفضل تجربة من خلال أنظمة مخصصة، دعم سريع، واستماع دائم لملاحظات المجتمع. ابدأ رحلتك معنا واصنع قصتك في <b style="color:var(--gold-lt)"><span class="ltr">L-1 Police Mod</span> | مود الشرطة</b>.</p>
-
-    <div class="info-row" style="margin-top:0">
-      <div class="info-row-card"><div class="info-icon-circle">⭐</div><h3>قيمنا</h3><p>الشفافية، الاحترام المتبادل، العدالة، والالتزام بتقديم أفضل خدمة ممكنة لمجتمعنا.</p></div>
-      <div class="info-row-card"><div class="info-icon-circle">📜</div><h3>رسالتنا</h3><p>بناء مجتمع لعبة متقدم يجمع بين الواقعية والمرح، مع توفير بيئة آمنة واحترافية لجميع اللاعبين.</p></div>
-      <div class="info-row-card"><div class="info-icon-circle">👑</div><h3>رؤيتنا</h3><p>أن نكون السيرفر الأول والمفضل لعشاق فايف إم الذين يبحثون عن تجربة واقعية وممتعة وآمنة.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== FOUNDERS ===================== -->
 <section id="founders" class="page">
-  <h2 class="section-title">الــطــاقــم الإداري</h2>
-  <div class="title-underline"></div>
-  <p class="subtitle-text"><span class="ltr">L-1 Police Mod</span></p>
-
+  <div id="p-founders"></div>
   <div id="staffRoot">
   <div class="founder-highlight reveal">
     <div class="avatar-container lg"><img src="l1-logo.png" alt="فهد" data-fb="ف"></div>
@@ -772,289 +705,46 @@ footer{text-align:center;padding:38px 18px 30px;margin-top:60px;color:var(--mute
   </div>
 </section>
 
-<!-- ===================== SAFE ZONES ===================== -->
-<section id="safezones" class="page">
-  <h2 class="section-title">المناطق الآمنة</h2>
-  <div class="title-underline"></div>
-  <p class="subtitle-text">تعرف على جميع المناطق الآمنة وقوانينها الخاصة</p>
-
-  <div class="safezone-grid">
-    <div class="safezone-card reveal"><div class="info-icon-circle">🎍</div><h3 class="safezone-title">منتزه السلام</h3><span class="safezone-badge">منطقة آمنة</span>
-      <p class="safezone-desc"><b>القوانين:</b> يمنع الخطف والسرقة والقتل والإجرام. يمنع إطلاق النار حول منتزه السلام.</p></div>
-    <div class="safezone-card reveal"><div class="info-icon-circle">🏥</div><h3 class="safezone-title">المستشفى</h3><span class="safezone-badge">منطقة آمنة</span>
-      <p class="safezone-desc"><b>القوانين:</b> يمنع الخطف والسرقة والقتل والإجرام. يمنع إطلاق النار حول مركز الخدمات الطبية والإسعافية في المدينة.</p></div>
-    <div class="safezone-card reveal"><div class="info-icon-circle">🛡️</div><h3 class="safezone-title">مركز الشرطة</h3><span class="safezone-badge">منطقة آمنة</span>
-      <p class="safezone-desc"><b>القوانين:</b> يمنع الخطف والسرقة والقتل والإجرام. يمنع إطلاق النار حول المقر الرئيسي لقوات الشرطة والعمليات الأمنية في المدينة.</p></div>
-    <div class="safezone-card reveal"><div class="info-icon-circle">🏠</div><h3 class="safezone-title">الشقق والبيوت</h3><span class="safezone-badge">منطقة آمنة</span>
-      <p class="safezone-desc"><b>القوانين:</b> يمنع الخطف والسرقة والقتل والإجرام. يمنع إطلاق النار حول المناطق السكنية والشقق المتاحة للإيجار والشراء.</p></div>
-    <div class="safezone-card reveal"><div class="info-icon-circle">🍽️</div><h3 class="safezone-title">المطاعم والكوفيات</h3><span class="safezone-badge">منطقة آمنة</span>
-      <p class="safezone-desc"><b>القوانين:</b> يمنع الخطف والسرقة والقتل والإجرام. يمنع إطلاق النار حول أماكن الطعام والشراب والترفيه في المدينة.</p></div>
-    <div class="safezone-card reveal"><div class="info-icon-circle">🚗</div><h3 class="safezone-title">كراج المواطنين</h3><span class="safezone-badge">منطقة آمنة</span>
-      <p class="safezone-desc"><b>القوانين:</b> يمنع الخطف والسرقة والقتل والإجرام. يمنع إطلاق النار حول كراجات المواطنين، ويشمل ذلك كراج منتزه السلام، كراج المزاحمية، كراج ينبع، كراج الشاطئ.</p></div>
-  </div>
-</section>
-
-<!-- ===================== FAQ ===================== -->
-<section id="faq" class="page">
-  <h2 class="section-title">الأسئلة الشائعة</h2>
-  <div class="title-underline"></div>
-  <p class="subtitle-text">أكثر ما يسأل عنه اللاعبون</p>
-  <div class="content-box reveal">
-    <div class="rules-list">
-      <div class="rule-card"><b>كيف أنضم للسيرفر؟</b>انضم عبر رابط الديسكورد الخاص بنا واتبع خطوات التسجيل الموضحة هناك.</div>
-      <div class="rule-card"><b>هل يوجد اختبار قبول؟</b>نعم، يوجد اختبار مقابلة إدارة إلكتروني عبر زر "اختبار إلكتروني" في الصفحة الرئيسية.</div>
-      <div class="rule-card"><b>كم مدة مراجعة الطلب بعد الاختبار؟</b>تظهر نتيجتك مباشرة بعد إنهاء الاختبار، وسيتم التواصل معك عبر الدسكورد من قبل الإدارة العليا لاحقاً.</div>
-      <div class="rule-card"><b>هل يمكنني إعادة الاختبار في حال الرسوب؟</b>نعم، يمكنك إعادة الاختبار مرة أخرى بعد مرور ساعة من تاريخ الرسوب.</div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== CONTACT ===================== -->
-<section id="contact" class="page">
-  <h2 class="section-title">تواصل معنا</h2>
-  <div class="title-underline"></div>
-  <p class="subtitle-text">نحن هنا للاستماع إليك</p>
-
-  <div class="content-box reveal">
-    <p style="color:#b4c8cf;text-align:center;margin-bottom:30px;line-height:2">إذا كان لديك أي أسئلة أو اقتراحات أو شكاوى، يرجى التواصل معنا من خلال القنوات التالية:</p>
-    <div class="social-grid">
-      <div class="social-card">
-        <div class="social-icon">🐦</div><h3>قريباً</h3>
-        <p>تابعنا قريباً للحصول على آخر الأخبار والتحديثات.</p>
-        <button class="btn small-btn" disabled>...Soon</button>
-      </div>
-      <div class="social-card">
-        <div class="social-icon"><img src="tiktok.png" alt="تيك توك" data-fb="♪"></div><h3>تيك توك | TikTok</h3>
-        <p>تابعنا على تيك توك لمشاهدة محتوى مشوق وحصري عن السيرفر.</p>
-        <a class="btn small-btn" href="https://www.tiktok.com/@hp1_s" target="_blank">تابعنا الآن</a>
-      </div>
-      <div class="social-card">
-        <div class="social-icon"><img src="discord.png" alt="ديسكورد" data-fb="◈"></div><h3>ديسكورد | Discord</h3>
-        <p>انضم إلى خادمنا على ديسكورد للحصول على دعم فوري ومجتمع نشط.</p>
-        <a class="btn small-btn" href="https://discord.gg/hp1" target="_blank">انضم الآن</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== CREDITS ===================== -->
-<section id="credits" class="page">
-  <h2 class="section-title"><span class="emo">🔴</span> الــمــشــرفــون <span class="emo">🔴</span></h2>
-  <div class="title-underline"></div>
-  <p class="subtitle-text">القائمون على الاختبار الإلكتروني</p>
-
-  <div class="credits-grid">
-    <div class="credits-card reveal">
-      <div class="avatar-container lg"><img src="majid.png" alt="ماجد السبيعي" data-fb="م"></div>
-      <span class="credits-role">مسؤول الاختبار الإلكتروني ⭐</span>
-      <div class="credits-name">مـاجـد الـسـبـيـعـي</div>
-      <div class="credits-sub"> </div>
-    </div>
-    <div class="credits-card reveal">
-      <div class="avatar-container lg"><img src="abdullah.png" alt="عبدالله اليامي" data-fb="ع"></div>
-      <span class="credits-role">مشرف الاختبار الإلكتروني ⭐</span>
-      <div class="credits-name">عـبـدالله الـيـامـي</div>
-      <div class="credits-sub"> </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== CITY LAWS ===================== -->
-<section id="citylaws" class="page">
-  <h2 class="section-title">قوانين المدينة <span class="emo">👮</span></h2>
-  <div class="title-underline"></div>
-  <p class="subtitle-text">اقرأ القوانين بعناية قبل الدخول للمدينة</p>
-
-  <div class="law-box reveal">
-    <div class="law-header">
-      <button class="law-close-btn" onclick="showPage('home')" aria-label="إغلاق">×</button>
-      <h2 class="law-title">قوانين المدينة</h2>
-    </div>
-
-    <div class="law-tabs">
-      <button class="law-tab-btn active" onclick="switchLawTab('military',this)">قوانين عسكرية</button>
-      <button class="law-tab-btn" onclick="switchLawTab('discord',this)">قوانين الدسكورد</button>
-      <button class="law-tab-btn" onclick="switchLawTab('packages',this)">قوانين الحزم</button>
-      <button class="law-tab-btn" onclick="switchLawTab('crime',this)">قوانين الإجرام</button>
-    </div>
-
-    <div class="law-search">
-      <input type="text" id="lawSearch" placeholder="🔍 ابحث داخل القوانين..." autocomplete="off">
-    </div>
-
-    <div class="law-panels">
-      <div id="lawPanel-military" class="law-panel">
-        <div class="rules-list">
-          <div class="rule-card">1- يمنع منعاً باتاً إطلاق النار إلا في حال بادر المواطن بإطلاق النار عليك.</div>
-          <div class="rule-card">2- يمنع الصدم منعاً باتاً إلا بعد مرور ثلاث دقائق من المطاردة وأخذ الإذن من مركز العمليات.</div>
-          <div class="rule-card">3- يمنع الوقوف بوسط الشارع بدون سبب مقنع.</div>
-          <div class="rule-card">4- يجب وضع الكود العسكري + الرتبة العسكرية.</div>
-          <div class="rule-card">5- فرض التحية لرتبة ملازم وما فوق.</div>
-          <div class="rule-card">6- يجب التقيد بالزي العسكري.</div>
-          <div class="rule-card">7- يمنع الخروج من منطقة الاستلام التي تم توجيهك إليها من قبل مركز العمليات بدون إذن.</div>
-          <div class="rule-card">8- يجب في حال مباشرتك للميدان التواجد في موجة الراديو.</div>
-          <div class="rule-card">9- يمنع رفض أمر عسكري موجّه من رتبة ملازم وما فوق.</div>
-          <div class="rule-card">10- يمنع التوجه إلى المدينة الثانية أو الثالثة بمركبة الأمن العام إلا بأمر من مركز العمليات.</div>
-          <div class="rule-card">11- يمنع رفع السلاح الثقيل على المواطنين إلا في حال سيناريو (سرقة البنك، المجوهرات).</div>
-          <div class="rule-card">12- يمنع استخدام المركبات كسلاح.</div>
-          <div class="rule-card">13- يمنع مرافقة زميلك داخل الدورية إلا بإذن من مركز العمليات.</div>
-          <div class="rule-card">14- يمنع محاسبة أي عسكري آخر مهما كانت رتبتك، ويكتفى بتبليغ الضابط المستلم عن أي تخريب.</div>
-          <div class="rule-card">15- يمنع على أي رتبة عمل اصطفاف عسكري ما لم يكن برتبة ملازم وما فوق.</div>
-          <div class="rule-card">16- يجب على مركز العمليات أن يكون لبقاً في توجيهاته وعدم إهانة أي عسكري آخر.</div>
-          <div class="rule-card">17- تظليل المركبات لرتبة ضابط وما فوق.</div>
-          <div class="rule-card">18- صدم المركبات بحرفية وواقعية.</div>
-          <div class="rule-card">19- بين كل صدمة وأخرى 15 ثانية وأخذ الإذن من مركز العمليات.</div>
-          <div class="rule-card">20- يمنع منعاً باتاً أي عسكري يقود أي مركبة بدون وضع كود العسكري على لوحة المركبة.</div>
-          <div class="rule-card">21- يمنع كلبشة الشخص من الأمام.</div>
-          <div class="rule-card">22- يمنع رفع السلاح في حال كان الشخص أعزل، بمعنى لم يحمل سلاحاً أو ما شابه.</div>
-          <div class="rule-card">23- في استيقاف إحدى المركبات، يمنع الوقوف أمام الشخص بشكل خاطئ أو تعطيل السير، ومسموح الوقوف أمام الشخص بالشكل الصحيح، ويفضل الخلف، ووحدة الدعم بالخلف.</div>
-          <div class="rule-card">24- إجباري: يجب تشغيل السفتي الأصفر أو الأبيض في حال التجول في أنحاء المدينة.</div>
-          <div class="rule-card">25- يمنع لبس أو استخدام شخصيات البوتات.</div>
-          <div class="rule-card">26- لا يحق لك استخدام السلاح الثقيل إلا في سيناريو الخطف أو المداهمات.</div>
-          <div class="rule-card">27- يمنع منعاً باتاً صدم المواطنين أكثر من صدمة وراء بعض.</div>
-        </div>
-      </div>
-
-      <div id="lawPanel-discord" class="law-panel hidden">
-        <div class="rules-list">
-          <div class="rule-card">1- يمنع السب أو الشتم منعاً باتاً أو التلفظ بألفاظ نابية.</div>
-          <div class="rule-card">2- يمنع التعرض للمواضيع العنصرية، الدينية، العرقية، أو القبلية.</div>
-          <div class="rule-card">3- يمنع إزعاج الإدارة بطلب رتبة أو ما شابه.</div>
-          <div class="rule-card">4- يمنع استخدام كرت الصوت أو برامج تعديل الأصوات.</div>
-          <div class="rule-card">5- يمنع تعدد الحسابات أو إنشاء حسابات وهمية.</div>
-          <div class="rule-card">6- عدم التدخل بشؤون الإدارة.</div>
-          <div class="rule-card">7- يمنع السبام بأنواعه عبر الشات العام أو غير ذلك.</div>
-          <div class="rule-card">8- يمنع نشر الروابط الوهمية وروابط الباتشات وغيرها.</div>
-          <div class="rule-card">9- يمنع استغلال الأخطاء أو الثغرات.</div>
-          <div class="rule-card">10- عدم إزعاج الإدارة بتكرار المنشن.</div>
-          <div class="rule-card">11- يمنع طلب رتبة إدارية.</div>
-          <div class="rule-card">12- يمنع إرسال الصور المخلة بالأدب.</div>
-          <div class="rule-card">13- يمنع سب الأعراض أو الأهل.</div>
-          <div class="rule-card">14- يمنع البيع بجميع أنواعه.</div>
-          <div class="rule-card">15- يمنع النشر في السيرفر بجميع أنواعه.</div>
-          <div class="rule-card">16- يمنع التحدث بالمواضيع السياسية.</div>
-          <div class="rule-card">17- أي مشاركة لا تتعلق بالسيرفر من مقاطع فيديو أو صور أو رسائل سيتم التعامل معها بالباند النهائي وغير قابل للفك أو النقاش.</div>
-        </div>
-      </div>
-
-      <div id="lawPanel-packages" class="law-panel hidden">
-        <div class="rule-card" style="margin-bottom:14px;border-right-color:var(--gold)">الحزم: أي شخص يمتلكها ممنوع أن يخرج من الدسكورد ويرجع، لأنه لن يتم تعويضه.</div>
-        <div class="rule-card" style="margin-bottom:20px;border-right-color:var(--gold)">أنت المسؤول الوحيد عن دسكوردك، في حال تبندت من السيرفر أو تبند دسكوردك من الشركة أو تقفل أو نسيت رمزه لن يتم تعويضك بحسابك الجديد، وممنوع نقلها من حساب إلى حساب آخر.</div>
-        <p style="color:var(--gold-lt);text-align:center;font-weight:800;margin-bottom:20px">جميع مميزات الحزم قابلة للزيادة والنقصان</p>
-        <div class="rules-list">
-          <div class="rule-card">1- يمنع إنشاء عصابة.</div>
-          <div class="rule-card">2- يمنع الانتحار وكذلك تفجير المحطات.</div>
-          <div class="rule-card">3- يمنع إطلاق النار من داخل المركبة.</div>
-          <div class="rule-card">4- يمنع تبديل الدروع في حال تبادل إطلاق النار.</div>
-          <div class="rule-card">5- يمنع الخروج عن نطاق الرول بلاي.</div>
-          <div class="rule-card">6- يمنع استخدام المركبة كسلاح.</div>
-          <div class="rule-card">7- يمنع استفزاز العسكري نهائياً.</div>
-          <div class="rule-card">8- يمنع منعاً باتاً الهروب إلى الاستراحة أثناء المطاردة.</div>
-          <div class="rule-card">9- يمنع التفحيط في المنتزه أو عند المراكز الحكومية.</div>
-          <div class="rule-card">10- يمنع عمل سيناريو سرقة بدون رهينة إلا في سرقة المصارف.</div>
-          <div class="rule-card">11- يمنع القفز بالمركبة من أماكن مرتفعة مثل الكباري والجبال المرتفعة.</div>
-          <div class="rule-card">12- يمنع استخدام العتاد العسكري.</div>
-          <div class="rule-card">13- يمنع إعدام العسكري إلا بوجود سيناريو أو قتل عسكري في أي وقت بنفس اللبس أو بأخذ الأقوال أثناء التحقيق.</div>
-          <div class="rule-card">14- ممنوع اللعب بمركبة عسكرية وأنت مواطن.</div>
-          <div class="rule-card">15- ممنوع منعاً باتاً تواجد أي مواطن عند موقع اصطفاف.</div>
-          <div class="rule-card">16- ممنوع منعاً باتاً على المواطن التدخل في الشؤون العسكرية.</div>
-          <div class="rule-card">17- ممنوع الفايتات العشوائية، بمعنى إطلاق النار على العسكري بدون سبب.</div>
-        </div>
-      </div>
-
-      <div id="lawPanel-crime" class="law-panel hidden">
-        <div class="rules-list">
-          <div class="rule-card">1- يمنع مقاومة السلاح الأبيض في حال عدم وجود أي سلاح باليد، إلا إذا منع مقاومة السلاح الناري بسلاح أبيض.</div>
-          <div class="rule-card">2- يجب على المواطن المخطوف تقمص شخصية الرهينة.</div>
-          <div class="rule-card">3- في حال خطف الرهينة يجب على الخاطف التوجه إلى مكان التفاوض في أسرع وقت ممكن، ويحرم إطالة عملية الخطف.</div>
-          <div class="rule-card">4- إذا خطفت مواطناً وأصبح رهينة، لديك فقط 20 دقيقة لبدء تنفيذ السيناريو، وفي حال تم تخطي هذه المدة يجب عليك إطلاق سراح الرهينة.</div>
-          <div class="rule-card">5- يجب أن يكون التهديد بشكل مباشر بحيث لا يمكنك التهديد وأنت بداخل المركبة.</div>
-          <div class="rule-card">6- يمنع السرقة قبل الإعصار بـ20 دقيقة.</div>
-          <div class="rule-card">7- يمنع منعاً باتاً كشف أي شخص قبل استسلامه لك ورفع يديه.</div>
-          <div class="rule-card">8- يحق للرهينة الهروب من المكان في حال وجود فرصة مثل عدم انتباه الخاطفين أو انشغالهم.</div>
-          <div class="rule-card">9- في حال تم تهديد المواطن وانصاع لأوامرك، لا يحق له قتلك حتى لو غفلت، وفي حال عدم الانصياع ومحاولة المقاومة يحق لك قتله.</div>
-          <div class="rule-card">10- يمنع قتل أي شخص بسبب ثأر أو لأجل أمر شخصي.</div>
-          <div class="rule-card">11- الحد الأقصى لطلب فدية تحرير رهينة واحدة هو 5000$، ويكون التسليم يداً بيد.</div>
-          <div class="rule-card">12- يمنع الاحتماء بالمناطق الآمنة أو الاستثمار أو بيع الممنوعات داخلها، كما يمنع إطلاق النار في المناطق الآمنة حتى لو كان هناك طرف.</div>
-          <div class="rule-card">13- يجب عليك قبل بداية أي سرقة التخطيط ووضع هدف للسرقة ودخل خارجي إن وجد.</div>
-          <div class="rule-card">14- يمنع الاعتداء على مفاوض الشرطة، كما يمنع التفاوض على رهينة ليست في موقع الجريمة.</div>
-          <div class="rule-card">15- يمنع الاتفاق مع الرهينة.</div>
-          <div class="rule-card">16- يجب على المجرم الحفاظ على الرهينة وعدم قتله لأسباب شخصية أو بسبب (لاق)، إلا إذا كان السبب مقنعاً ويستاهل القتل.</div>
-          <div class="rule-card">17- يمنع استدراج الشرطي أو الميكانيكي أو التاكسي، مثل: إرسال طلب لهم ثم خطفهم، كما يمنع استدراج المواطنين عبر التطبيقات بأي وسيلة كانت بغرض خطفهم.</div>
-          <div class="rule-card">18- يمنع تحالف العصابات ضد الشرطة أو ضد عصابة أخرى (إلا تحت قوانين وأحكام معينة وفي مواقف محددة).</div>
-          <div class="rule-card">19- يمنع في حالة الاستيقاف المروري خطف العسكري أو قتله.</div>
-          <div class="rule-card">20- يمنع تقليد ملابس العصابات.</div>
-          <div class="rule-card">21- يمنع الخطف والتهديد في حال وجود مواطن أو 2 من المدنيين أو أكثر.</div>
-          <div class="rule-card">22- يمنع إهانة المخطوف، ويجب التعامل معه بما يحدث، والقيام بالضغط عليه أو إهانته أو استفزازه يترتب عليه الباند.</div>
-          <div class="rule-card">23- لا يسمح بإطلاق النار العشوائي أو تعريض حياة الآخرين للخطر.</div>
-          <div class="rule-card">24- يمنع الإجرام كالخطف والسرقات بمركبات مخصصة للوظائف كالتاكسي والإسعافات وغيرها.</div>
-          <div class="rule-card">25- يجب عليك ارتداء القناع أثناء السرقات تجنباً لإدراجك في قائمة المطلوبين.</div>
-          <div class="rule-card">26- يمنع استعمال الهوم والريموتات وقت الفايت.</div>
-          <div class="rule-card">27- يمنع على لاعب السيرفر المحاولة في التسبب بأي عداوة مع الجهة الأمنية أو النقل أو استخدام السلاح رغم تنبيهك بالمغادرة، والعداوة تأتي بعد عدة مخالفات داخل الرول بلاي، أولها 3 مخالفات مع تصوير.</div>
-          <div class="rule-card">28- لا تعتبر الرهينة مخطوفة إلا في حال تم تقييدها، ويحق لها الهروب في حال عدم انتباه الخاطفين.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== SECTORS ===================== -->
-<section id="sectors" class="page">
-  <h2 class="section-title"><span class="emo">🛡️</span> مفهوم القطاعات <span class="emo">🛡️</span></h2>
-  <div class="title-underline"></div>
-  <p class="subtitle-text">القطاعات الأمنية في مدينة <span class="ltr">L-1</span></p>
-
-  <div class="content-box reveal">
-    <div class="sectors-list">
-      <div class="sector-card"><b>قطاع أمن الطرق</b><p>مباشرة وضبط الجرائم خارج المدن وعلى الطرق السريعة وتأمينها بشكل كامل، ومساعدة سالكي الطريق بكافة احتياجاتهم، ومباشرة الحوادث المرورية على الطرق السريعة وطلب المساعدة من الجهات المعنية عند الحاجة، بالإضافة إلى تكثيف النقاط الأمنية.</p></div>
-      <div class="sector-card"><b>قطاع الشرطة</b><p>جزء لا يتجزأ من سلسلة العدالة الجنائية التي تربط أمن الدولة بتوفير العدالة من خلال الخدمات التي يقدمها قطاع الشرطة على نطاق أوسع، بما في ذلك أنظمة المحاكم والسجون والمرافق الجزائية وغيرها، والمباشرة في جميع مناطق مدينة (<span class="ltr">L-1</span>).</p></div>
-      <div class="sector-card"><b>الإدارة العامة للمرور</b><p>من القطاعات التي تهتم بسلامة الأشخاص وسالكي الطريق وسلامة المركبات من أي تلف أو تعديل، ومتابعة حركة السير لتسهيل وتنظيم الحركة لسالكي الطريق ومحاولة منع وقوع أي ازدحام، كما تتولى متابعة والتأكد من صحة جميع البيانات والرخص للأشخاص الذين يقودون المركبات.</p></div>
-      <div class="sector-card"><b>قطاع الدوريات الأمنية</b><p>تتمثل مهمته في الحفاظ على النظام والأمن العام داخل البلد أو المنطقة التي يتم تكليفه بحمايتها، ومباشرة الحالات الجنائية، وفي حال القبض على الأشخاص يتم إحالتهم إلى الجهات المعنية أو أقرب مركز شرطة.</p></div>
-      <div class="sector-card"><b>المديرية العامة لمكافحة المخدرات</b><p>هي الجهاز الأمني الحكومي في مدينة (<span class="ltr">L-1</span>)، المختص والمسؤول عن قضايا المخدرات والمواد المؤثرة في الجسد، بالإضافة إلى قضايا المروجين والمتعاطين.</p></div>
-      <div class="sector-card"><b>قوات الطوارئ الخاصة (🔐 مغلق حالياً 🔐)</b><p>هي قوات أمنية خاصة ومؤهلة تأهيلاً عالياً لأداء واجباتها، للإسهام في تحقيق الأمن للوطن والمواطن بمشاركة بقية القطاعات الأمنية، من خلال مكافحة الإرهاب وحفظ النظام وتنظيم الحشود في مدينة (<span class="ltr">L-1</span>) والتعامل مع الأحداث الهامة.</p></div>
-      <div class="sector-card"><b>المديرية العامة للمباحث</b><p>إحدى أهم المؤسسات الأمنية في مدينة (<span class="ltr">L-1</span>)، وكانت في السابق تتبع وزارة الداخلية ثم فُصلت وأصبحت تتبع رئاسة أمن الدولة. وهي جهاز استخباراتي داخلي يتعامل مع الأمن الداخلي ومكافحة التجسس، وتحقيق وترسيخ الأمن الوطني في مدينة (<span class="ltr">L-1</span>) بالتنسيق مع كافة القطاعات في الدولة.</p></div>
-      <div class="sector-card"><b>قطاع المجاهدين</b><p>يُعنى قطاع المجاهدين بحماية المناطق والمنشآت الحيوية، ومساندة القطاعات الأمنية والعسكرية عند الحاجة، والمشاركة في حفظ الأمن والاستقرار، وتأمين المواقع والفعاليات المهمة، بالإضافة إلى التعامل مع الحالات الطارئة والبلاغات ضمن نطاق اختصاصه، والتعاون والتنسيق مع مختلف القطاعات الأمنية في مدينة (<span class="ltr">L-1</span>).</p></div>
-    </div>
-  </div>
-</section>
+<section id="safezones" class="page"><div id="p-safezones"></div></section>
+<section id="faq" class="page"><div id="p-faq"></div></section>
+<section id="contact" class="page"><div id="p-contact"></div></section>
+<section id="credits" class="page"><div id="p-credits"></div></section>
+<section id="citylaws" class="page"><div id="p-citylaws"></div></section>
+<section id="sectors" class="page"><div id="p-sectors"></div></section>
 
 <!-- ===================== QUIZ ===================== -->
 <section id="quiz" class="page">
   <div class="quiz-wrap">
-    <h2 class="section-title"><span class="emo">📋</span> الاختبار الإلكتروني</h2>
-    <div class="title-underline"></div>
-    <p class="subtitle-text">مقابلة الإدارة — <span class="ltr">L-1 Police Mod</span></p>
+    <div id="p-quiz"></div>
 
     <div id="rulesScreen" class="content-box">
-      <h2 style="color:var(--gold-lt);margin-bottom:18px;font-weight:900">تعليمات وشروط الاختبار 🔴</h2>
-      <p class="rules-note">هذا اختبار إلكتروني (اختيار من متعدد)، اختر الإجابة الصحيحة من بين الخيارات المتاحة لكل سؤال.</p>
-      <p class="rules-note">يجب عليك الالتزام بالأنظمة والتعليمات والإجابة بناءً على معرفتك وفهمك لمهام وصلاحيات الإدارة.</p>
-      <p class="rules-note" style="margin-bottom:18px">ستظهر لك النتيجة مباشرة بعد الانتهاء من جميع الأسئلة، ومدة الاختبار 15 دقيقة.</p>
+      <h2 id="quizRulesTitle" style="color:var(--gold-lt);margin-bottom:18px;font-weight:900"></h2>
+      <div id="quizRules"></div>
 
-      <div class="start-message">استعن بالله وابدأ الاختبار</div>
+      <div class="start-message" id="quizStartMsg"></div>
 
-      <label class="name-label" for="playerName">اكتب اسمك 📝</label>
-      <input type="text" id="playerName" class="name-input" placeholder="مثال : فارس الخالدي" autocomplete="off">
+      <label class="name-label" for="playerName" id="quizNameLabel"></label>
+      <input type="text" id="playerName" class="name-input" autocomplete="off">
 
       <div class="discord-login" id="discordLogin"></div>
 
       <div class="field-row">
         <div>
-          <label class="discord-id-label" for="discordId">أيدي حسابك في الدسكورد 🪪</label>
+          <label class="discord-id-label" for="discordId" id="quizIdLabel"></label>
           <input type="text" id="discordId" class="discord-id-input" placeholder="يظهر بعد تسجيل الدخول" readonly tabindex="-1" autocomplete="off">
         </div>
         <div>
-          <label class="discord-id-label" for="ageInput">عمرك 👤</label>
+          <label class="discord-id-label" for="ageInput" id="quizAgeLabel"></label>
           <input type="text" id="ageInput" class="discord-id-input" placeholder="مثال : 20" inputmode="numeric" maxlength="2" autocomplete="off">
         </div>
       </div>
 
       <label class="agree-box" for="agree">
         <input type="checkbox" id="agree">
-        أوافق على جميع الشروط والأحكام ✅
+        <span id="quizAgreeText"></span>
       </label>
 
-      <button class="btn" id="startBtn" disabled onclick="startQuiz()">ابدأ الاختبار</button>
+      <button class="btn" id="startBtn" disabled onclick="startQuiz()"></button>
       <p id="cooldownNote" style="text-align:center;color:var(--gold-lt);font-weight:700;margin-top:14px"></p>
     </div>
 
@@ -1075,16 +765,16 @@ footer{text-align:center;padding:38px 18px 30px;margin-top:60px;color:var(--mute
     <div id="resultScreen" class="content-box result hidden">
       <div class="score-ring">
         <svg width="150" height="150">
-          <circle cx="75" cy="75" r="66" stroke="rgba(86,181,212,.15)" stroke-width="10" fill="none"></circle>
+          <circle cx="75" cy="75" r="66" style="stroke:rgba(var(--gold-rgb),.15)" stroke-width="10" fill="none"></circle>
           <circle id="ringFill" cx="75" cy="75" r="66" stroke="url(#gg)" stroke-width="10" fill="none"
             stroke-linecap="round" stroke-dasharray="414" stroke-dashoffset="414" style="transition:stroke-dashoffset 1.2s ease"></circle>
           <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#2e738a"></stop><stop offset="100%" stop-color="#bbe7f7"></stop>
+            <stop offset="0%" style="stop-color:var(--gold-dk)"></stop><stop offset="100%" style="stop-color:var(--gold-lt)"></stop>
           </linearGradient></defs>
         </svg>
         <div class="val" id="ringVal">0%</div>
       </div>
-      <h2 id="resultTitle">تم إنهاء الاختبار بنجاح</h2>
+      <h2 id="resultTitle"></h2>
       <div id="scoreBadge" class="score-badge"></div>
       <p id="resultText"></p>
       <p id="retryMessage" style="color:var(--gold-lt);font-weight:800;margin-top:16px"></p>
@@ -1107,14 +797,12 @@ footer{text-align:center;padding:38px 18px 30px;margin-top:60px;color:var(--mute
 
 <!-- ===================== FOOTER ===================== -->
 <footer>
-  <div class="footer-icons">
-    <a href="https://www.tiktok.com/@hp1_s" target="_blank" aria-label="تيك توك"><img src="tiktok.png" alt="تيك توك" data-fb="♪"></a>
-    <a href="https://discord.gg/hp1" target="_blank" aria-label="ديسكورد"><img src="discord.png" alt="ديسكورد" data-fb="◈"></a>
-  </div>
-  <div class="footer-text">جميع الحقوق محفوظة لسيرفر <b><span class="ltr">L-1</span></b></div>
-  <div class="footer-year">© 2026</div>
+  <div class="footer-icons" id="footerIcons"></div>
+  <div class="footer-text" id="footerText"></div>
+  <div class="footer-year" id="footerYear"></div>
 </footer>
 
+<script src="/site.js"></script>
 <script>
 /* ===================== DISCORD LOGIN ===================== */
 async function loadMe(){
@@ -1199,12 +887,15 @@ const ageInput=document.getElementById("ageInput");
 
 /* ===================== IMAGE FALLBACK ===================== */
 document.querySelectorAll("img[data-fb]").forEach(img=>{
-  img.addEventListener("error",()=>{
+  const fallback=()=>{
+    if(!img.isConnected)return;
     const d=document.createElement("div");
     d.className="avatar-fallback";
     d.textContent=img.dataset.fb||"L-1";
     img.replaceWith(d);
-  });
+  };
+  img.addEventListener("error",fallback);
+  if(img.complete&&!img.naturalWidth)fallback();
 });
 
 /* ===================== ALERT ===================== */
@@ -1263,7 +954,7 @@ function setLawsLocked(locked){
     if(!n)return;
     n.classList.toggle("locked-laws",locked);
     n.setAttribute("aria-disabled",locked?"true":"false");
-    n.textContent=locked?"🔐 قوانين المدينة":"قوانين المدينة";
+    n.textContent=locked?"🔐 "+(n.dataset.label||""):(n.dataset.label||"");
   });
 }
 
@@ -1376,7 +1067,7 @@ function filterLaws(q){
     if(ok)shown++;
   });
   let msg=panel.querySelector(".no-result");
-  if(!msg){msg=document.createElement("div");msg.className="no-result";msg.textContent="لا توجد نتائج مطابقة لبحثك.";panel.appendChild(msg)}
+  if(!msg){msg=document.createElement("div");msg.className="no-result";msg.textContent=(window.SITE&&SITE.pages.laws.noResults)||"لا توجد نتائج مطابقة لبحثك.";panel.appendChild(msg)}
   msg.style.display=shown?"none":"block";
 }
 
@@ -1450,7 +1141,7 @@ async function startQuiz(){
   ageValue=ageInput.value.trim();
 
   quizIsRunning=true; setLawsLocked(true);
-  current=0; time=900; answers=[];
+  current=0; time=((window.SITE&&SITE.quiz.minutes)||15)*60; answers=[];
 
   document.getElementById("rulesScreen").classList.add("hidden");
   document.getElementById("resultScreen").classList.add("hidden");
@@ -1526,13 +1217,13 @@ function showResultMessage(d){
   if(d.percent===0)document.getElementById("ringVal").textContent="0%";
 
   if(d.passed){
-    title.textContent="مبروك! لقد اجتزت الاختبار";
-    text.textContent="لقد اجتزت الاختبار بنجاح، وسيتم مراجعة نتيجتك من قبل الإدارة العليا والتواصل معك عبر الدسكورد قريباً. بالتوفيق!";
+    title.textContent=SITE.quiz.passTitle;
+    text.textContent=SITE.quiz.passText;
   }else{
     try{localStorage.setItem(getRetryStorageKey(),String(Date.now()+RETRY_DELAY_MS))}catch(e){}
-    title.textContent="للأسف لم تجتز الاختبار";
-    text.textContent="لم تحقق النسبة المطلوبة للاجتياز هذه المرة.";
-    retry.textContent="يمكنك إعادة الاختبار بعد ساعة كاملة من وقت الرسوب.";
+    title.textContent=SITE.quiz.failTitle;
+    text.textContent=SITE.quiz.failText;
+    retry.textContent=SITE.quiz.retryText.split("{retry}").join(SiteUI.humanMinutes(RETRY_DELAY_MS/60000));
     startRetryCountdown();
   }
 }

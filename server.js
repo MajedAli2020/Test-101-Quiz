@@ -9,11 +9,12 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { DEFAULTS, FONTS, validateSite, headInject, htmlClasses, humanMinutes } = require('./site-lib');
 
 const ROOT = __dirname;
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const PRIVATE_DIR = path.join(ROOT, 'private');
-const DATA_DIR = path.join(PRIVATE_DIR, 'data');
+const BUNDLED_DATA = path.join(PRIVATE_DIR, 'data');
 
 /* ---------------------------- .env ---------------------------- */
 (function loadEnv() {
@@ -24,6 +25,17 @@ const DATA_DIR = path.join(PRIVATE_DIR, 'data');
     if (m && process.env[m[1]] === undefined) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
   }
 })();
+
+/* مجلد البيانات: افتراضياً private/data. على الاستضافة ضع DATA_DIR على قرص دائم (مثلاً /data) حتى لا تضيع تعديلاتك مع كل نشر. */
+const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : BUNDLED_DATA;
+const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
+fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+if (DATA_DIR !== BUNDLED_DATA) {
+  for (const f of ['questions.json', 'config.json', 'site.json', 'staff.json']) {
+    const from = path.join(BUNDLED_DATA, f), to = path.join(DATA_DIR, f);
+    if (!fs.existsSync(to) && fs.existsSync(from)) fs.copyFileSync(from, to);
+  }
+}
 
 const PORT = Number(process.env.PORT || 3000);
 // على الاستضافات (Render وغيرها) يحدد PORT تلقائياً → نستمع على كل الواجهات
@@ -63,6 +75,7 @@ const FILES = {
   submissions: path.join(DATA_DIR, 'submissions.json'),
   staff: path.join(DATA_DIR, 'staff.json'),
   staffCache: path.join(DATA_DIR, 'staff-cache.json'),
+  site: path.join(DATA_DIR, 'site.json'),
 };
 const readJSON = (f, fallback) => {
   try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return fallback; }
@@ -75,6 +88,18 @@ const writeJSON = (f, data) => {
 const getQuestions = () => readJSON(FILES.questions, []);
 const getConfig = () => ({ passPercent: 60, retryMinutes: 60, ...readJSON(FILES.config, {}) });
 const getSubmissions = () => readJSON(FILES.submissions, []);
+
+/* إعدادات الموقع (ألوان/شعارات/نصوص/قوانين…): الافتراضي + تعديلات اللوحة. مخزّنة مؤقتاً حسب وقت تعديل الملف */
+let SITE_CACHE = { mtime: -1, site: null, head: '', cls: '' };
+function getSiteState() {
+  let m = 0; try { m = fs.statSync(FILES.site).mtimeMs; } catch {}
+  if (SITE_CACHE.site && SITE_CACHE.mtime === m) return SITE_CACHE;
+  let site;
+  try { site = validateSite(readJSON(FILES.site, {})); } catch (e) { console.error('site.json غير صالح، استُخدم الافتراضي:', e.message); site = validateSite({}); }
+  SITE_CACHE = { mtime: m, site, head: headInject(site), cls: htmlClasses(site.theme) };
+  return SITE_CACHE;
+}
+const getSite = () => getSiteState().site;
 
 /* ---------------------------- helpers ---------------------------- */
 const sha = (s) => crypto.createHash('sha256').update(s).digest();
@@ -166,10 +191,10 @@ async function notifyApplicant(sub) {
   if (sub.passed && D.guildId && D.passRoleId) await discordApi('PUT', `/guilds/${D.guildId}/members/${sub.discordId}/roles/${D.passRoleId}`);
   const dm = await discordApi('POST', '/users/@me/channels', { recipient_id: sub.discordId });
   if (!dm) return;
-  const mins = getConfig().retryMinutes;
-  await discordApi('POST', `/channels/${dm.id}/messages`, { content: sub.passed
-    ? `🎉 مبروك! اجتزت اختبار **\u2066L-1 Police Mod\u2069** بنسبة **${sub.percent}%**.\nسيتم مراجعة طلبك من الإدارة والتواصل معك قريباً.`
-    : `❌ للأسف لم تجتز اختبار **\u2066L-1 Police Mod\u2069** (نسبتك ${sub.percent}%).\nيمكنك إعادة الاختبار بعد ${mins} دقيقة.` });
+  const site = getSite();
+  const fill = (tpl) => tpl.split('{brand}').join('\u2066' + site.brand.fullName + '\u2069')
+    .split('{percent}').join(String(sub.percent)).split('{retry}').join(humanMinutes(getConfig().retryMinutes));
+  await discordApi('POST', `/channels/${dm.id}/messages`, { content: fill(sub.passed ? site.quiz.dmPass : site.quiz.dmFail) });
 }
 
 
@@ -383,10 +408,33 @@ const MIME = {
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8',
 };
+function serveIndex(req, res) {
+  fs.readFile(path.join(PUBLIC_DIR, 'index.html'), 'utf8', (err, html) => {
+    if (err) return send(res, 404, 'Not found', { 'Content-Type': 'text/plain; charset=utf-8' });
+    const st = getSiteState();
+    // دوال الاستبدال (وليس نصوص) حتى لا تُفسَّر الرموز مثل $& داخل نصوصك
+    const out = html.replace('<!--SITE_HEAD-->', () => st.head).replace('<html lang="ar" dir="rtl">', () => `<html lang="ar" dir="rtl" class="${st.cls}">`);
+    if (req.method === 'HEAD') return send(res, 200, '', { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+    send(res, 200, out, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+  });
+}
+const UPLOAD_NAME = /^[\w\-.]{1,100}\.(png|jpg|jpeg|gif|webp|ico)$/i;
+function serveUpload(req, res, rel) {
+  const name = rel.slice('/uploads/'.length);
+  if (!UPLOAD_NAME.test(name) || name.includes('..')) return send(res, 404, 'Not found', { 'Content-Type': 'text/plain; charset=utf-8' });
+  const file = path.join(UPLOAD_DIR, name), ext = path.extname(name).toLowerCase();
+  fs.stat(file, (err, st) => {
+    if (err || !st.isFile()) return send(res, 404, 'Not found', { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.writeHead(200, { ...SEC_HEADERS, 'Content-Type': MIME[ext], 'Content-Length': st.size, 'Cache-Control': 'public, max-age=86400' });
+    if (req.method === 'HEAD') return res.end();
+    fs.createReadStream(file).pipe(res);
+  });
+}
 function serveStatic(req, res, pathname) {
   let rel;
   try { rel = decodeURIComponent(pathname); } catch { return send(res, 400, 'Bad request'); }
-  if (rel === '/') rel = '/index.html';
+  if (rel === '/' || rel === '/index.html') return serveIndex(req, res);
+  if (rel.startsWith('/uploads/')) return serveUpload(req, res, rel);
   const file = path.normalize(path.join(PUBLIC_DIR, rel));
   const ext = path.extname(file).toLowerCase();
   // منع الخروج من public + منع الملفات المخفية + السماح بالامتدادات المعروفة فقط
@@ -423,7 +471,7 @@ async function postToDiscord(sub) {
   if (buf) chunks.push(buf);
   const color = sub.passed ? 0x6fbf73 : 0xd6606c;
   const embeds = [{
-    title: 'طلب تفعيل - L-1 Police Mod', color,
+    title: 'طلب تفعيل - ' + getSite().brand.fullName, color,
     fields: [
       { name: 'المتقدم', value: sub.name.slice(0, 100) || '-', inline: true },
       { name: 'العمر', value: String(sub.age), inline: true },
@@ -431,7 +479,7 @@ async function postToDiscord(sub) {
       { name: 'النتيجة', value: `${sub.correctCount}/${sub.total} (${sub.percent}%)`, inline: true },
       { name: 'الحالة', value: sub.passed ? '✅ اجتاز الاختبار' : '❌ لم يجتز الاختبار', inline: true },
     ],
-    footer: { text: 'L-1 Police Mod | نظام الإدارة' }, timestamp: new Date(sub.at).toISOString(),
+    footer: { text: getSite().brand.fullName + ' | نظام الإدارة' }, timestamp: new Date(sub.at).toISOString(),
   }];
   chunks.forEach((c, i) => embeds.push({ title: i === 0 ? 'تفاصيل الإجابات' : `تفاصيل الإجابات (${i + 1})`, description: c, color }));
   try {
@@ -515,6 +563,15 @@ function validateQuestions(list) {
   });
 }
 
+function sniffImage(b) {
+  if (b.length > 12 && b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return 'png';
+  if (b.length > 4 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'jpg';
+  if (b.length > 6 && b.subarray(0, 4).toString('latin1') === 'GIF8') return 'gif';
+  if (b.length > 12 && b.subarray(0, 4).toString('latin1') === 'RIFF' && b.subarray(8, 12).toString('latin1') === 'WEBP') return 'webp';
+  if (b.length > 4 && b[0] === 0 && b[1] === 0 && b[2] === 1 && b[3] === 0) return 'ico';
+  return null;
+}
+
 async function handleAdminApi(req, res, pathname, url) {
   const ip = clientIp(req);
 
@@ -565,6 +622,50 @@ async function handleAdminApi(req, res, pathname, url) {
     if (!/^\d{17,20}$/.test(id)) return json(res, 400, { error: 'أيدي غير صالح.' });
     const cleared = clearCooldown(id);
     return json(res, 200, { ok: true, cleared });
+  }
+  /* ---- إعدادات الموقع (الألوان/الشعارات/النصوص/القوانين/الصفحات…) ---- */
+  if (pathname === '/admin/api/site') {
+    if (req.method === 'GET') return json(res, 200, { site: getSite(), defaults: DEFAULTS, fonts: Object.keys(FONTS) });
+    if (req.method === 'PUT') {
+      const body = await readBody(req, 2 * 1024 * 1024);
+      let clean;
+      try { clean = validateSite(body); } catch (e) { return json(res, 400, { error: e.message }); }
+      writeJSON(FILES.site, clean);
+      return json(res, 200, { site: getSite() });
+    }
+  }
+  if (pathname === '/admin/api/site/reset' && req.method === 'POST') {
+    try { fs.unlinkSync(FILES.site); } catch {}
+    return json(res, 200, { site: getSite() });
+  }
+  if (pathname === '/admin/api/uploads') {
+    if (req.method === 'GET') {
+      const files = fs.readdirSync(UPLOAD_DIR).filter((n) => UPLOAD_NAME.test(n)).map((n) => {
+        const st = fs.statSync(path.join(UPLOAD_DIR, n)); return { name: n, path: '/uploads/' + n, size: st.size, at: st.mtimeMs };
+      }).sort((a, b) => b.at - a.at);
+      return json(res, 200, files);
+    }
+    if (req.method === 'POST') {
+      const b = await readBody(req, 9 * 1024 * 1024);
+      const raw = String(b.data || '').replace(/^data:[^,]*,/, '');
+      const buf = Buffer.from(raw, 'base64');
+      if (!buf.length || buf.length > 6 * 1024 * 1024) return json(res, 400, { error: 'حجم الصورة يجب أن يكون أقل من 6 ميجا.' });
+      const ext = sniffImage(buf);
+      if (!ext) return json(res, 400, { error: 'الصيغة غير مدعومة. المسموح: PNG / JPG / WEBP / GIF / ICO.' });
+      if (fs.readdirSync(UPLOAD_DIR).length >= 300) return json(res, 400, { error: 'وصلت الحد الأقصى للصور (300). احذف صوراً قديمة.' });
+      const base = String(b.name || '').replace(/\.[^.]*$/, '').replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'img';
+      const name = `${base}-${crypto.randomBytes(3).toString('hex')}.${ext}`;
+      fs.writeFileSync(path.join(UPLOAD_DIR, name), buf);
+      return json(res, 200, { name, path: '/uploads/' + name, size: buf.length });
+    }
+  }
+  const delUp = /^\/admin\/api\/uploads\/([\w\-.]{1,100})$/.exec(pathname);
+  if (delUp && req.method === 'DELETE') {
+    const n = delUp[1];
+    if (!UPLOAD_NAME.test(n)) return json(res, 400, { error: 'اسم غير صالح.' });
+    if (JSON.stringify(getSite()).includes('/uploads/' + n)) return json(res, 409, { error: 'هذه الصورة مستخدمة في الموقع حالياً. غيّرها أولاً ثم احذفها.' });
+    try { fs.unlinkSync(path.join(UPLOAD_DIR, n)); } catch {}
+    return json(res, 200, { ok: true });
   }
   if (pathname === '/admin/api/staff') {
     if (req.method === 'GET') {

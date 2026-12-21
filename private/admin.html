@@ -78,12 +78,35 @@ select:focus{border-color:var(--gold)}
 @media(max-width:820px){.mrow{grid-template-columns:auto 46px 1fr}.mrow>.c-rank,.mrow>.c-sec,.mrow>.mtools{grid-column:1/-1}
  .r2,.r2s{grid-template-columns:1fr 1fr}}
 [hidden]{display:none!important}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.chk{display:flex;gap:8px;align-items:center;color:var(--txt);font-weight:600;cursor:pointer;margin:8px 0}
+.chk input{accent-color:var(--gold);width:18px;height:18px}
+.toolcard{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.thumb{width:40px;height:40px;object-fit:contain;border-radius:8px;border:1px solid var(--line);background:#000;flex:none}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:10px}
+.cf .cl{color:var(--gold);font-weight:700;font-size:13px;margin-bottom:5px}
+.cpick{width:46px;height:38px;padding:2px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.prev{border-radius:var(--rad);border:1px solid var(--g);background:var(--bg);color:var(--tx);padding:14px;overflow:hidden}
+.pv-top{display:flex;gap:14px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--g)}
+.pv-logo{color:var(--gl);font-size:20px;margin-inline-end:auto}.pv-link{color:var(--t2);font-size:14px}.pv-link.act{color:var(--gl);border-bottom:2px solid var(--gl)}
+.pv-title{color:var(--hd);font-weight:900;font-size:22px;margin:14px 0 10px}
+.pv-card{border:1px solid var(--gd);border-radius:var(--rad);padding:12px;background:rgba(255,255,255,.04)}
+.pv-card p{color:var(--t2);margin:4px 0 8px;font-size:14px}.pv-card b{color:var(--gl)}
+.pv-ok{color:var(--ok);margin-inline-end:12px;font-weight:700}.pv-bad{color:var(--bad);font-weight:700}
+.pv-btn{margin-top:12px;padding:10px 22px;border-radius:50px;border:0;font:inherit;font-weight:800;color:var(--og);background:linear-gradient(135deg,var(--ba),var(--bb) 55%,var(--bc));cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.mbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;width:min(860px,100%);max-height:88vh;overflow:auto}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;background:rgba(255,255,255,.02)}
+.tile img{width:100%;height:90px;object-fit:contain;background:#000;border-radius:8px;cursor:pointer}
+.tile .cap{font-size:11px;color:var(--muted);margin:6px 0;word-break:break-all}
 </style>
 </head>
 <body>
 <header>
   <h1>⚙️ لوحة تحكم <span class="ltr">L-1 Police Mod</span></h1>
-  <div style="display:flex;gap:8px"><a class="btn sec sm" href="/" style="text-decoration:none">عرض الموقع</a><button class="btn sec sm" id="logout">تسجيل خروج</button></div>
+  <div style="display:flex;gap:8px"><a class="btn sec sm" href="/" target="_blank" style="text-decoration:none">عرض الموقع</a><button class="btn sec sm" id="logout">تسجيل خروج</button></div>
 </header>
 <main>
   <div class="tabs">
@@ -91,11 +114,23 @@ select:focus{border-color:var(--gold)}
     <button class="tab" data-t="settings">الإعدادات</button>
     <button class="tab" data-t="subs">نتائج المتقدمين</button>
     <button class="tab" data-t="staff">الطاقم الإداري</button>
+    <button class="tab" data-t="look">🎨 المظهر والألوان</button>
+    <button class="tab" data-t="brand">🏷️ الهوية والشعارات</button>
+    <button class="tab" data-t="home">🏠 الرئيسية</button>
+    <button class="tab" data-t="laws">📜 القوانين</button>
+    <button class="tab" data-t="pages">📄 الصفحات</button>
+    <button class="tab" data-t="quizsite">📝 نصوص الاختبار</button>
   </div>
   <section id="questions"></section>
   <section id="settings" hidden></section>
   <section id="subs" hidden></section>
   <section id="staff" hidden></section>
+  <section id="look" hidden></section>
+  <section id="brand" hidden></section>
+  <section id="home" hidden></section>
+  <section id="laws" hidden></section>
+  <section id="pages" hidden></section>
+  <section id="quizsite" hidden></section>
 </main>
 <div class="savebar" id="savebar" hidden>
   <span class="dirty">⚠️ لديك تغييرات غير محفوظة</span>
@@ -106,6 +141,12 @@ select:focus{border-color:var(--gold)}
   <span class="dirty">⚠️ لديك تغييرات غير محفوظة في الطاقم</span>
   <button class="btn" id="saveS">حفظ الطاقم</button>
   <button class="btn sec" id="discardS">تراجع</button>
+</div>
+<div class="savebar" id="sitebar" hidden>
+  <span class="dirty">⚠️ تغييرات غير محفوظة في الموقع</span>
+  <button class="btn" id="saveSite">💾 حفظ الموقع</button>
+  <button class="btn sec" id="discardSite">تراجع</button>
+  <button class="btn sec" id="previewSite">👁️ فتح الموقع</button>
 </div>
 <div id="toast"></div>
 <script>
@@ -142,9 +183,10 @@ const fmtDate = (ms) => new Date(ms).toLocaleString('ar-SA', { dateStyle: 'mediu
 /* ---------- tabs ---------- */
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b));
-  ['questions', 'settings', 'subs', 'staff'].forEach(id => $('#' + id).hidden = id !== b.dataset.t);
+  ['questions', 'settings', 'subs', 'staff', 'look', 'brand', 'home', 'laws', 'pages', 'quizsite'].forEach(id => $('#' + id).hidden = id !== b.dataset.t);
   $('#savebar').hidden = !(b.dataset.t === 'questions' && dirty);
   $('#staffbar').hidden = !(b.dataset.t === 'staff' && stDirty);
+  if (SITE_TABS.includes(b.dataset.t)) { if (!SD) loadSite(); else touch(); } else $('#sitebar').hidden = true;
   if (b.dataset.t === 'subs') loadSubs();
   if (b.dataset.t === 'staff' && !ST) loadStaff();
 }));
@@ -189,7 +231,7 @@ $('#saveQ').addEventListener('click', async () => {
   catch (e) { toast(e.message, true); }
 });
 $('#discardQ').addEventListener('click', () => { Q = JSON.parse(saved); renderQ(); markDirty(); });
-window.addEventListener('beforeunload', (e) => { if (dirty || stDirty) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', (e) => { if (dirty || stDirty || siteDirty) { e.preventDefault(); e.returnValue = ''; } });
 
 /* ---------- settings ---------- */
 async function loadSettings() {
@@ -453,6 +495,328 @@ $('#saveS').addEventListener('click', async () => {
 $('#discardS').addEventListener('click', () => { ST.config = JSON.parse(stSaved); stMark(); renderStaff(); });
 
 loadQ().catch(e => toast(e.message, true));
+/* =====================================================================
+   محرر الموقع الكامل: المظهر / الهوية / الرئيسية / القوانين / الصفحات / الاختبار
+   ===================================================================== */
+const SITE_TABS = ['look', 'brand', 'home', 'laws', 'pages', 'quizsite'];
+let SD = null, W = null, savedSite = '', siteDirty = false, pagesSub = 'sectors', autoDerive = true, CI = {};
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const curTab = () => (document.querySelector('.tab.active') || {}).dataset.t;
+function touch() {
+  siteDirty = JSON.stringify(W) !== savedSite;
+  $('#sitebar').hidden = !(siteDirty && SITE_TABS.includes(curTab()));
+}
+
+/* ---------- حقول جاهزة ---------- */
+const fld = (label, el, hint) => h('div', {}, h('label', { class: 'f' }, label), el, hint ? h('div', { class: 'hint' }, hint) : null);
+const g2 = (...k) => h('div', { class: 'g2' }, ...k);
+function tx(o, k, opt = {}) {
+  const el = h(opt.area ? 'textarea' : 'input', { value: o[k] == null ? '' : o[k], placeholder: opt.ph || '', oninput: (e) => { o[k] = e.target.value; touch(); } });
+  if (!opt.area) el.type = 'text'; else el.rows = opt.rows || 3;
+  if (opt.ltr) el.style.direction = 'ltr';
+  return el;
+}
+function nm(o, k, min, max) { return h('input', { type: 'number', min, max, value: o[k], oninput: (e) => { o[k] = e.target.value === '' ? '' : Number(e.target.value); touch(); } }); }
+function chk(label, o, k, after) {
+  return h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: !!o[k], onchange: (e) => { o[k] = e.target.checked; touch(); if (after) after(); } }), label);
+}
+function sel(o, k, options) {
+  return h('select', { onchange: (e) => { o[k] = e.target.value; touch(); } }, options.map(([v, l]) => h('option', { value: v, selected: o[k] === v }, l)));
+}
+function lines(o, k, opt = {}) {
+  const el = h('textarea', { value: (o[k] || []).join('\n'), placeholder: opt.ph || '', oninput: (e) => { o[k] = e.target.value.split('\n').map((s) => s.trim()).filter(Boolean); touch(); if (opt.count) opt.count.textContent = o[k].length; } });
+  el.rows = opt.rows || 6;
+  if (opt.strip) el.addEventListener('blur', () => {
+    if (!opt.strip()) return;
+    el.value = el.value.split('\n').map((s) => s.replace(/^\s*\d+\s*[-.)–]\s*/, '')).join('\n');
+    o[k] = el.value.split('\n').map((s) => s.trim()).filter(Boolean); touch();
+  });
+  return el;
+}
+function im(o, k) {
+  const th = h('img', { class: 'thumb', src: o[k] || '' });
+  const t = h('input', { type: 'text', value: o[k] || '', placeholder: '/logo.png', style: 'direction:ltr', oninput: (e) => { o[k] = e.target.value.trim(); th.src = o[k]; touch(); } });
+  const b = h('button', { class: 'btn sec sm', onclick: async () => { const p = await pickMedia(); if (p != null) { o[k] = p; t.value = p; th.src = p; touch(); } } }, 'اختيار / رفع');
+  return h('div', { class: 'row', style: 'margin:0' }, th, t, b);
+}
+function card(title, ...kids) { return h('div', { class: 'card' }, title ? h('div', { class: 'qhead' }, h('span', {}, title)) : null, ...kids); }
+function listEd(arr, build, mkItem, opt = {}) {
+  const box = h('div');
+  const rer = opt.rerender;
+  const swap = (i, j) => { [arr[i], arr[j]] = [arr[j], arr[i]]; touch(); rer(); };
+  arr.forEach((it, i) => {
+    box.append(h('div', { class: 'card' },
+      h('div', { class: 'qhead' }, h('span', {}, opt.title ? opt.title(it, i) : '#' + (i + 1)),
+        h('div', { class: 'qtools' },
+          h('button', { class: 'btn sec sm', disabled: i === 0, onclick: () => swap(i, i - 1) }, '↑'),
+          h('button', { class: 'btn sec sm', disabled: i === arr.length - 1, onclick: () => swap(i, i + 1) }, '↓'),
+          h('button', { class: 'btn danger sm', disabled: arr.length <= (opt.min || 0), onclick: () => { if (confirm('حذف هذا العنصر؟')) { arr.splice(i, 1); touch(); rer(); } } }, 'حذف'))),
+      build(it, i)));
+  });
+  if (arr.length < (opt.max || 99)) box.append(h('button', { class: 'btn sec', onclick: () => { arr.push(mkItem()); touch(); rer(); } }, opt.add || '＋ إضافة'));
+  return box;
+}
+
+/* ---------- مكتبة الصور (رفع/اختيار) ---------- */
+const BUILTIN_IMGS = ['/logo.png', '/background.png', '/discord.png', '/tiktok.png', '/majid.png', '/abdullah.png'];
+function pickMedia() {
+  return new Promise((resolve) => {
+    const ov = h('div', { class: 'modal' });
+    const done = (v) => { ov.remove(); resolve(v); };
+    const grid = h('div', { class: 'mgrid' });
+    const file = h('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp,image/gif,image/x-icon', hidden: true });
+    file.addEventListener('change', () => {
+      const f = file.files[0]; if (!f) return;
+      if (f.size > 6 * 1024 * 1024) return toast('الحجم أكبر من 6 ميجا — صغّر الصورة أولاً.', true);
+      const rd = new FileReader();
+      rd.onload = async () => {
+        try { const r = await api('uploads', 'POST', { name: f.name, data: rd.result }); toast('✅ تم رفع الصورة'); done(r.path); }
+        catch (e) { toast(e.message, true); }
+      };
+      rd.readAsDataURL(f);
+    });
+    const tile = (p, label, del) => h('div', { class: 'tile' },
+      h('img', { src: p, onclick: () => done(p) }), h('div', { class: 'cap ltr' }, label || p),
+      del ? h('button', { class: 'btn danger sm', onclick: async () => {
+        if (!confirm('حذف هذه الصورة نهائياً؟')) return;
+        try { await api('uploads/' + encodeURIComponent(del), 'DELETE'); load(); } catch (e) { toast(e.message, true); }
+      } }, 'حذف') : null);
+    async function load() {
+      grid.replaceChildren();
+      let ups = []; try { ups = await api('uploads'); } catch (e) { toast(e.message, true); }
+      ups.forEach((u) => grid.append(tile(u.path, u.name + ' · ' + Math.round(u.size / 1024) + 'KB', u.name)));
+      BUILTIN_IMGS.forEach((p) => grid.append(tile(p, p + ' (ملف الموقع)')));
+    }
+    ov.append(h('div', { class: 'mbox' },
+      h('div', { class: 'qhead' }, h('span', {}, '🖼️ اختر صورة أو ارفع جديدة'), h('button', { class: 'btn sec sm', onclick: () => done(null) }, 'إغلاق')),
+      h('div', { class: 'row', style: 'margin:0 0 12px' }, h('button', { class: 'btn', onclick: () => file.click() }, '⬆️ رفع صورة'), file,
+        h('button', { class: 'btn sec', onclick: () => done('') }, 'بدون صورة'),
+        h('span', { class: 'hint' }, 'PNG / JPG / WEBP / GIF حتى 6 ميجا. الأفضل صور خفيفة لسرعة الموقع.')),
+      grid));
+    ov.addEventListener('click', (e) => { if (e.target === ov) done(null); });
+    document.body.append(ov); load();
+  });
+}
+
+/* ---------- أدوات عامة لكل أقسام الموقع ---------- */
+function siteTools(resetPaths, label) {
+  const get = (o, p) => p.split('.').reduce((a, k) => a[k], o);
+  const set = (o, p, v) => { const ks = p.split('.'); const l = ks.pop(); ks.reduce((a, k) => a[k], o)[l] = v; };
+  return h('div', { class: 'card toolcard' },
+    h('button', { class: 'btn sec sm', title: 'يحمّل ملف فيه كل إعدادات الموقع', onclick: () => {
+      const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(W, null, 2)], { type: 'application/json' })), download: 'site-backup-' + new Date().toISOString().slice(0, 10) + '.json' });
+      document.body.append(a); a.click(); a.remove();
+    } }, '📥 نسخة احتياطية'),
+    h('button', { class: 'btn sec sm', onclick: () => {
+      const f = h('input', { type: 'file', accept: 'application/json' });
+      f.addEventListener('change', async () => {
+        try { const d = JSON.parse(await f.files[0].text()); if (!d || typeof d !== 'object' || !d.theme || !d.pages) throw 0; W = d; touch(); renderSiteAll(); toast('تم الاستيراد — راجع ثم اضغط حفظ'); }
+        catch { toast('ملف غير صالح.', true); }
+      });
+      f.click();
+    } }, '📤 استيراد'),
+    resetPaths ? h('button', { class: 'btn danger sm', onclick: () => {
+      if (!confirm('استعادة ' + label + ' لوضعها الأصلي؟ (لن يُحفظ إلا إذا ضغطت حفظ)')) return;
+      resetPaths.forEach((p) => set(W, p, clone(get(SD.defaults, p)))); touch(); renderSiteAll();
+    } }, '↩ استعادة ' + label + ' الأصلي') : null,
+    h('button', { class: 'btn danger sm', onclick: async () => {
+      if (!confirm('⚠️ استعادة كل إعدادات الموقع للوضع الأصلي وحذف كل تعديلاتك؟')) return;
+      try { const r = await api('site/reset', 'POST', {}); W = clone(r.site); savedSite = JSON.stringify(W); touch(); renderSiteAll(); toast('تمت الاستعادة'); } catch (e) { toast(e.message, true); }
+    } }, '♻️ استعادة كل الموقع'));
+}
+
+/* =================== 🎨 المظهر =================== */
+const COLORS = [['gold', 'اللون الرئيسي'], ['goldLt', 'الرئيسي (فاتح)'], ['goldDk', 'الرئيسي (غامق)'], ['ink', 'خلفية الموقع'],
+  ['txt', 'لون النص'], ['txt2', 'النص الثانوي'], ['muted', 'النص الخافت'], ['head', 'لون العناوين'], ['onGold', 'نص فوق الأزرار'],
+  ['ok', 'لون النجاح / متصل'], ['bad', 'لون الخطأ / تحذير'], ['btnA', 'تدرج الأزرار 1'], ['btnB', 'تدرج الأزرار 2'], ['btnC', 'تدرج الأزرار 3']];
+const PRESETS = [
+  ['🔵 الأزرق (الأصلي)', null],
+  ['🟡 ذهبي', { gold: '#d4af37', goldLt: '#f5e1a4', goldDk: '#8a6d1d', ink: '#0a0805', txt: '#f3ead6', txt2: '#d8ccb0', muted: '#a39878', btnA: '#e0bb4d', btnB: '#a8841f', btnC: '#5c470d', onGold: '#1a1405' }],
+  ['🟢 أخضر', { gold: '#3fbf7f', goldLt: '#aef0cc', goldDk: '#1f7a4e', ink: '#030a07', txt: '#dff3e8', txt2: '#c4dccf', muted: '#86a595', btnA: '#52d494', btnB: '#25905d', btnC: '#0f4a2f', onGold: '#02130a' }],
+  ['🔴 أحمر', { gold: '#e0525e', goldLt: '#ffc2c7', goldDk: '#9a2832', ink: '#0a0304', txt: '#f5dfe1', txt2: '#dcc4c7', muted: '#a88b8f', btnA: '#ee6b76', btnB: '#b53540', btnC: '#5e131a', onGold: '#1a0306' }],
+  ['🟣 بنفسجي', { gold: '#9b6bf2', goldLt: '#d9c8ff', goldDk: '#5b3aa8', ink: '#07040d', txt: '#e8def8', txt2: '#d0c4e6', muted: '#9a8fb0', btnA: '#ae83f6', btnB: '#7249c9', btnC: '#38207a', onGold: '#0d0618' }],
+  ['🟠 برتقالي', { gold: '#f08a3c', goldLt: '#ffd0a6', goldDk: '#a8541a', ink: '#0a0603', txt: '#f6e8da', txt2: '#dcc8b4', muted: '#a89580', btnA: '#f6a05e', btnB: '#c46a22', btnC: '#6a3409', onGold: '#1a0b02' }],
+];
+const hx2 = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16));
+const r2h = (c) => '#' + c.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+const mixc = (a, b, t) => { const A = hx2(a), B = hx2(b); return r2h(A.map((v, i) => v + (B[i] - v) * t)); };
+const derive = (g) => ({ goldLt: mixc(g, '#ffffff', 0.6), goldDk: mixc(g, '#000000', 0.4), btnA: mixc(g, '#ffffff', 0.1), btnB: mixc(g, '#000000', 0.25), btnC: mixc(g, '#000000', 0.65) });
+function syncColors() { for (const [k, c] of Object.entries(CI)) { c.c.value = W.theme[k]; c.t.value = W.theme[k]; } updPreview(); }
+function updPreview() {
+  const p = $('#prev'); if (!p) return; const T = W.theme;
+  const m = { g: T.gold, gl: T.goldLt, gd: T.goldDk, bg: T.ink, tx: T.txt, t2: T.txt2, hd: T.head, og: T.onGold, ba: T.btnA, bb: T.btnB, bc: T.btnC, mu: T.muted, ok: T.ok, bad: T.bad };
+  for (const [k, v] of Object.entries(m)) p.style.setProperty('--' + k, v);
+  p.style.setProperty('--rad', T.radius + 'px'); p.style.fontFamily = `'${T.font}',system-ui,sans-serif`;
+}
+function colorField(k, label) {
+  const o = W.theme;
+  const t = h('input', { type: 'text', value: o[k], maxLength: 7, style: 'width:100px;direction:ltr' });
+  const c = h('input', { type: 'color', value: o[k], class: 'cpick' });
+  const apply = (v) => {
+    o[k] = v.toLowerCase();
+    if (k === 'gold' && autoDerive) Object.assign(o, derive(o.gold));
+    touch(); syncColors();
+  };
+  c.addEventListener('input', () => apply(c.value));
+  t.addEventListener('input', () => { if (/^#[0-9a-f]{6}$/i.test(t.value)) apply(t.value); });
+  CI[k] = { c, t };
+  return h('div', { class: 'cf' }, h('div', { class: 'cl' }, label), h('div', { class: 'row', style: 'margin:0' }, c, t));
+}
+function renderLook() {
+  const box = $('#look'); box.replaceChildren(); CI = {}; const T = W.theme;
+  box.append(siteTools(['theme'], 'المظهر'));
+  box.append(card('🎨 ثيمات جاهزة (اضغط لتطبيقها ثم عدّل كما تشاء)',
+    h('div', { class: 'row', style: 'flex-wrap:wrap;margin:0' }, PRESETS.map(([n, v]) => h('button', { class: 'btn sec', onclick: () => {
+      Object.assign(T, v || clone(SD.defaults.theme)); if (!v) { for (const k of ['gold', 'goldLt', 'goldDk', 'ink', 'txt', 'txt2', 'muted', 'btnA', 'btnB', 'btnC', 'onGold']) T[k] = SD.defaults.theme[k]; }
+      touch(); syncColors();
+    } }, n)))));
+  const colors = h('div', { class: 'cgrid' }, COLORS.map(([k, l]) => colorField(k, l)));
+  box.append(card('🖌️ الألوان',
+    h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: autoDerive, onchange: (e) => { autoDerive = e.target.checked; } }), 'عند تغيير «اللون الرئيسي» احسب الدرجات الفاتحة والغامقة وألوان الأزرار تلقائياً'),
+    colors));
+  box.append(card('معاينة مباشرة (قبل الحفظ)', h('div', { id: 'prev', class: 'prev' },
+    h('div', { class: 'pv-top' }, h('b', { class: 'pv-logo' }, W.brand.name), h('span', { class: 'pv-link' }, 'الرئيسية'), h('span', { class: 'pv-link act' }, 'القوانين')),
+    h('div', { class: 'pv-body' }, h('div', { class: 'pv-title' }, 'عنوان الصفحة'), h('div', { class: 'pv-card' }, h('b', {}, 'بطاقة'), h('p', {}, 'هذا نص تجريبي لمعاينة الألوان والخط.'), h('span', { class: 'pv-ok' }, '✔ نجاح'), h('span', { class: 'pv-bad' }, '✖ خطأ')),
+      h('button', { class: 'pv-btn' }, 'زر رئيسي')))));
+  box.append(card('🔤 الخطوط والشكل',
+    g2(fld('الخط الرئيسي', h('select', { onchange: (e) => { T.font = e.target.value; touch(); updPreview(); } }, SD.fonts.map((f) => h('option', { value: f, selected: T.font === f }, f)))),
+      fld('خط الجمل المميزة (الشعار النصي)', h('select', { onchange: (e) => { T.fontAccent = e.target.value; touch(); } }, SD.fonts.map((f) => h('option', { value: f, selected: T.fontAccent === f }, f))))),
+    g2(fld('استدارة الحواف (0 حادة — 40 دائرية): ' + T.radius, h('input', { type: 'range', min: 0, max: 40, value: T.radius, oninput: (e) => { T.radius = Number(e.target.value); e.target.previousSibling.textContent = 'استدارة الحواف (0 حادة — 40 دائرية): ' + T.radius; touch(); updPreview(); } })),
+      fld('شفافية صورة الخلفية %', nm(T, 'bgOpacity', 0, 100))),
+    fld('شكل الشعار', sel(T, 'logoStyle', [['circle', 'دائري مع حلقة متحركة'], ['square', 'مربع بحواف ناعمة'], ['plain', 'بدون إطار (الشعار كما هو)']])),
+    h('div', { class: 'row', style: 'flex-wrap:wrap;gap:18px' }, chk('توهج الخلفية المتحرك', T, 'aurora'), chk('شبكة الخلفية', T, 'grid'), chk('الحركات والانتقالات', T, 'animations'))));
+  updPreview();
+}
+
+/* =================== 🏷️ الهوية والروابط =================== */
+function renderBrand() {
+  const box = $('#brand'); box.replaceChildren(); const B = W.brand;
+  box.append(siteTools(['brand', 'nav', 'navButton', 'footer'], 'الهوية'));
+  box.append(card('🏷️ هوية الموقع',
+    g2(fld('الاسم القصير (بجانب الشعار)', tx(B, 'name')), fld('الوصف تحت الاسم', tx(B, 'subtitle'))),
+    g2(fld('الاسم الكامل (رسائل البوت والويبهوك)', tx(B, 'fullName')), fld('عنوان التبويب في المتصفح', tx(B, 'pageTitle'))),
+    fld('وصف الموقع (لمحركات البحث وروابط المشاركة)', tx(B, 'description', { area: true, rows: 2 }))));
+  box.append(card('🖼️ الشعارات والصور',
+    fld('الشعار الرئيسي (الهيدر + الصفحة الرئيسية)', im(B, 'logo'), 'ملاحظة: الشعار الحالي logo.png حجمه كبير ومتحرك؛ الأفضل رفع نسخة أخف لسرعة الموقع.'),
+    fld('أيقونة التبويب (Favicon)', im(B, 'favicon'), 'اختياري — يفضل صورة مربعة صغيرة PNG أو ICO.'),
+    fld('صورة خلفية الموقع', im(B, 'background'))));
+  const rer = renderBrand;
+  box.append(card('🧭 قائمة التنقل (الترتيب والأسماء والإظهار)',
+    h('div', { class: 'hint' }, 'غيّر اسم أي صفحة، رتّبها بالأسهم، وحدد مكان ظهورها: الشريط العلوي أو قائمة الجوال.'),
+    W.nav.map((n, i) => h('div', { class: 'r2s', style: 'grid-template-columns:1.6fr auto auto auto auto' },
+      tx(n, 'label'),
+      chk('الشريط العلوي', n, 'header'), chk('قائمة الجوال', n, 'drawer'),
+      h('button', { class: 'btn sec sm', disabled: i === 0, onclick: () => { [W.nav[i - 1], W.nav[i]] = [W.nav[i], W.nav[i - 1]]; touch(); rer(); } }, '↑'),
+      h('button', { class: 'btn sec sm', disabled: i === W.nav.length - 1, onclick: () => { [W.nav[i + 1], W.nav[i]] = [W.nav[i], W.nav[i + 1]]; touch(); rer(); } }, '↓')))));
+  box.append(card('🔗 زر الهيدر (انضم إلى الدسكورد)',
+    chk('إظهار الزر', W.navButton, 'show'), g2(fld('نص الزر', tx(W.navButton, 'text')), fld('الرابط', tx(W.navButton, 'url', { ltr: true, ph: 'https://discord.gg/...' })))));
+  box.append(card('⬇️ الفوتر',
+    g2(fld('نص الحقوق (يدعم **عريض**)', tx(W.footer, 'text')), fld('السنة', tx(W.footer, 'year'))),
+    h('label', { class: 'f' }, 'أيقونات التواصل'),
+    listEd(W.footer.icons, (it) => h('div', {}, fld('الأيقونة', im(it, 'image')), g2(fld('الاسم', tx(it, 'label')), fld('الرابط', tx(it, 'url', { ltr: true })))),
+      () => ({ image: '', url: '', label: 'رابط' }), { rerender: rer, max: 8, title: (it) => it.label || 'أيقونة', add: '＋ أيقونة' })));
+}
+
+/* =================== 🏠 الرئيسية =================== */
+function renderHome() {
+  const box = $('#home'); box.replaceChildren(); const H = W.hero; const rer = renderHome;
+  box.append(siteTools(['hero', 'stats', 'features'], 'الرئيسية'));
+  box.append(card('🏠 الواجهة الرئيسية',
+    h('div', { class: 'row', style: 'flex-wrap:wrap;gap:18px;margin:0' }, chk('إظهار شارة الحالة', H, 'showBadge'), chk('إظهار الشعار الكبير', H, 'showLogo')),
+    fld('نص الشارة', tx(H, 'badge')),
+    g2(fld('بداية العنوان', tx(H, 'titlePrefix')), fld('الجزء الملوّن من العنوان', tx(H, 'titleHighlight'))),
+    fld('الجملة التعريفية', tx(H, 'tagline', { area: true, rows: 2 }))));
+  box.append(card('🔘 الزر الأول',
+    chk('إظهار', H.button1, 'show', null), g2(fld('النص', tx(H.button1, 'text')), fld('عند الضغط', sel(H.button1, 'action', [['quiz', 'فتح الاختبار'], ['laws', 'فتح القوانين'], ['url', 'فتح رابط']]))),
+    fld('الرابط (إذا اخترت «فتح رابط»)', tx(H.button1, 'url', { ltr: true }))));
+  box.append(card('🔘 الزر الثاني',
+    chk('إظهار', H.button2, 'show'), g2(fld('النص', tx(H.button2, 'text')), fld('الرابط', tx(H.button2, 'url', { ltr: true })))));
+  box.append(card('📊 شريط الإحصائيات', chk('إظهار الشريط', W.stats, 'show'),
+    listEd(W.stats.items, (it) => g2(fld('الرقم', nm(it, 'value', 0, 9999999)), fld('رمز بعد الرقم (مثل % أو +)', tx(it, 'suffix')), fld('الوصف', tx(it, 'label'))),
+      () => ({ value: 0, suffix: '', label: 'إحصائية' }), { rerender: rer, max: 8, title: (it) => it.label, add: '＋ إحصائية' })));
+  box.append(card('✨ بطاقات المميزات', chk('إظهار البطاقات', W.features, 'show'),
+    listEd(W.features.items, (it) => h('div', {}, g2(fld('الأيقونة (إيموجي)', tx(it, 'icon')), fld('العنوان', tx(it, 'title'))), fld('النص', tx(it, 'text', { area: true, rows: 2 }))),
+      () => ({ icon: '⭐', title: 'ميزة جديدة', text: '' }), { rerender: rer, max: 8, title: (it) => it.title, add: '＋ بطاقة' })));
+}
+
+/* =================== 📜 القوانين =================== */
+function renderLaws() {
+  const box = $('#laws'); box.replaceChildren(); const L = W.pages.laws; const rer = renderLaws;
+  box.append(siteTools(['pages.laws'], 'القوانين'));
+  box.append(card('📜 عناوين صفحة القوانين',
+    g2(fld('العنوان', tx(L, 'title')), fld('العنوان الفرعي', tx(L, 'subtitle'))),
+    g2(fld('عنوان داخل الصندوق', tx(L, 'boxTitle')), fld('نص مربع البحث', tx(L, 'searchPlaceholder'))),
+    fld('رسالة «لا نتائج»', tx(L, 'noResults'))));
+  box.append(h('div', { class: 'hint', style: 'margin:0 0 10px' }, '💡 كل قسم قوانين يظهر كتبويب. اكتب كل قانون في سطر مستقل — أو الصق قائمة جاهزة. مع «ترقيم تلقائي» لا تكتب الأرقام بنفسك، والموقع يرقّمها ويعيد الترقيم عند الترتيب.'));
+  box.append(listEd(L.categories, (c) => {
+    const cnt = h('b', {}, c.rules.length);
+    return h('div', {},
+      g2(fld('اسم التبويب', tx(c, 'label')), h('div', {}, h('label', { class: 'f' }, 'ترقيم'), chk('ترقيم تلقائي للقوانين', c, 'autoNumber'))),
+      fld('ملاحظات تظهر أعلى القسم (كل ملاحظة في سطر) — اختياري', lines(c, 'notes', { rows: 3 })),
+      fld('سطر مميز بالذهبي — اختياري', tx(c, 'highlight')),
+      fld('القوانين (قانون في كل سطر)', lines(c, 'rules', { rows: 14, count: cnt, strip: () => c.autoNumber })),
+      h('div', { class: 'hint' }, 'عدد القوانين: ', cnt));
+  }, () => ({ id: 'c' + Math.random().toString(36).slice(2, 8), label: 'قسم جديد', notes: [], highlight: '', rules: [], autoNumber: true }),
+  { rerender: rer, max: 10, min: 1, title: (c) => '📑 ' + c.label, add: '＋ قسم قوانين جديد' }));
+}
+
+/* =================== 📄 الصفحات =================== */
+const PAGE_LIST = [['sectors', 'القطاعات'], ['safezones', 'المناطق الآمنة'], ['faq', 'الأسئلة الشائعة'], ['news', 'الأخبار'], ['about', 'من نحن'], ['contact', 'تواصل معنا'], ['credits', 'المشرفون'], ['founders', 'عنوان الطاقم']];
+function headFields(P) { return g2(fld('عنوان الصفحة', tx(P, 'title')), fld('العنوان الفرعي', tx(P, 'subtitle'))); }
+function renderPages() {
+  const box = $('#pages'); box.replaceChildren(); const rer = renderPages; const P = W.pages;
+  box.append(siteTools(PAGE_LIST.map(([k]) => 'pages.' + k), 'كل الصفحات'));
+  box.append(h('div', { class: 'seg', style: 'margin-bottom:14px;flex-wrap:wrap' }, PAGE_LIST.map(([k, l]) => h('button', { class: pagesSub === k ? 'on' : '', onclick: () => { pagesSub = k; rer(); } }, l))));
+  const p = P[pagesSub];
+  if (pagesSub === 'sectors') box.append(card('🛡️ القطاعات', headFields(p), listEd(p.items, (it) => h('div', {}, fld('اسم القطاع', tx(it, 'title')), fld('الوصف', tx(it, 'text', { area: true, rows: 4 }))), () => ({ title: 'قطاع جديد', text: '' }), { rerender: rer, max: 40, title: (it) => it.title, add: '＋ قطاع' })));
+  if (pagesSub === 'safezones') box.append(card('🛡️ المناطق الآمنة', headFields(p), fld('كلمة قبل القوانين', tx(p, 'rulesLabel')),
+    listEd(p.items, (it) => h('div', {}, g2(fld('الأيقونة', tx(it, 'icon')), fld('الاسم', tx(it, 'title')), fld('الشارة', tx(it, 'badge'))), fld('القوانين', tx(it, 'text', { area: true, rows: 3 }))), () => ({ icon: '📍', title: 'منطقة جديدة', badge: 'منطقة آمنة', text: '' }), { rerender: rer, max: 40, title: (it) => it.icon + ' ' + it.title, add: '＋ منطقة' })));
+  if (pagesSub === 'faq') box.append(card('❓ الأسئلة الشائعة', headFields(p), listEd(p.items, (it) => h('div', {}, fld('السؤال', tx(it, 'q')), fld('الجواب', tx(it, 'a', { area: true, rows: 3 }))), () => ({ q: 'سؤال جديد؟', a: '' }), { rerender: rer, max: 80, title: (it) => it.q, add: '＋ سؤال' })));
+  if (pagesSub === 'news') box.append(card('📰 الأخبار', headFields(p), listEd(p.items, (it) => h('div', {}, fld('عنوان الخبر', tx(it, 'title')), fld('النص', tx(it, 'text', { area: true, rows: 4 }))), () => ({ title: 'خبر جديد', text: '' }), { rerender: rer, max: 60, title: (it) => it.title, add: '＋ خبر' })));
+  if (pagesSub === 'about') box.append(card('ℹ️ من نحن', headFields(p),
+    fld('الفقرات (افصل بين كل فقرة وأخرى بسطر فارغ — يدعم **عريض**)', h('textarea', { rows: 12, value: p.paragraphs.join('\n\n'), oninput: (e) => { p.paragraphs = e.target.value.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean); touch(); } })),
+    h('label', { class: 'f' }, 'البطاقات'),
+    listEd(p.cards, (it) => h('div', {}, g2(fld('الأيقونة', tx(it, 'icon')), fld('العنوان', tx(it, 'title'))), fld('النص', tx(it, 'text', { area: true, rows: 3 }))), () => ({ icon: '⭐', title: 'عنوان', text: '' }), { rerender: rer, max: 8, title: (it) => it.title, add: '＋ بطاقة' })));
+  if (pagesSub === 'contact') box.append(card('📞 تواصل معنا', headFields(p), fld('الجملة التعريفية', tx(p, 'intro', { area: true, rows: 2 })),
+    listEd(p.cards, (it) => h('div', {}, g2(fld('أيقونة إيموجي (إن لم توجد صورة)', tx(it, 'icon')), fld('العنوان', tx(it, 'title'))), fld('صورة الأيقونة (اختياري)', im(it, 'image')), fld('النص', tx(it, 'text', { area: true, rows: 2 })),
+      g2(fld('نص الزر', tx(it, 'buttonText')), fld('رابط الزر (فارغ = زر معطّل)', tx(it, 'url', { ltr: true })))), () => ({ icon: '🔗', image: '', title: 'قناة جديدة', text: '', buttonText: 'افتح', url: '' }), { rerender: rer, max: 8, title: (it) => it.title, add: '＋ قناة' })));
+  if (pagesSub === 'credits') box.append(card('🔴 المشرفون', headFields(p), listEd(p.items, (it) => h('div', {}, fld('الصورة', im(it, 'image')), g2(fld('الاسم', tx(it, 'name')), fld('المنصب', tx(it, 'role')), fld('سطر إضافي', tx(it, 'sub')))), () => ({ image: '', role: 'مشرف', name: 'اسم', sub: '' }), { rerender: rer, max: 30, title: (it) => it.name, add: '＋ مشرف' })));
+  if (pagesSub === 'founders') box.append(card('👑 عنوان صفحة الطاقم', headFields(p), h('div', { class: 'hint' }, 'أسماء وصور ورتب الطاقم تُدار من تبويب «الطاقم الإداري» وتُسحب تلقائياً من ديسكورد.')));
+}
+
+/* =================== 📝 نصوص الاختبار =================== */
+function renderQuizSite() {
+  const box = $('#quizsite'); box.replaceChildren(); const Q = W.quiz;
+  box.append(siteTools(['quiz'], 'نصوص الاختبار'));
+  box.append(card('📝 صفحة الاختبار', g2(fld('العنوان', tx(Q, 'title')), fld('العنوان الفرعي', tx(Q, 'subtitle'))),
+    g2(fld('مدة الاختبار (دقائق)', nm(Q, 'minutes', 1, 240)), fld('عنوان التعليمات', tx(Q, 'rulesTitle'))),
+    fld('التعليمات (كل فقرة في سطر) — اكتب {minutes} ليتبدل بمدة الاختبار', lines(Q, 'rules', { rows: 5 })),
+    fld('جملة البداية', tx(Q, 'startMessage')),
+    g2(fld('عنوان حقل الاسم', tx(Q, 'nameLabel')), fld('مثال داخل حقل الاسم', tx(Q, 'namePlaceholder'))),
+    g2(fld('عنوان حقل الأيدي', tx(Q, 'discordIdLabel')), fld('عنوان حقل العمر', tx(Q, 'ageLabel'))),
+    g2(fld('نص الموافقة', tx(Q, 'agreeText')), fld('نص زر البدء', tx(Q, 'startButton')))));
+  box.append(card('✅ رسائل النتيجة في الموقع', g2(fld('عنوان النجاح', tx(Q, 'passTitle')), fld('عنوان الرسوب', tx(Q, 'failTitle'))),
+    fld('نص النجاح', tx(Q, 'passText', { area: true, rows: 3 })), fld('نص الرسوب', tx(Q, 'failText', { area: true, rows: 2 })),
+    fld('رسالة إعادة الاختبار', tx(Q, 'retryText'), 'اكتب {retry} ليتبدل بمدة الانتظار (تضبطها من تبويب «الإعدادات»).')));
+  box.append(card('✉️ رسائل ديسكورد الخاصة للمتقدّم', h('div', { class: 'hint' }, 'المتغيرات: {brand} اسم الموقع الكامل — {percent} النسبة — {retry} مدة الانتظار. **نص** = عريض.'),
+    fld('عند النجاح', tx(Q, 'dmPass', { area: true, rows: 3 })), fld('عند الرسوب', tx(Q, 'dmFail', { area: true, rows: 3 }))));
+}
+
+/* =================== تحميل / حفظ =================== */
+function renderSiteAll() { renderLook(); renderBrand(); renderHome(); renderLaws(); renderPages(); renderQuizSite(); touch(); }
+async function loadSite() {
+  try { SD = await api('site'); W = clone(SD.site); savedSite = JSON.stringify(W); renderSiteAll(); }
+  catch (e) { toast(e.message, true); }
+}
+$('#saveSite').addEventListener('click', async () => {
+  const b = $('#saveSite'); b.disabled = true;
+  try { const r = await api('site', 'PUT', W); W = clone(r.site); savedSite = JSON.stringify(W); renderSiteAll(); toast('✅ تم حفظ الموقع — حدّث صفحة الموقع لترى التغييرات'); }
+  catch (e) { toast(e.message, true); }
+  finally { b.disabled = false; }
+});
+$('#discardSite').addEventListener('click', () => { W = JSON.parse(savedSite); renderSiteAll(); });
+$('#previewSite').addEventListener('click', () => window.open('/', '_blank'));
+
 loadSettings().catch(e => toast(e.message, true));
 </script>
 </body>
