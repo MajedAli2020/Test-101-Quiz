@@ -557,6 +557,50 @@ footer{text-align:center;padding:38px 18px 30px;margin-top:60px;color:var(--mute
 @media(max-width:900px){.staff-grid.c3>.staff-card{flex-basis:calc((100% - 18px)/2)}}
 @media(max-width:640px){.staff-grid.c2>.staff-card,.staff-grid.c3>.staff-card{flex-basis:100%}}
 
+/* ---- staff: tactical look (v3) ---- */
+.staff-tier{max-width:1100px;margin:60px auto 0}
+.staff-tier-label{justify-content:center;gap:18px;margin-bottom:26px}
+.staff-tier-label span.lbl{padding:0;background:none;border:0;box-shadow:none;font-size:15px;letter-spacing:.6px;color:var(--gold-lt)}
+.staff-card,.founder-highlight{--rc:var(--gold);--cut:16px;--clip:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));
+  position:relative;overflow:visible;clip-path:var(--clip);border:0;border-radius:0;
+  background:color-mix(in srgb,var(--rc) 60%,transparent);box-shadow:none;backdrop-filter:none;transition:background .25s,transform .25s}
+.staff-card:before,.founder-highlight:before{content:"";position:absolute;inset:1px;clip-path:var(--clip);z-index:0;
+  background:linear-gradient(135deg,rgb(var(--sh6)),rgb(var(--sh4)) 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);
+  height:auto;width:auto;right:1px;left:1px;top:1px;bottom:1px}
+.staff-card:after,.founder-highlight:after{content:"";position:absolute;top:0;right:0;left:auto;bottom:auto;width:46px;height:3px;border-radius:0;
+  background:var(--rc);opacity:1;z-index:2;transform:none}
+.staff-card:hover{transform:translateY(-4px);background:var(--rc);box-shadow:none}
+.staff-card>*,.founder-highlight>*{position:relative;z-index:1}
+.staff-card{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;text-align:right;gap:16px;padding:20px 22px}
+.avatar-container.lg,.staff-card .avatar-container{--c:10px;margin:0;flex:none;border:0;border-radius:0;padding:2px;overflow:hidden;
+  background:var(--rc);background-image:none;box-shadow:none;transform:none;
+  clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)))}
+.staff-card .avatar-container{width:74px;height:74px}
+.staff-grid .staff-card .avatar-container{width:74px;height:74px}
+.avatar-container.lg img,.staff-card .avatar-container img,.avatar-container.lg .avatar-fallback,.staff-card .avatar-container .avatar-fallback{
+  border-radius:0;background:rgb(var(--sh2));clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.staff-card:hover .avatar-container{transform:none}
+.staff-info{flex:1;min-width:0;width:auto;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.staff-name{white-space:normal;text-wrap:balance;line-height:1.5;font-size:16.5px;letter-spacing:.2px}
+.staff-grid.c3 .staff-name,.staff-grid.tier-3 .staff-name{font-size:15.5px}
+.staff-grid.c2 .staff-name,.staff-grid.tier-1 .staff-name,.staff-grid.tier-2 .staff-name{font-size:17.5px}
+.staff-card .staff-role,.staff-card .staff-role.has-rc,.founder-highlight .crown-tag{margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none;
+  display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--rc,var(--gold-lt))}
+.staff-card .staff-role:before,.founder-highlight .crown-tag:before{content:"";width:18px;height:2px;background:var(--rc);flex:none}
+.staff-grid.c1>.staff-card{flex-basis:min(100%,440px)}
+.staff-grid.c2>.staff-card{flex-basis:calc((100% - 18px)/2);max-width:none}
+.staff-grid.c3>.staff-card{max-width:none}
+
+.founder-highlight{max-width:520px;margin:0 auto;padding:24px 26px;text-align:right;
+  display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:center;--rc:var(--gold-lt)}
+.founder-highlight:after{width:60px}
+.founder-highlight .avatar-container.lg{grid-row:1/3;width:104px;height:104px;margin:0}
+.founder-highlight .contact-name{margin:0;font-size:clamp(22px,3vw,26px);align-self:end;letter-spacing:.3px}
+.founder-highlight .crown-tag{align-self:start;justify-self:start;margin-top:8px;font-size:12.5px}
+.founder-highlight .founder-desc{grid-column:2}
+@media(max-width:640px){.staff-grid.c1>.staff-card,.staff-grid.c2>.staff-card,.staff-grid.c3>.staff-card{flex-basis:100%}.staff-tier{margin-top:46px}
+  .founder-highlight .avatar-container.lg{width:84px;height:84px}}
+
 /* ---------- site settings (من لوحة التحكم) ---------- */
 .hl{color:var(--gold-lt);font-weight:800}
 html.no-aurora .bg-aurora{display:none}
