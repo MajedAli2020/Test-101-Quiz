@@ -238,13 +238,35 @@ async function loadSettings() {
   const c = await api('config'); const box = $('#settings'); box.replaceChildren();
   const pass = h('input', { type: 'number', min: 1, max: 100, value: c.passPercent });
   const retry = h('input', { type: 'number', min: 0, max: 10080, value: c.retryMinutes });
+  let chan; // select لو نجح جلب الرومات، وإلا خانة أيدي يدوية
+  let hint = 'الروم اللي تنرسل فيه نتائج الاختبارات (عبر البوت — لازم يكون عنده صلاحية إرسال في الروم).';
+  try {
+    const d = await api('channels');
+    chan = h('select', {}, h('option', { value: '' }, d.webhookConfigured ? 'الافتراضي (الويبهوك من ملف .env)' : 'بدون إرسال (تُحفظ في اللوحة فقط)'));
+    let found = !c.resultsChannelId;
+    d.channels.forEach((ch) => {
+      const o = h('option', { value: ch.id }, `# ${ch.name}` + (ch.category ? ` — ${ch.category}` : ''));
+      if (ch.id === c.resultsChannelId) { o.selected = true; found = true; }
+      chan.append(o);
+    });
+    if (!found) { const o = h('option', { value: c.resultsChannelId, selected: true }, 'روم غير ظاهر في القائمة (' + c.resultsChannelId + ')'); chan.append(o); }
+  } catch (e) {
+    chan = h('input', { type: 'text', inputmode: 'numeric', placeholder: 'أيدي الروم (كليك يمين ← Copy Channel ID)', value: c.resultsChannelId || '' });
+    hint = 'تعذر جلب قائمة الرومات (' + e.message + '). اكتب أيدي الروم يدوياً.';
+  }
   box.append(h('div', { class: 'card' },
     h('label', { class: 'f' }, 'نسبة النجاح (%)'), pass, h('div', { class: 'hint' }, 'الحد الأدنى للنسبة المئوية لاجتياز الاختبار.'),
     h('label', { class: 'f' }, 'مدة الانتظار بعد الرسوب (بالدقائق)'), retry, h('div', { class: 'hint' }, 'اكتب 0 لإلغاء مدة الانتظار. تُطبَّق من السيرفر على أيدي الديسكورد.'),
-    h('div', { style: 'margin-top:18px' }, h('button', { class: 'btn', onclick: async () => {
-      try { await api('config', 'PUT', { passPercent: +pass.value, retryMinutes: +retry.value }); toast('✅ تم حفظ الإعدادات'); }
-      catch (e) { toast(e.message, true); }
-    } }, 'حفظ الإعدادات'))));
+    h('label', { class: 'f' }, 'روم إرسال النتائج'), chan, h('div', { class: 'hint' }, hint),
+    h('div', { class: 'row', style: 'margin-top:18px;gap:8px' },
+      h('button', { class: 'btn', onclick: async () => {
+        try { await api('config', 'PUT', { passPercent: +pass.value, retryMinutes: +retry.value, resultsChannelId: chan.value.trim() }); toast('✅ تم حفظ الإعدادات'); }
+        catch (e) { toast(e.message, true); }
+      } }, 'حفظ الإعدادات'),
+      h('button', { class: 'btn sec', onclick: async () => {
+        try { await api('config/test-channel', 'POST', { channelId: chan.value.trim() }); toast('✅ أُرسلت رسالة تجربة للروم'); }
+        catch (e) { toast(e.message, true); }
+      } }, 'إرسال رسالة تجربة'))));
 }
 
 /* ---------- submissions ---------- */

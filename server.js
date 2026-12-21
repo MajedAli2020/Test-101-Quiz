@@ -86,7 +86,7 @@ const writeJSON = (f, data) => {
   fs.renameSync(tmp, f);
 };
 const getQuestions = () => readJSON(FILES.questions, []);
-const getConfig = () => ({ passPercent: 60, retryMinutes: 60, ...readJSON(FILES.config, {}) });
+const getConfig = () => ({ passPercent: 60, retryMinutes: 60, resultsChannelId: '', ...readJSON(FILES.config, {}) });
 const getSubmissions = () => readJSON(FILES.submissions, []);
 
 /* إعدادات الموقع (ألوان/شعارات/نصوص/قوانين…): الافتراضي + تعديلات اللوحة. مخزّنة مؤقتاً حسب وقت تعديل الملف */
@@ -460,12 +460,48 @@ function remainingCooldown(discordId) {
   return Math.max(0, last + ms - Date.now());
 }
 
+/* إرسال النتائج: إلى الروم المحدد من اللوحة (عبر البوت) وإلا عبر الويبهوك من .env */
+async function postChannelMessage(channelId, payload) {
+  try {
+    const r = await fetch('https://discord.com/api/v10/channels/' + channelId + '/messages', {
+      method: 'POST', headers: { Authorization: 'Bot ' + D.botToken, 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload), signal: AbortSignal.timeout(8000),
+    });
+    if (r.ok) return { ok: true, status: r.status };
+    const j = await r.json().catch(() => ({}));
+    return { ok: false, status: r.status, code: j.code, message: j.message };
+  } catch (e) { return { ok: false, status: 0, message: e.message }; }
+}
+async function postWebhook(payload) {
+  if (!WEBHOOK) return { ok: false, status: 0, message: 'no webhook' };
+  try {
+    const r = await fetch(WEBHOOK, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: AbortSignal.timeout(8000),
+    });
+    if (!r.ok) console.error('Discord webhook status', r.status);
+    return { ok: r.ok, status: r.status };
+  } catch (e) { console.error('Discord webhook error:', e.message); return { ok: false, status: 0, message: e.message }; }
+}
+const embedSize = (e) => (e.title || '').length + (e.description || '').length + (e.footer?.text || '').length +
+  (e.fields || []).reduce((n, f) => n + f.name.length + f.value.length, 0);
+/* ديسكورد يرفض الرسالة لو مجموع حروف الإمبدات > 6000 أو عددها > 10 → نقسّمها على عدة رسائل */
+function packEmbeds(embeds) {
+  const msgs = []; let cur = [], size = 0;
+  for (const e of embeds) {
+    const n = embedSize(e);
+    if (cur.length && (cur.length >= 10 || size + n > 5500)) { msgs.push(cur); cur = []; size = 0; }
+    cur.push(e); size += n;
+  }
+  if (cur.length) msgs.push(cur);
+  return msgs;
+}
 async function postToDiscord(sub) {
-  if (!WEBHOOK) return;
+  const channelId = getConfig().resultsChannelId;
+  if (!channelId && !WEBHOOK) return;
   const chunks = []; let buf = '';
   sub.details.forEach((d, i) => {
-    const block = `**${i + 1}) ${d.question}**\n• الإجابة: ${d.chosen ?? 'لم تتم الإجابة'} ${d.ok ? '✅' : '❌'}\n• الصحيحة: ${d.correct}\n\n`;
-    if ((buf + block).length > 3800) { chunks.push(buf); buf = ''; }
+    const block = `**${i + 1}) ${d.question}**\n• الإجابة: ${d.chosen ?? 'لم تتم الإجابة'} ${d.ok ? '✅' : '❌'}\n• الصحيحة: ${d.correct}\n\n`.slice(0, 1500);
+    if ((buf + block).length > 3500) { chunks.push(buf); buf = ''; }
     buf += block;
   });
   if (buf) chunks.push(buf);
@@ -482,14 +518,15 @@ async function postToDiscord(sub) {
     footer: { text: getSite().brand.fullName + ' | نظام الإدارة' }, timestamp: new Date(sub.at).toISOString(),
   }];
   chunks.forEach((c, i) => embeds.push({ title: i === 0 ? 'تفاصيل الإجابات' : `تفاصيل الإجابات (${i + 1})`, description: c, color }));
-  try {
-    const r = await fetch(WEBHOOK, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ embeds: embeds.slice(0, 10), allowed_mentions: { users: [sub.discordId] } }),
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!r.ok) console.error('Discord webhook status', r.status);
-  } catch (e) { console.error('Discord webhook error:', e.message); }
+  for (const group of packEmbeds(embeds)) {
+    const payload = { embeds: group, allowed_mentions: { users: [sub.discordId] } };
+    let r = { ok: false };
+    if (channelId) {
+      r = await postChannelMessage(channelId, payload);
+      if (!r.ok) console.error('Results channel post failed:', r.status, r.code || '', r.message || '', WEBHOOK ? '— الرجوع للويبهوك' : '');
+    }
+    if (!r.ok) await postWebhook(payload);
+  }
 }
 
 function clearCooldown(id) {
@@ -582,7 +619,8 @@ async function handleAdminApi(req, res, pathname, url) {
     // حماية CSRF: ترويسة مخصصة + فحص الـ Origin
     if (req.headers['x-requested-with'] !== 'l1-admin') return json(res, 403, { error: 'طلب مرفوض.' });
     const origin = req.headers.origin;
-    if (origin && new URL(origin).host !== req.headers.host) return json(res, 403, { error: 'طلب مرفوض.' });
+    let oh = ''; try { oh = new URL(origin).host; } catch {}
+    if (origin && oh !== req.headers.host) return json(res, 403, { error: 'طلب مرفوض.' });
   }
 
   if (pathname === '/admin/api/logout' && req.method === 'POST') {
@@ -603,9 +641,30 @@ async function handleAdminApi(req, res, pathname, url) {
       const passPercent = Number(b.passPercent), retryMinutes = Number(b.retryMinutes);
       if (!Number.isInteger(passPercent) || passPercent < 1 || passPercent > 100) return json(res, 400, { error: 'نسبة النجاح من 1 إلى 100.' });
       if (!Number.isInteger(retryMinutes) || retryMinutes < 0 || retryMinutes > 10080) return json(res, 400, { error: 'مدة الانتظار من 0 إلى 10080 دقيقة.' });
-      writeJSON(FILES.config, { passPercent, retryMinutes });
+      const resultsChannelId = String(b.resultsChannelId || '').trim();
+      if (resultsChannelId && !SNOWFLAKE.test(resultsChannelId)) return json(res, 400, { error: 'أيدي الروم غير صالح (أرقام فقط).' });
+      writeJSON(FILES.config, { ...readJSON(FILES.config, {}), passPercent, retryMinutes, resultsChannelId });
       return json(res, 200, getConfig());
     }
+  }
+  if (pathname === '/admin/api/channels' && req.method === 'GET') {
+    const r = await discordRaw('GET', `/guilds/${D.guildId}/channels`);
+    if (r.status !== 200 || !Array.isArray(r.data)) return json(res, 502, { error: 'تعذر جلب الرومات من ديسكورد (تأكد أن البوت داخل السيرفر).' });
+    const cats = new Map(r.data.filter((c) => c.type === 4).map((c) => [c.id, c.name]));
+    const list = r.data.filter((c) => c.type === 0 || c.type === 5)
+      .sort((a, b) => (a.position || 0) - (b.position || 0))
+      .map((c) => ({ id: c.id, name: String(c.name || '').slice(0, 100), category: cats.get(c.parent_id) || '' }));
+    return json(res, 200, { channels: list, webhookConfigured: !!WEBHOOK });
+  }
+  if (pathname === '/admin/api/config/test-channel' && req.method === 'POST') {
+    const b = await readBody(req, 4096);
+    const id = String(b.channelId || '').trim();
+    if (!SNOWFLAKE.test(id)) return json(res, 400, { error: 'اختر روماً أو اكتب أيدي صحيح أولاً.' });
+    const r = await postChannelMessage(id, { content: '✅ رسالة تجربة: النتائج راح تنرسل في هذا الروم.', allowed_mentions: { parse: [] } });
+    if (r.ok) return json(res, 200, { ok: true });
+    const why = r.status === 403 || r.code === 50001 || r.code === 50013 ? 'البوت ما عنده صلاحية في هذا الروم (يحتاج: عرض الروم + إرسال الرسائل + تضمين الروابط).'
+      : r.status === 404 || r.code === 10003 ? 'الروم غير موجود.' : 'فشل الإرسال (' + (r.status || 'اتصال') + ').';
+    return json(res, 400, { error: why });
   }
   if (pathname === '/admin/api/submissions' && req.method === 'GET') {
     return json(res, 200, getSubmissions().slice().reverse());
@@ -838,5 +897,5 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, HOST, () => {
   console.log(`✅ L-1 server يعمل على http://${HOST}:${PORT}   (لوحة التحكم: /admin)`);
-  if (!WEBHOOK) console.log('ℹ️  DISCORD_WEBHOOK_URL غير مضبوط — النتائج تُحفظ في اللوحة فقط.');
+  if (!WEBHOOK && !getConfig().resultsChannelId) console.log('ℹ️  لا يوجد روم نتائج ولا DISCORD_WEBHOOK_URL — النتائج تُحفظ في اللوحة فقط (حدد الروم من لوحة التحكم ← الإعدادات).');
 });
