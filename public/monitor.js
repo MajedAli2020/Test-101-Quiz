@@ -50,10 +50,10 @@
         showBadge(d.violations);
         if (d.end) {
           active = false; hideUi();
-          showCustomAlert('انتهى اختبارك تلقائياً بسبب كثرة المخالفات.', cfg.warnTitle, '🛑');
-          finishQuiz();
+          kickFromQuiz();
         } else if (d.warn) {
-          showCustomAlert(cfg.warnText.split('{count}').join(String(d.violations)), cfg.warnTitle, '⚠️');
+          var left = cfg.endAfter > 0 ? cfg.endAfter - d.violations : 0;
+          showCustomAlert(cfg.warnText.split('{count}').join(String(d.violations)) + (left > 0 ? ' باقي ' + left + ' وتنطرد من الاختبار.' : ''), cfg.warnTitle, '⚠️');
         }
       }).catch(function () {});
   }
@@ -104,6 +104,7 @@
         if (!r.ok) throw new Error(d.error);
         cfg = d; attempt = d.attemptId || ''; away = null; active = !!d.enabled;
         hideUi(); if (active) showBadge(d.violations);
+        if (d.kicked) { active = false; kickFromQuiz(); return false; }
         return true;
       } catch (e) {
         showCustomAlert(e.message || 'تعذر بدء الاختبار، حاول مرة أخرى.', 'خطأ', '⚠️');

@@ -325,7 +325,7 @@ function monSettings(channels) {
 
   const toggles = [check('enabled', 'تشغيل المراقبة'), check('countCopy', 'احسب النسخ واللصق مخالفة'), check('blockCopy', 'امنع النسخ واللصق والكليك اليمين'),
     check('logStart', 'لوق في ديسكورد عند بداية الاختبار'), check('logWarnings', 'تنبيه فوري في ديسكورد عند التحذير')];
-  const nums = [num('warnAfter', 'يطلع التحذير بعد (مخالفات)', 1, 50), num('endAfter', 'أنهِ الاختبار تلقائياً بعد (0 = لا)', 0, 100), num('minAwaySeconds', 'تجاهل الخروج الأقل من (ثانية)', 0, 60)];
+  const nums = [num('warnAfter', 'يطلع التحذير بعد (مخالفات)', 1, 50), num('endAfter', '🛑 يطرده من الاختبار بعد (مخالفات) — 0 = بدون طرد', 0, 100), num('minAwaySeconds', 'تجاهل الخروج الأقل من (ثانية)', 0, 60)];
   const texts = [text('notice', 'التنبيه قبل بدء الاختبار'), text('warnTitle', 'عنوان التحذير'), text('warnText', 'نص التحذير ({count} = عدد المخالفات)')];
   return h('div', { class: 'card' },
     h('div', { class: 'g2' }, toggles.map((t) => t.el)),
@@ -354,7 +354,7 @@ function renderMonLog() {
     oninput: (e) => { monFilter = e.target.value; renderMonLog(); } });
   const only = h('input', { type: 'checkbox', checked: monOnly, onchange: () => { monOnly = only.checked; renderMonLog(); } });
   const list = all.filter((a) => (!monOnly || a.violations > 0) && (!monFilter || a.name.includes(monFilter) || a.discordId.includes(monFilter)));
-  const status = { open: '🔴 يختبر الآن', done: 'سلّم', abandoned: 'ما سلّم' };
+  const status = { open: '🔴 يختبر الآن', done: 'سلّم', kicked: '🛑 مطرود', abandoned: 'ما سلّم' };
   box.replaceChildren(
     h('div', { class: 'stats' },
       stat(all.filter((a) => a.status === 'open').length, 'يختبرون الآن', 'var(--ok)'),
@@ -414,7 +414,7 @@ function renderSubs(filter = '') {
         d.ok ? '' : h('span', { class: 'meta', style: 'direction:rtl;display:block' }, `الصحيحة: ${d.correct}`))));
     box.append(h('div', { class: 'card' },
       h('div', { class: 'sub-top' },
-        h('div', {}, h('b', {}, s.name), ` — ${s.age} سنة `, h('span', { class: 'badge ' + (s.passed ? 'ok' : 'bad') }, `${s.correctCount}/${s.total} (${s.percent}%) ${s.passed ? 'ناجح' : 'راسب'}`),
+        h('div', {}, h('b', {}, s.name), s.kicked ? ' ' : ` — ${s.age} سنة `, h('span', { class: 'badge ' + (s.passed ? 'ok' : 'bad') }, `${s.correctCount}/${s.total} (${s.percent}%) ${s.kicked ? '🛑 مطرود' : s.passed ? 'ناجح' : 'راسب'}`),
           h('div', { class: 'meta' }, `${s.discordId} · ${fmtDate(s.at)}`),
           s.monitor ? h('div', { class: 'hint' }, `${s.monitor.level} — مخالفات: ${s.monitor.violations} · خروج: ${s.monitor.exits} · تغيير صفحات: ${s.monitor.pages} · نسخ/لصق: ${s.monitor.copy}`) : null),
         h('div', { class: 'qtools' },

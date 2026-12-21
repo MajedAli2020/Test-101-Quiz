@@ -850,7 +850,7 @@ html.logo-plain .hero-ring{display:none}
 </footer>
 
 <script src="/site.js?v=3"></script>
-<script src="/monitor.js?v=2"></script>
+<script src="/monitor.js?v=3"></script>
 <script>
 /* ===================== DISCORD LOGIN ===================== */
 async function loadMe(){
@@ -873,7 +873,7 @@ async function loadMe(){
     if(me.enabled){const a=document.createElement("a");a.className="btn";a.href="/auth/discord";a.textContent="🔐 تسجيل الدخول عبر ديسكورد";box.append(a)}
   }
   renderNavLogin(me);
-  checkStartButton();refreshCooldownNote();
+  checkStartButton();refreshCooldownNote();syncCooldown();
 }
 function renderNavLogin(me){
   ["navLogin","navLoginM"].forEach(id=>{
@@ -1142,12 +1142,35 @@ function refreshCooldownNote(){
   note.textContent=r>0?`⏳ إعادة الاختبار متاحة بعد: ${formatRemaining(r)}`:"";
 }
 setInterval(refreshCooldownNote,1000);
+async function syncCooldown(){
+  const id=discordId.value.trim();
+  if(!/^\d{17,20}$/.test(id))return;
+  try{
+    const r=await fetch("/api/cooldown",{cache:"no-store"});
+    if(!r.ok)return;
+    const ms=(await r.json()).remainingMs;
+    if(ms>0)localStorage.setItem(getRetryStorageKey(),String(Date.now()+ms));
+    else localStorage.removeItem(getRetryStorageKey());
+  }catch(e){return}
+  refreshCooldownNote();
+  if(document.getElementById("retryMessage").textContent)updateRetryMessage();
+}
+setInterval(()=>{if(!quizIsRunning&&!document.hidden&&getRetryRemaining()>0)syncCooldown()},5000);
+window.addEventListener("focus",()=>{if(!quizIsRunning)syncCooldown()});
 function updateRetryMessage(){
   const r=getRetryRemaining(), m=document.getElementById("retryMessage");
   if(!m)return;
   if(r>0){m.textContent=`يمكنك إعادة الاختبار بعد: ${formatRemaining(r)}`}
   else{
-    m.textContent="يمكنك إعادة الاختبار الآن.";
+    m.textContent="يمكنك إعادة الاختبار الآن. ";
+    const again=document.createElement("button");again.type="button";again.className="btn";again.textContent="🔁 إعادة الاختبار";
+    again.onclick=()=>{
+      m.textContent="";
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("rulesScreen").classList.remove("hidden");
+      refreshCooldownNote();
+    };
+    m.append(again);
     if(retryCooldownTimer){clearInterval(retryCooldownTimer);retryCooldownTimer=null}
   }
 }
@@ -1162,6 +1185,7 @@ function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.r
 function shuffleQuestionOptions(q){shuffleArray(q.options)}
 
 async function startQuiz(){
+  await syncCooldown();
   const r=getRetryRemaining();
   if(r>0){
     showCustomAlert(`لا يمكنك إعادة الاختبار الآن. تبقى ${formatRemaining(r)}.`,"إعادة الاختبار غير متاحة","⏳");
@@ -1267,7 +1291,13 @@ function showResultMessage(d){
   const tick=setInterval(()=>{n++;document.getElementById("ringVal").textContent=n+"%";if(n>=d.percent)clearInterval(tick)},1000/Math.max(d.percent,1));
   if(d.percent===0)document.getElementById("ringVal").textContent="0%";
 
-  if(d.passed){
+  if(d.kicked){
+    try{if(RETRY_DELAY_MS>0)localStorage.setItem(getRetryStorageKey(),String(Date.now()+RETRY_DELAY_MS))}catch(e){}
+    badge.textContent="🛑 مطرود";
+    title.textContent="تم طردك من الاختبار";
+    text.textContent="تجاوزت الحد المسموح من المخالفات أثناء الاختبار.";
+    startRetryCountdown();
+  }else if(d.passed){
     title.textContent=SITE.quiz.passTitle;
     text.textContent=SITE.quiz.passText;
   }else{
@@ -1280,6 +1310,16 @@ function showResultMessage(d){
 }
 
 /* ===================== SEND RESULT ===================== */
+function kickFromQuiz(){
+  clearInterval(timerInterval);
+  ExamMonitor.stop();
+  closeCustomAlert();
+  showPage("quiz");
+  ["rulesScreen","quizScreen"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+  document.getElementById("resultScreen").classList.remove("hidden");
+  showResultMessage({kicked:true,passed:false,percent:0,correctCount:0,total:questions.length});
+}
+
 async function finishQuiz(){
   clearInterval(timerInterval);
   ExamMonitor.stop();

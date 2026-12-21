@@ -517,7 +517,7 @@ async function postToDiscord(sub) {
   const filled = Math.round(sub.percent / 10);
   const m = sub.monitor;
   const embeds = [{
-    title: (sub.passed ? '✅ ' : '❌ ') + 'طلب تفعيل - ' + getSite().brand.fullName, color,
+    title: (sub.kicked ? '🛑 مطرود - ' : sub.passed ? '✅ طلب تفعيل - ' : '❌ طلب تفعيل - ') + getSite().brand.fullName, color,
     description: `${'🟩'.repeat(filled)}${'⬛'.repeat(10 - filled)}  **${sub.percent}%**`,
     fields: [
       { name: '👤 المتقدم', value: sub.name.slice(0, 100) || '-', inline: true },
@@ -571,6 +571,20 @@ function clearCooldown(id) {
   return cleared;
 }
 
+function kickAttempt(user, attemptId) {
+  const a = monitor.findOpen(user.id, attemptId);
+  if (!a) return;
+  const total = getQuestions().length;
+  const sub = { id: crypto.randomUUID(), at: Date.now(), name: a.name, discordId: user.id, username: user.name, age: '-',
+    correctCount: 0, total, percent: 0, passed: false, kicked: true, details: [] };
+  const m = monitor.finish(user.id, attemptId, sub, true);
+  if (m) sub.monitor = m;
+  const all = getSubmissions(); all.push(sub);
+  writeJSON(FILES.submissions, all.slice(-5000));
+  postToDiscord(sub);
+  notifyApplicant(sub);
+}
+
 async function handleSubmit(req, res) {
   const ip = clientIp(req);
   const rl = hit('submit:' + ip, 15, 3600_000);
@@ -586,6 +600,9 @@ async function handleSubmit(req, res) {
   if (!Number.isInteger(age) || age < 10 || age > 99) return json(res, 400, { error: 'العمر غير صالح.' });
   if (!Array.isArray(body.answers) || body.answers.length > 200) return json(res, 400, { error: 'إجابات غير صالحة.' });
 
+  if (monitor.wasKicked(discordId, body.attemptId)) {
+    return json(res, 200, { correctCount: 0, total: getQuestions().length, percent: 0, passed: false, kicked: true });
+  }
   const left = remainingCooldown(discordId);
   if (left > 0) return json(res, 429, { error: 'إعادة الاختبار غير متاحة الآن.', remainingMs: left });
 
@@ -946,14 +963,18 @@ const server = http.createServer(async (req, res) => {
       const s = monitor.settings();
       if (!s.enabled) return json(res, 200, { enabled: false });
       const a = monitor.start(user, { name: String(b.name || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 60) || user.name });
+      const kicked = monitor.shouldKick(a); // مثلاً أعاد تحميل الصفحة حتى وصل الحد
+      if (kicked) kickAttempt(user, a.id);
       return json(res, 200, { enabled: true, attemptId: a.id, violations: a.violations, warnAfter: s.warnAfter,
-        blockCopy: s.blockCopy, warnTitle: s.warnTitle, warnText: s.warnText });
+        endAfter: s.endAfter, kicked, blockCopy: s.blockCopy, warnTitle: s.warnTitle, warnText: s.warnText });
     }
     if (pathname === '/api/attempt/event' && req.method === 'POST') {
       const user = readUser(req);
       if (!user) return json(res, 401, { error: 'غير مصرّح.' });
       if (!hit('event:' + user.id, 120, 60_000).ok) return json(res, 429, { error: 'طلبات كثيرة.' });
-      const r = monitor.record(user.id, await readBody(req, 4096));
+      const b = await readBody(req, 4096);
+      const r = monitor.record(user.id, b);
+      if (r && r.end) kickAttempt(user, b.attemptId);
       return r ? json(res, 200, r) : json(res, 404, { error: 'لا توجد محاولة.' });
     }
     if (pathname === '/api/monitor' && req.method === 'GET') {

@@ -34,7 +34,7 @@ const TYPES = {
   contextmenu: { label: 'ضغط كليك يمين', icon: '🖱️' },
   printscreen: { label: 'ضغط زر تصوير الشاشة', icon: '📸', count: true },
   warning:     { label: 'ظهر له تحذير المراقبة', icon: '⚠️' },
-  autoend:     { label: 'انتهى الاختبار تلقائياً بسبب المخالفات', icon: '🛑' },
+  autoend:     { label: 'انطرد من الاختبار بسبب المخالفات', icon: '🛑' },
   submit:      { label: 'سلّم الاختبار', icon: '✅' },
 };
 const CLIENT_TYPES = ['tab', 'blur', 'page', 'leave', 'copy', 'cut', 'paste', 'contextmenu', 'printscreen'];
@@ -160,7 +160,8 @@ function createMonitor({ file, readJSON, writeJSON, getConfig, sendLog, getBrand
   function record(userId, body) {
     const list = load();
     const a = list.find((x) => x.id === String(body.attemptId) && x.discordId === userId && x.status === 'open');
-    if (!a) return null;
+    if (!a) return list.some((x) => x.id === String(body.attemptId) && x.discordId === userId && x.status === 'kicked')
+      ? { violations: 0, warn: false, end: true } : null;
     const s = settings(), type = String(body.type);
     if (!CLIENT_TYPES.includes(type)) return { violations: a.violations, warn: false, end: false };
     const t = TYPES[type], extra = {};
@@ -184,19 +185,22 @@ function createMonitor({ file, readJSON, writeJSON, getConfig, sendLog, getBrand
     return { violations: a.violations, warn: warn && !end, end };
   }
 
+  const wasKicked = (userId, id) => load().some((x) => x.id === String(id) && x.discordId === userId && x.status === 'kicked');
+  const shouldKick = (a) => { const n = settings().endAfter; return n > 0 && a.violations >= n; };
   const findOpen = (userId, id) => load().find((x) => x.id === String(id) && x.discordId === userId && x.status === 'open') || null;
 
   /* يقفل المحاولة عند التسليم ويرسل تقرير المراقبة */
-  function finish(userId, id, sub) {
+  function finish(userId, id, sub, kicked = false) {
     const list = load();
     const a = list.find((x) => x.id === String(id) && x.discordId === userId && x.status === 'open');
     if (!a) return null;
-    push(a, 'submit');
-    a.status = 'done'; a.endedAt = Date.now(); a.name = sub.name;
+    if (kicked) { if (!a.events.some((x) => x.type === 'autoend')) push(a, 'autoend'); }
+    else push(a, 'submit');
+    a.status = kicked ? 'kicked' : 'done'; a.endedAt = Date.now(); a.name = sub.name;
     a.result = { correctCount: sub.correctCount, total: sub.total, percent: sub.percent, passed: sub.passed, submissionId: sub.id };
     save(list);
     if (settings().enabled) {
-      post('🛡️ تقرير المراقبة', level(a).color, a, [who(a),
+      post(kicked ? '🛑 انطرد من الاختبار' : '🛡️ تقرير المراقبة', kicked ? 0xed4245 : level(a).color, a, [who(a),
         { name: '📝 النتيجة', value: `${sub.correctCount}/${sub.total} (${sub.percent}%) ${sub.passed ? '✅' : '❌'}`, inline: true },
         { name: '⏱️ المدة', value: duration(a.endedAt - a.startedAt), inline: true },
         ...summaryFields(a)], timeline(a));
@@ -212,7 +216,7 @@ function createMonitor({ file, readJSON, writeJSON, getConfig, sendLog, getBrand
   const remove = (id) => save(load().filter((a) => (id ? a.id !== id : a.status === 'open')));
 
   setInterval(() => { try { sweep(); } catch (e) { console.error('monitor sweep:', e.message); } }, 60_000).unref();
-  return { settings, start, record, findOpen, finish, view, remove, duration };
+  return { settings, start, record, findOpen, finish, wasKicked, shouldKick, view, remove, duration };
 }
 
 module.exports = { createMonitor, validateMonitor, DEFAULT_MONITOR };
