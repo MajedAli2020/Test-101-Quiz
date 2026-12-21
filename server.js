@@ -444,7 +444,7 @@ function serveStatic(req, res, pathname) {
   fs.stat(file, (err, st) => {
     if (err || !st.isFile()) return send(res, 404, 'Not found', { 'Content-Type': 'text/plain; charset=utf-8' });
     const headers = { ...SEC_HEADERS, 'Content-Type': MIME[ext], 'Content-Length': st.size,
-      'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=86400' };
+      'Cache-Control': ext === '.html' || ext === '.js' || ext === '.json' ? 'no-cache' : 'public, max-age=86400' };
     res.writeHead(200, headers);
     if (req.method === 'HEAD') return res.end();
     fs.createReadStream(file).pipe(res);
@@ -810,6 +810,7 @@ const server = http.createServer(async (req, res) => {
         questions: getQuestions().map(({ id, question, options }) => ({ id, question, options })), // بدون الإجابات الصحيحة
       });
     }
+    if (pathname === '/api/site' && req.method === 'GET') return json(res, 200, getSite(), { 'Cache-Control': 'no-cache' });
     if (pathname === '/api/staff' && req.method === 'GET') {
       if (!hit('staff:' + clientIp(req), 120, 60_000).ok) return json(res, 429, { error: 'طلبات كثيرة.' });
       if (Date.now() - STAFF_CACHE.syncedAt > STAFF_TTL_MS) {
