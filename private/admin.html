@@ -106,7 +106,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 <body>
 <header>
   <h1>⚙️ لوحة تحكم <span class="ltr">L-1 Police Mod</span></h1>
-  <div style="display:flex;gap:8px"><a class="btn sec sm" href="/" target="_blank" style="text-decoration:none">عرض الموقع</a><button class="btn sec sm" id="logout">تسجيل خروج</button></div>
+  <div style="display:flex;gap:8px"><a class="btn sec sm" href="/" style="text-decoration:none">← الرجوع للموقع</a><button class="btn sec sm" id="logout">تسجيل خروج</button></div>
 </header>
 <main>
   <div class="tabs">
@@ -146,7 +146,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
   <span class="dirty">⚠️ تغييرات غير محفوظة في الموقع</span>
   <button class="btn" id="saveSite">💾 حفظ الموقع</button>
   <button class="btn sec" id="discardSite">تراجع</button>
-  <button class="btn sec" id="previewSite">👁️ فتح الموقع</button>
+  <button class="btn sec" id="previewSite">👁️ الرجوع للموقع</button>
 </div>
 <div id="toast"></div>
 <script>
@@ -815,7 +815,7 @@ $('#saveSite').addEventListener('click', async () => {
   finally { b.disabled = false; }
 });
 $('#discardSite').addEventListener('click', () => { W = JSON.parse(savedSite); renderSiteAll(); });
-$('#previewSite').addEventListener('click', () => window.open('/', '_blank'));
+$('#previewSite').addEventListener('click', () => { location.href = '/'; });
 
 loadSettings().catch(e => toast(e.message, true));
 </script>
